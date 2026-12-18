@@ -84,7 +84,10 @@ export function ProjectsGrid({ lang, t, projects, cats }: Props) {
     <>
       <div className="filters" role="toolbar" aria-label="Filter">
         {keys.map((k) => (
-          <button type="button" key={k} data-cat={k} aria-pressed={k === filter} onClick={() => choose(k)}>
+          <button type="button" key={k} data-cat={k} aria-pressed={k === filter} onClick={(e) => {
+              choose(k);
+              e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+            }}>
             <Icon name={k === "all" ? "layers" : CAT_ICON[k as CategoryId]} />
             {k === "all" ? tp.all : cats[k as CategoryId]} <sup className="num">{counts[k]}</sup>
           </button>

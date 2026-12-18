@@ -10,7 +10,7 @@ import { CATEGORIES, getProject, PROJECTS } from "@/content/projects";
 import { isLocale, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
 
-const CLIENTS = ["itashteeb", "employer", "kmc", "propai", "done", "nourborsa", "bariq", "yacht", "ramsa", "reyada", "smartsuq"];
+const CLIENTS = ["itashteeb", "employer", "kmc", "propai", "done", "nourborsa", "bariq", "yacht", "reyada", "smartsuq"];
 const STACK = ["Next.js", "React", "TypeScript", "NestJS", "Tailwind CSS", "PostgreSQL", "MySQL", "n8n", "Zustand", "Redux", "Angular", "Figma"];
 const HERO_LOGOS = ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "n8n"];
 
