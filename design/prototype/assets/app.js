@@ -57,11 +57,11 @@ function logo(name,sm){ const src=logoSrc(name); return `<span class="lg${sm?' s
 
 const C = {
  en:{name:"Islam Farghl",services:"Services",work:"Projects",with:"Worked with",faq:"FAQ",cta:"Start a project",langBtn:"العربية",
-   c_label:"Contact",c_title:"Let's work<br>together.",c_sub:"Have a project in mind? Let's talk.",
+   c_label:"Contact",c_title:"Got a project?<br>Let's build it.",c_sub:"WhatsApp or email, in Arabic or English.",mail:"Email",
    copy:"Copy email",copied:"Copied",wa:"WhatsApp",cv:"CV (PDF)",time:"Egypt",built:"",
    rail:{top:"Start",services:"Services",work:"Projects",with:"Worked with",faq:"FAQ",contact:"Contact"}},
  ar:{name:"إسلام فرغل",services:"الخدمات",work:"المشاريع",with:"اشتغلت مع",faq:"أسئلة",cta:"ابدأ مشروعك",langBtn:"English",
-   c_label:"تواصل",c_title:"يلا نشتغل<br>مع بعض.",c_sub:"عندك فكرة مشروع؟ خلّينا نتكلم.",
+   c_label:"تواصل",c_title:"عندك مشروع؟<br>يلا نبنيه.",c_sub:"كلّمني واتساب أو إيميل، عربي أو إنجليزي.",mail:"إيميل",
    copy:"انسخ الإيميل",copied:"اتنسخ",wa:"واتساب",cv:"السيرة الذاتية",time:"مصر",built:"",
    rail:{top:"البداية",services:"الخدمات",work:"المشاريع",with:"اشتغلت مع",faq:"أسئلة",contact:"تواصل"}}
 };
@@ -93,15 +93,19 @@ function footer(){
     <p class="label" data-r>${c.c_label}</p>
     <h2 data-r>${c.c_title}</h2>
     <p class="sub" data-r>${c.c_sub}</p>
-    <div class="mail" data-r><a class="mail-l" href="mailto:${EMAIL}">${icon('mail')}<span class="ulink">${EMAIL}</span></a>
-      <button class="copy" id="copy" type="button"><span>${c.copy}</span>${icon('copy')}</button></div>
-    <nav class="chan" aria-label="Contact" data-r>
-      <a href="https://www.linkedin.com/in/farghl2" target="_blank" rel="noopener"><span>${icon('linkedin')}LinkedIn</span> ${OUT}</a>
-      <a href="https://github.com/farghl2" target="_blank" rel="noopener"><span>${icon('github')}GitHub</span> ${OUT}</a>
-      <a href="https://wa.me/201122882154" target="_blank" rel="noopener"><span>${icon('whatsapp')}${c.wa}</span> ${OUT}</a>
-      <a href="../../public/Islam_mohamed_farghl_CV.pdf" download><span>${icon('download')}${c.cv}</span> ${OUT}</a>
-    </nav>
-    <div class="foot"><span>© 2026 ${c.name}</span><span style="display:inline-flex;align-items:center;gap:8px">${icon('clock')}${c.time} · <b class="clock num ltr" id="clock">--:--</b></span></div>
+    <div class="c-acts" data-r>
+      <a class="btn c-wa" href="https://wa.me/201122882154" target="_blank" rel="noopener">${icon('whatsapp')}${c.wa}</a>
+      <a class="btn c-mail" href="mailto:${EMAIL}">${icon('mail')}<span class="ltr">${EMAIL}</span></a>
+      <button class="copy" id="copy" type="button" aria-label="${c.copy}"><span>${c.copy}</span>${icon('copy')}</button>
+    </div>
+    <div class="foot">
+      <span>© 2026 ${c.name} · ${c.time}</span>
+      <nav class="soc" aria-label="Links">
+        <a href="https://www.linkedin.com/in/farghl2" target="_blank" rel="noopener">${icon('linkedin')}LinkedIn</a>
+        <a href="https://github.com/farghl2" target="_blank" rel="noopener">${icon('github')}GitHub</a>
+        <a href="../../public/Islam_mohamed_farghl_CV.pdf" download>${icon('download')}${c.cv}</a>
+      </nav>
+    </div>
   </div></section>
 `;
 }

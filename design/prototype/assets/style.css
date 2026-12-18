@@ -482,3 +482,83 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .logo-wall{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .wp .label{white-space:nowrap}
 .xp-card .co-mark{font-size:14px;letter-spacing:.02em}
+
+/* ───── v6: simpler contact ───── */
+.contact .sub{margin-bottom:36px}
+.c-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:56px}
+.c-wa{background:#fff;color:var(--navy);height:54px;padding-inline:26px;font-size:16px}
+.c-wa:hover{background:var(--sky);color:var(--navy)}
+.c-mail{height:54px;padding-inline:22px;border:1px solid rgba(255,255,255,.28);color:#fff;font-size:16px}
+.c-mail:hover{border-color:#fff}
+.c-mail .ico{color:var(--sky)}
+.foot{border-top:1px solid rgba(255,255,255,.14);align-items:center}
+.soc{display:flex;flex-wrap:wrap;gap:22px}
+.soc a{display:inline-flex;align-items:center;gap:8px;color:#CBD5E1;transition:color .2s}
+.soc a:hover{color:#fff}
+
+/* ───── v6: mobile, lighter and calmer ───── */
+@media (max-width:640px){
+  body{font-size:15px}
+  .section{padding-block:64px}
+  .sec-top{margin-bottom:24px!important}
+  .grid-sheet{opacity:.45}
+  .cross,.hud{display:none}
+
+  /* hero */
+  .hero{padding-top:104px}
+  .hero-grid{gap:28px!important}
+  .name{font-size:44px!important}
+  .statement{font-size:16px!important;margin-top:14px!important}
+  .hero .logos{display:none}
+  .hero-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin-top:22px!important}
+  .hero-actions .btn{justify-content:center;padding-inline:12px;height:48px;font-size:14.5px}
+  .portrait-box{aspect-ratio:1/1;max-height:340px}
+  .hero-low{padding-bottom:24px!important}
+  .strip{padding-block:14px!important}
+
+  /* services: compact rows instead of tall centered cards */
+  .svc-grid{gap:10px}
+  .svc{flex-direction:row;align-items:flex-start;text-align:start;gap:14px;padding:16px;border-radius:16px}
+  .svc:hover{transform:none}
+  .svc-ico{width:44px;height:44px;border-radius:12px;margin:0}
+  .svc-ico .ico{width:22px;height:22px}
+  .svc h3{font-size:16.5px;margin-bottom:4px}
+  .svc p{font-size:14px;line-height:1.5}
+  .svc-line{display:none}
+
+  /* projects: image + title + one button */
+  .card{display:flex!important;flex-direction:column;gap:16px;padding:14px;margin-bottom:16px;border-radius:16px}
+  .card .frame{order:-1}
+  .card .frame-bar{display:none}
+  .card-n .chip,.card .sum,.card .logos,.card-actions .btn-ghost{display:none!important}
+  .card h3{font-size:21px!important;margin-top:4px!important}
+  .card .type{margin-bottom:0!important}
+  .card-actions{margin-top:4px!important}
+  .card-actions .btn{width:100%;justify-content:center;height:46px}
+
+  /* worked with */
+  .xp-card{padding:14px}
+  .clients{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+  .clients::-webkit-scrollbar{display:none}
+  .client{flex:none;height:42px;font-size:14px}
+
+  /* stack: small icon grid */
+  .logo-wall{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+  .logo-tile{padding:12px 4px!important;font-size:11px!important;gap:6px!important}
+  .logo-tile img{width:24px!important;height:24px!important}
+
+  /* contact */
+  .contact{padding-top:72px}
+  .contact h2{font-size:38px}
+  .c-acts{flex-direction:column;align-items:stretch;padding-bottom:36px}
+  .c-acts .btn{justify-content:center}
+  .c-mail{font-size:14.5px}
+  .copy{align-self:center}
+  .foot{flex-direction:column-reverse;align-items:flex-start;gap:18px}
+}
+@media (max-width:640px){
+  .svc{display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:2px;align-items:start}
+  .svc-ico{grid-row:span 2}
+  .svc h3,.svc p{grid-column:2}
+}
+@media (max-width:640px){.hero-actions .btn{white-space:nowrap;gap:7px;font-size:14px;padding-inline:10px}.hero-actions .btn .dir-icon{display:none}}
