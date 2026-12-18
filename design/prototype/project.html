@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use case · Islam Farghl (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/style.css?v=6">
+</head>
+<body>
+<div id="chrome-header"></div>
+<main id="main"></main>
+<div id="chrome-footer"></div>
+<script src="assets/data.js?v=6"></script>
+<script>
+const T={
+ en:{work:'Projects',company:'Company',cat:'Category',stack:'Core stack',site:'Live site',none:'Not public',
+   problem:'The problem',problemS:'Why this product exists.',actors:'Who uses it',actorsS:'The people the product is for.',
+   uc:'Use case',ucS:'One journey through the product, step by step.',built:'What I built',builtS:'My part of the work.',
+   stackT:'Stack',more:'More screens',next:'Next project',draft:'Draft use case: Islam to review',tbc:'Details to confirm',
+   companyMap:{Personal:'Personal project','Graduation project':'Graduation project'}},
+ ar:{work:'المشاريع',company:'الجهة',cat:'المجال',stack:'التقنيات الأساسية',site:'الموقع',none:'مش متاح للعامة',
+   problem:'المشكلة',problemS:'ليه المنتج ده موجود.',actors:'مين بيستخدمه',actorsS:'الناس اللي المنتج معمول عشانهم.',
+   uc:'الـ Use case',ucS:'رحلة واحدة جوه المنتج، خطوة بخطوة.',built:'اللي بنيته',builtS:'الجزء بتاعي في الشغل.',
+   stackT:'التقنيات',more:'شاشات تانية',next:'المشروع اللي بعده',draft:'مسودّة use case: محتاجة مراجعة إسلام',tbc:'التفاصيل محتاجة تأكيد',
+   companyMap:{Personal:'مشروع شخصي','Graduation project':'مشروع تخرج'}}
+};
+const P=window.PROJECTS;
+let idx=Math.max(0,P.findIndex(p=>p.id===new URLSearchParams(location.search).get('id')));
+window.PAGE_NAV='work';
+window.renderPage=(lang)=>{
+  const t=T[lang], p=P[idx], c=p[lang], nx=P[(idx+1)%P.length], C=window.CATS;
+  document.title=`${c.title} · ${lang==='ar'?'إسلام فرغل':'Islam Farghl'} (prototype)`;
+  const actorIx=name=>{ const i=c.actors.findIndex(a=>a[0]===name); return i<0?3:i; };
+  const vis=p.schematic?`<div class="schem" style="aspect-ratio:16/8.4">${IF.schematic(p.schematic)}</div>`:`<div class="frame-view"><img src="${p.img}" alt="${c.title}"></div>`;
+  document.getElementById('main').innerHTML=`
+  <section class="wrap case-head">
+    <nav class="crumb" aria-label="Breadcrumb" data-r><a href="${IF.href('projects.html')}" style="display:inline-flex;gap:6px;align-items:center">${IF.icon('layers')}${t.work}</a><span aria-hidden="true">/</span><span>${c.title}</span></nav>
+    <h1 data-split>${c.title}</h1>
+    <p class="case-type" data-r>${c.type}</p>
+    <p class="case-sum" data-r>${c.summary}</p>
+    <dl class="facts" data-r>
+      <div><dt>${IF.icon('building')}${t.company}</dt><dd>${t.companyMap[p.company]||p.company||'—'}</dd></div>
+      <div><dt>${IF.icon(IF.CAT_ICON[p.cat])}${t.cat}</dt><dd>${C[p.cat][lang]}</dd></div>
+      <div><dt>${IF.icon('cpu')}${t.stack}</dt><dd><span class="logos">${p.stack.slice(0,3).map(n=>IF.logo(n,true)).join('')}</span></dd></div>
+      <div><dt>${IF.icon('globe')}${t.site}</dt><dd>${p.link?`<a class="ulink" href="${p.link}" target="_blank" rel="noopener" style="color:var(--primary)">${p.domain} ${IF.OUT}</a>`:t.none}</dd></div>
+    </dl>
+    <div class="hero-shot frame" data-r><div class="frame-bar"><i></i><i></i><i></i><span>${p.domain||(lang==='ar'?'رسم توضيحي':'schematic')}</span></div>${vis}</div>
+  </section>
+
+  <div class="wrap">
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('alert')}</span><div class="wp"><i></i><span class="label num">01</span><span class="bar"></span></div><h2>${t.problem}</h2></div>
+      <p class="problem" data-r>${c.problem}</p></section>
+
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('users')}</span><div class="wp"><i></i><span class="label num">02</span><span class="bar"></span></div><h2>${t.actors}</h2></div>
+      <div class="actors">${c.actors.map((a,i)=>`<div class="actor" data-r style="transition-delay:${i*80}ms"><div class="av a${i}">${IF.icon('user')}</div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div></section>
+
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('route')}</span><div class="wp"><i></i><span class="label num">03</span><span class="bar"></span></div><h2>${t.uc}</h2></div>
+      <ol class="flow-steps" id="steps"><span class="flow-fill" aria-hidden="true"></span>
+        ${c.steps.map((s,i)=>{ const k=actorIx(s[0]); return `<li class="step"><span class="step-dot num">${i+1}</span>
+          <div class="step-card"><span class="who"><i class="av a${k}" style="width:9px;height:9px;margin:0"></i>${s[0]}</span><p>${s[1]}</p></div></li>`; }).join('')}
+      </ol></section>
+
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('wrench')}</span><div class="wp"><i></i><span class="label num">04</span><span class="bar"></span></div><h2>${t.built}</h2></div>
+      <ol class="built">${c.built.map((b,i)=>`<li data-r><span class="num">0${i+1}</span>${b}</li>`).join('')}</ol></section>
+
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('cpu')}</span><div class="wp"><i></i><span class="label num">05</span><span class="bar"></span></div><h2>${t.stackT}</h2></div>
+      <div class="logos" data-r>${p.stack.map(s=>IF.logo(s)).join('')}</div></section>
+
+    ${p.img2?`<section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('image')}</span><div class="wp"><i></i><span class="label num">06</span><span class="bar"></span></div><h2>${t.more}</h2></div>
+      <div class="gallery"><div class="frame" data-r><div class="frame-bar"><i></i><i></i><i></i><span>dashboard</span></div><div class="frame-view"><img src="${p.img2}" alt="${c.title} dashboard" loading="lazy"></div></div></div></section>`:''}
+
+    <a class="next-p" href="${IF.href('project.html?id='+nx.id)}">
+      <span class="label">${t.next}</span>
+      <strong>${nx[lang].title} ${IF.ARROW.replace('width="16" height="16"','width="0.6em" height="0.6em"')}</strong>
+      ${nx.img?`<img class="np-img frame" src="${nx.img}" alt="">`:''}
+    </a>
+  </div>`;
+};
+
+let wired=false;
+window.afterRender=()=>{
+  if(wired) return; wired=true;
+  const onScroll=()=>{
+    // parallax on the hero screenshot
+    const img=document.querySelector('.hero-shot .frame-view img');
+    if(img && !IF.reduce){ const r=img.parentElement.getBoundingClientRect(); const k=Math.min(Math.max((innerHeight-r.top)/(innerHeight+r.height),0),1); img.style.transform=`translateY(${-k*15}%)`; }
+    // use-case route fills as you read
+    const list=document.getElementById('steps'); if(!list) return;
+    const fill=list.querySelector('.flow-fill'), lr=list.getBoundingClientRect(), mid=innerHeight*.6;
+    fill.style.height=Math.min(Math.max(mid-lr.top-22,0),lr.height-44)+'px';
+    list.querySelectorAll('.step').forEach(s=>{ const r=s.getBoundingClientRect(); s.classList.toggle('on', r.top+22<mid); });
+  };
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+  window._caseScroll=onScroll;
+};
+</script>
+<script src="assets/app.js?v=6"></script>
+</body>
+</html>

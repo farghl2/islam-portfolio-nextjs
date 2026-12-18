@@ -31,7 +31,7 @@ export const servicesData: Service[] =[
 
 export const projectsData: Project[] = [
     {
-      img: '/projects/itashteeb.png',
+      img: '/projects/itashteeb-home.png',
       title: 'iTashteeb - Construction & Finishing Marketplace',
       description: 'Egypt-wide digital marketplace connecting clients with certified architectural, finishing, and contracting professionals with tender bidding and idea books.',
       link: 'https://itashteeb.com',
@@ -114,13 +114,7 @@ export const projectsData: Project[] = [
       link: 'https://reyada.vercel.app',
       tools: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Zustand']
     },
-    {
-      img: '/projects/ramsa.jpg',
-      title: 'Ramsa E-commerce Platform',
-      description: 'Arabic-first e-commerce platform with advanced cart logic, tracking integrations, and responsive product experience.',
-      link: 'https://ramsa.vercel.app',
-      tools: ['Next.js', 'React', 'TypeScript', 'Zustand', 'Tailwind CSS']
-    },
+    
 ]
 
 export const toolsData =[

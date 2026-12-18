@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islam Farghl · Full-Stack Engineer (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/style.css?v=6">
+</head>
+<body>
+<div id="chrome-header"></div>
+<nav class="rail" id="rail" aria-label="Sections"><span class="rail-line"></span><span class="rail-fill"></span></nav>
+<main id="main"></main>
+<div id="chrome-footer"></div>
+
+<script src="assets/data.js?v=6"></script>
+<script>
+const WA='https://wa.me/201122882154';
+const H = {
+ en:{
+  hudL:'Full-Stack Engineer', hudR:'Egypt · Arabic / English',
+  first:'Islam', last:'Farghl',
+  statement:'I build ERP & CRM systems, marketplaces and AI automation for businesses.',
+  start:'Start a project', seeWork:'View projects', tag:'Full-Stack Engineer',
+  strip:['ERP & Enterprise Platforms','CRM & Lead Management','n8n AI Automation & Workflows','Construction & Finishing Marketplaces','Recruitment & HR Platforms','Real Estate Platforms','Fintech Infrastructure','FMCG AI Commerce'],
+  servL:'Services', servT:'Services I Provide',
+  services:[
+   ['building','ERP & CRM Systems','Enterprise Resource Planning, CRM platforms, and intelligent lead tracking architectures.'],
+   ['workflow','n8n & AI Automation','End-to-end workflow automation, custom AI agents, webhook pipelines, and operational integrations.'],
+   ['store','Marketplaces & Portals','High-scale digital marketplaces, contractor bidding platforms, and recruitment engines.'],
+   ['trend','Fintech & AI Commerce','Modern fintech infrastructure, AI-driven commerce, and scalable digital services.']],
+  workL:'Portfolio', workT:'My Latest Projects', all:'View all projects', view:'View project',
+  withL:'Clients & companies', withT:'Worked With',
+  xp:[{when:'Now',role:'Software Engineer',co:'e-RAMO for Digital Solutions',m:'eR'},{when:'2024 — 2025',role:'Full-Stack Engineer',co:'RockaiDev',m:'R'}],
+  stackL:'Tech stack', stackT:'My Stack',
+  faqL:'FAQ', faqT:'Questions',
+  faq:[
+   ['Who is Islam Farghl?','A full-stack engineer from Egypt building ERP, CRM, marketplaces and AI automation with Next.js, React and NestJS.'],
+   ['What has he built?','iTashteeb, Employer Magazine, KMC Medical, PropAI CRM, Done Egypt and more.'],
+   ['Does he build Arabic websites?','Yes. Arabic and English, with full RTL support.'],
+   ['How do I start a project?','Send a message on WhatsApp or email islamfarghl2020@gmail.com.']]
+ },
+ ar:{
+  hudL:'Full-Stack Engineer', hudR:'مصر · عربي / English',
+  first:'إسلام', last:'فرغل',
+  statement:'ببني أنظمة ERP و CRM، ومنصات وأسواق إلكترونية، و Automation بالـ AI للشركات.',
+  start:'ابدأ مشروعك', seeWork:'شوف المشاريع', tag:'Full-Stack Engineer',
+  strip:['أنظمة ERP للشركات','CRM وإدارة العملاء','Automation بالـ AI على n8n','منصات المقاولات والتشطيبات','منصات التوظيف و HR','منصات العقارات','البنية المالية (Fintech)','تجارة إلكترونية بالـ AI'],
+  servL:'الخدمات', servT:'الخدمات اللي بقدّمها',
+  services:[
+   ['building','أنظمة ERP و CRM','أنظمة تخطيط موارد الشركات، ومنصات CRM، وتتبّع ذكي للعملاء المحتملين.'],
+   ['workflow','n8n و Automation بالـ AI','أتمتة كاملة للـ workflows، و AI agents مخصصة، و webhooks، وربط بين الأنظمة.'],
+   ['store','منصات وبوابات','أسواق إلكترونية كبيرة، ومنصات مناقصات للمقاولين، ومنصات توظيف.'],
+   ['trend','Fintech وتجارة بالـ AI','بنية مالية حديثة، وتجارة إلكترونية بالـ AI، وخدمات رقمية قابلة للتوسع.']],
+  workL:'الأعمال', workT:'أحدث مشاريعي', all:'كل المشاريع', view:'شوف المشروع',
+  withL:'عملاء وشركات', withT:'اشتغلت مع',
+  xp:[{when:'حالياً',role:'Software Engineer',co:'e-RAMO for Digital Solutions',m:'eR'},{when:'2024 — 2025',role:'Full-Stack Engineer',co:'RockaiDev',m:'R'}],
+  stackL:'التقنيات', stackT:'التقنيات اللي بشتغل بيها',
+  faqL:'أسئلة', faqT:'أسئلة شائعة',
+  faq:[
+   ['مين إسلام فرغل؟','Full-Stack Engineer من مصر، بيبني ERP و CRM ومنصات و Automation بالـ AI بـ Next.js و React و NestJS.'],
+   ['بنى إيه؟','iTashteeb، و Employer Magazine، و KMC Medical، و PropAI CRM، و Done Egypt، وغيرهم.'],
+   ['بيعمل مواقع عربي؟','أيوه. عربي وإنجليزي بدعم كامل للـ RTL.'],
+   ['أبدأ مشروع إزاي؟','ابعت رسالة على واتساب أو إيميل على islamfarghl2020@gmail.com.']]
+ }
+};
+const CLIENTS=['itashteeb','employer','kmc','propai','done','nourborsa','bariq','yacht','reyada','smartsuq'];
+const STACK=['Next.js','React','TypeScript','NestJS','Tailwind CSS','PostgreSQL','MySQL','n8n','Zustand','Redux','Angular','Figma'];
+
+window.PAGE_NAV = null;
+window.renderPage = (lang) => {
+  const t = H[lang], P = window.PROJECTS, href = IF.href, I = IF.icon;
+  const feat = P.filter(p=>p.featured);
+  const stripItems = t.strip.map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('main').innerHTML = `
+  <section class="hero" id="top">
+    <div class="grid-sheet" aria-hidden="true"></div>
+    <div class="cross" aria-hidden="true"><i class="cx"></i><i class="cy"></i><b>X 0000 · Y 0000</b></div>
+    <div class="hud"><div class="wrap"><span class="hud-i">${I('code')}${t.hudL}</span><span class="hud-i">${I('pin')}${t.hudR}</span></div></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="name" aria-label="${t.first} ${t.last}">
+          <span class="w"><span>${t.first}</span></span>
+          <span class="w"><span>${t.last}</span></span>
+        </h1>
+        <div class="hero-low">
+          <p class="statement">${t.statement}</p>
+          <div class="logos">${['Next.js','React','NestJS','TypeScript','PostgreSQL','n8n'].map(n=>IF.logo(n)).join('')}</div>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="${WA}" target="_blank" rel="noopener">${I('whatsapp')}${t.start} ${IF.ARROW}</a>
+            <a class="btn btn-ghost" href="#work">${I('layers')}${t.seeWork}</a>
+          </div>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="portrait-box">
+          <img src="../../public/hero-bg.webp" alt="${t.first} ${t.last}" width="1024" height="952">
+          <span class="portrait-tag"><img src="../../public/tools-images/nextjslogo.png" alt="">${t.tag}</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div class="strip-track"><ul>${stripItems}</ul><ul>${stripItems}</ul></div></div>
+
+  <section class="section" id="services"><div class="wrap">
+    <div class="sec-top"><div><div class="wp"><i></i><span class="label">${t.servL}</span><span class="bar"></span></div><h2 class="h2" data-split>${t.servT}</h2></div></div>
+    <div class="svc-grid">${t.services.map((s,i)=>`<article class="svc" data-r style="transition-delay:${i*70}ms">
+      <span class="svc-ico">${I(s[0])}</span><h3>${s[1]}</h3><p>${s[2]}</p><span class="svc-line" aria-hidden="true"></span></article>`).join('')}</div>
+  </div></section>
+
+  <section class="section" id="work" style="padding-top:0"><div class="wrap">
+    <div class="sec-top">
+      <div><div class="wp"><i></i><span class="label">${t.workL}</span><span class="bar"></span></div><h2 class="h2" data-split>${t.workT}</h2></div>
+      <a class="btn btn-solid" href="${href('projects.html')}" data-r>${I('dashboard')}${t.all} ${IF.ARROW}</a>
+    </div>
+    <div class="deck">
+      ${feat.map((p,i)=>{ const c=p[lang];
+        const vis = p.schematic ? `<div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>n8n</span></div><div class="schem">${IF.schematic(p.schematic)}</div></div>`
+          : `<div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>${p.domain}</span></div><div class="frame-view"><img src="${p.img}" alt="${c.title}" loading="lazy"></div></div>`;
+        return `<article class="card" style="top:${96+i*14}px">
+          <div class="card-body">
+            <div class="card-n"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="chip cat">${I(IF.CAT_ICON[p.cat])}${window.CATS[p.cat][lang]}</span></div>
+            <h3>${c.title}</h3><p class="type">${c.type}</p>
+            <p class="sum clamp">${c.summary}</p>
+            <div class="logos">${p.stack.slice(0,4).map(n=>IF.logo(n,true)).join('')}</div>
+            <div class="card-actions"><a class="btn btn-solid" href="${href('project.html?id='+p.id)}">${t.view} ${IF.ARROW}</a>
+              ${p.link?`<a class="btn btn-ghost" href="${p.link}" target="_blank" rel="noopener">${I('link')}${p.domain}</a>`:''}</div>
+          </div>
+          ${vis}
+        </article>`;}).join('')}
+    </div>
+  </div></section>
+
+  <section class="section" id="with" style="padding-top:0"><div class="wrap">
+    <div class="sec-top"><div><div class="wp"><i></i><span class="label">${t.withL}</span><span class="bar"></span></div><h2 class="h2" data-split>${t.withT}</h2></div></div>
+    <div class="xp-cards">${t.xp.map(r=>`<div class="xp-card" data-r><span class="co-mark ${r.m==='R'?'alt':''}">${r.m}</span><div><b>${r.co}</b><span>${r.role}</span></div><em class="num">${r.when}</em></div>`).join('')}</div>
+    <div class="clients" data-r>${CLIENTS.map(id=>{ const p=P.find(x=>x.id===id); return `<a class="client" href="${href('project.html?id='+id)}">${I(IF.CAT_ICON[p.cat])}<span>${p.en.title.replace(' (إي تشطيب)','')}</span></a>`; }).join('')}</div>
+  </div></section>
+
+  <section class="section" id="stack" style="padding-top:0"><div class="wrap">
+    <div class="sec-top"><div><div class="wp"><i></i><span class="label">${t.stackL}</span><span class="bar"></span></div><h2 class="h2" data-split>${t.stackT}</h2></div></div>
+    <div class="logo-wall" data-r>${STACK.map(n=>`<div class="logo-tile"><img src="${IF.logoSrc(n)}" alt="" loading="lazy">${n}</div>`).join('')}</div>
+  </div></section>
+
+  <section class="section" id="faq" style="padding-top:0"><div class="wrap">
+    <div class="about"><div><div class="wp"><i></i><span class="label">${t.faqL}</span><span class="bar"></span></div><h2 class="h2" data-split>${t.faqT}</h2></div>
+    <div class="faq">${t.faq.map(([q,a],i)=>`<div class="qa" data-r><h3 style="margin:0"><button class="qa-b" aria-expanded="false" aria-controls="q${i}"><span class="qa-q">${I('help')}${q}</span><span class="plus" aria-hidden="true"></span></button></h3><div class="acc" id="q${i}" role="region"><div><p>${a}</p></div></div></div>`).join('')}</div></div>
+  </div></section>`;
+
+  const rail=document.getElementById('rail'); const R=IF.C[lang].rail;
+  rail.querySelectorAll('a').forEach(a=>a.remove());
+  ['top','services','work','with','faq','contact'].forEach(id=>{ const a=document.createElement('a'); a.href='#'+id; a.innerHTML=`<span>${R[id]}</span>`; rail.appendChild(a); });
+};
+
+let wired=false, secIO=null;
+window.afterRender = () => {
+  const hero=document.querySelector('.hero'), cross=document.querySelector('.cross');
+  const cx=cross.querySelector('.cx'), cy=cross.querySelector('.cy'), lb=cross.querySelector('b');
+  hero.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const r=hero.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
+    cx.style.left=x+'px'; cy.style.top=y+'px'; lb.style.left=x+'px'; lb.style.top=y+'px';
+    lb.textContent=`X ${String(Math.round(x)).padStart(4,'0')} · Y ${String(Math.round(y)).padStart(4,'0')}`; });
+
+  document.querySelectorAll('.qa-b').forEach(b=>b.addEventListener('click',()=>{ const q=b.closest('.qa'); const o=!q.hasAttribute('open'); q.toggleAttribute('open',o); b.setAttribute('aria-expanded',o); }));
+
+  const ids=['top','services','work','with','faq','contact'];
+  secIO && secIO.disconnect();
+  secIO=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ const id=e.target.id, k=ids.indexOf(id);
+      document.querySelectorAll('#rail a').forEach((a,i)=>{ a.classList.toggle('active',i===k); a.classList.toggle('passed',i<k); });
+      IF.setNav && IF.setNav(['services','work','with','faq'].includes(id)?id:null); } }); },{rootMargin:'-45% 0px -50% 0px'});
+  ids.forEach(id=>{ const el=document.getElementById(id); el && secIO.observe(el); });
+
+  if(wired) return; wired=true;
+  const onScroll=()=>{
+    const h=document.documentElement.scrollHeight-innerHeight, p=h>0?scrollY/h:0;
+    const rail=document.getElementById('rail');
+    rail.querySelector('.rail-fill').style.height=(rail.querySelector('.rail-line').offsetHeight*p)+'px';
+    if(innerWidth>920 && !IF.reduce){ const cards=[...document.querySelectorAll('.card')];
+      cards.forEach((c,i)=>{ const n=cards[i+1]; if(!n){c.style.transform='';return;}
+        const d=n.getBoundingClientRect().top-c.getBoundingClientRect().top; const k=Math.min(Math.max(1-d/c.offsetHeight,0),1);
+        c.style.transform=`scale(${1-k*.06})`; c.style.filter=`saturate(${1-k*.6})`; }); }
+  };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+};
+</script>
+<script src="assets/app.js?v=6"></script>
+</body>
+</html>
