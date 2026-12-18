@@ -80,7 +80,7 @@
 بصفتي CEO أو HR، عايز إيميل وLinkedIn (وواتساب لو حابب).
 - [ ] الإيميل ظاهر كنص، وجنبه زرار "Copy" بيأكد إنه اتنسخ
 - [ ] LinkedIn و GitHub
-- [ ] جملة هادية: "Open to conversations about product engineering and AI systems."
+- [ ] جملة هادية بتقول إنه شغال بدوام كامل، وإن الإيميل أو LinkedIn أسهل طريقة للتواصل
 
 ## Epic 6: SEO و AEO و GEO
 
