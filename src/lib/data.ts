@@ -31,7 +31,7 @@ export const servicesData: Service[] =[
 
 export const projectsData: Project[] = [
     {
-      img: '/projects/itashteeb.png',
+      img: '/projects/itashteeb-home.png',
       title: 'iTashteeb - Construction & Finishing Marketplace',
       description: 'Egypt-wide digital marketplace connecting clients with certified architectural, finishing, and contracting professionals with tender bidding and idea books.',
       link: 'https://itashteeb.com',

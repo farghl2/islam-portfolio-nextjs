@@ -13,6 +13,7 @@ export const EMAIL = "islamfarghl2020@gmail.com";
 export const WHATSAPP = "https://wa.me/201122882154";
 export const LINKEDIN = "https://www.linkedin.com/in/farghl2";
 export const GITHUB = "https://github.com/farghl2";
+export const TIKTOK = "https://www.tiktok.com/@farghl.com1";
 export const CV = "/Islam_mohamed_farghl_CV.pdf";
 
 /** Absolute URL for a path inside a locale, e.g. url("ar", "/projects"). */

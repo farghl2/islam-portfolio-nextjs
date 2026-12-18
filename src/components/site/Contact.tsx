@@ -1,4 +1,4 @@
-import { CV, EMAIL, GITHUB, LINKEDIN, WHATSAPP } from "@/i18n/config";
+import { CV, EMAIL, GITHUB, LINKEDIN, TIKTOK, WHATSAPP } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionary";
 import { CopyEmail } from "./CopyEmail";
 import { Icon } from "./icons";
@@ -39,6 +39,10 @@ export function Contact({ t }: { t: Dict }) {
             <a href={GITHUB} target="_blank" rel="noopener me">
               <Icon name="github" />
               GitHub
+            </a>
+            <a href={TIKTOK} target="_blank" rel="noopener me">
+              <Icon name="tiktok" />
+              TikTok
             </a>
             <a href={CV} download>
               <Icon name="download" />

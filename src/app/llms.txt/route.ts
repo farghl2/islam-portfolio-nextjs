@@ -1,5 +1,5 @@
 import { CATEGORIES, PROJECTS } from "@/content/projects";
-import { CV, EMAIL, GITHUB, LINKEDIN, SITE_URL, url, WHATSAPP } from "@/i18n/config";
+import { CV, EMAIL, GITHUB, LINKEDIN, SITE_URL, TIKTOK, url, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
 
 export const dynamic = "force-static";
@@ -28,6 +28,7 @@ export function GET() {
     `- Email: ${EMAIL}`,
     `- LinkedIn: ${LINKEDIN}`,
     `- GitHub: ${GITHUB}`,
+    `- TikTok: ${TIKTOK}`,
     `- CV: ${SITE_URL}${CV}`,
     "",
     "## Pages",

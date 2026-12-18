@@ -564,3 +564,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .svc h3,.svc p{grid-column:2}
 }
 @media (max-width:640px){.hero-actions .btn{white-space:nowrap;gap:7px;font-size:14px;padding-inline:10px}.hero-actions .btn .dir-icon{display:none}}
+
+/* ───── CTA: the shine sweep and lift from the previous farghl.com button ───── */
+.btn-solid,.c-wa{position:relative;overflow:hidden;isolation:isolate;transition:background-color .3s,color .3s,transform .3s var(--ease),box-shadow .3s}
+.btn-solid::after,.c-wa::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:translateX(calc(-100% * var(--dir)));transition:transform .7s ease-in-out}
+.c-wa::after{background:linear-gradient(90deg,transparent,rgba(56,189,248,.35),transparent)}
+.btn-solid:hover::after,.c-wa:hover::after{transform:translateX(calc(100% * var(--dir)))}
+.btn-solid:hover,.c-wa:hover{transform:scale(1.02);box-shadow:0 12px 28px -12px rgba(37,99,235,.55)}
+.btn-solid:active,.c-wa:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.btn-solid::after,.c-wa::after{display:none}.btn-solid:hover,.c-wa:hover{transform:none}}

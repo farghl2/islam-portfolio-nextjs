@@ -1,6 +1,6 @@
 import type { Project } from "@/content/projects";
 import { CATEGORIES, PROJECTS } from "@/content/projects";
-import { EMAIL, GITHUB, LINKEDIN, type Locale, SITE_URL, url } from "@/i18n/config";
+import { EMAIL, GITHUB, LINKEDIN, TIKTOK, type Locale, SITE_URL, url } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
 
 type Ld = Record<string, unknown>;
@@ -30,7 +30,7 @@ export function person(l: Locale): Ld {
     worksFor: { "@type": "Organization", name: "e-RAMO for Digital Solutions" },
     knowsLanguage: ["ar", "en"],
     knowsAbout: ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "n8n", "ERP", "CRM", "Marketplaces", "AI automation"],
-    sameAs: [LINKEDIN, GITHUB],
+    sameAs: [LINKEDIN, GITHUB, TIKTOK],
   };
 }
 

@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     "cat": "marketplace",
     "company": "e-RAMO",
     "img": {
-      "src": "/projects/itashteeb.png",
+      "src": "/projects/itashteeb-home.png",
       "width": 1920,
       "height": 922
     },
