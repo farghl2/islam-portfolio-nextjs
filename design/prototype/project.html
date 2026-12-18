@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <div id="chrome-header"></div>
 <main id="main"></main>
 <div id="chrome-footer"></div>
-<script src="assets/data.js?v=3"></script>
+<script src="assets/data.js?v=4"></script>
 <script>
 const T={
  en:{work:'Work',company:'Company',cat:'Category',stack:'Core stack',site:'Live site',none:'Not public',
@@ -37,40 +37,40 @@ window.renderPage=(lang)=>{
   const vis=p.schematic?`<div class="schem" style="aspect-ratio:16/8.4">${IF.schematic(p.schematic)}</div>`:`<div class="frame-view"><img src="${p.img}" alt="${c.title}"></div>`;
   document.getElementById('main').innerHTML=`
   <section class="wrap case-head">
-    <nav class="crumb" aria-label="Breadcrumb" data-r><a href="${IF.href('projects.html')}">${t.work}</a><span aria-hidden="true">/</span><span>${c.title}</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb" data-r><a href="${IF.href('projects.html')}" style="display:inline-flex;gap:6px;align-items:center">${IF.icon('layers')}${t.work}</a><span aria-hidden="true">/</span><span>${c.title}</span></nav>
     <h1 data-split>${c.title}</h1>
     <p class="case-type" data-r>${c.type}</p>
     <p class="case-sum" data-r>${c.summary}</p>
     <p data-r style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap"><span class="draft">${t.draft}</span>${p.tbc?`<span class="draft">${t.tbc}</span>`:''}</p>
     <dl class="facts" data-r>
-      <div><dt>${t.company}</dt><dd>${t.companyMap[p.company]||p.company||'—'}</dd></div>
-      <div><dt>${t.cat}</dt><dd>${C[p.cat][lang]}</dd></div>
-      <div><dt>${t.stack}</dt><dd class="ltr">${p.stack.slice(0,3).join(' · ')}</dd></div>
-      <div><dt>${t.site}</dt><dd>${p.link?`<a class="ulink" href="${p.link}" target="_blank" rel="noopener" style="color:var(--primary)">${p.domain} ${IF.OUT}</a>`:t.none}</dd></div>
+      <div><dt>${IF.icon('building')}${t.company}</dt><dd>${t.companyMap[p.company]||p.company||'—'}</dd></div>
+      <div><dt>${IF.icon(IF.CAT_ICON[p.cat])}${t.cat}</dt><dd>${C[p.cat][lang]}</dd></div>
+      <div><dt>${IF.icon('cpu')}${t.stack}</dt><dd><span class="logos">${p.stack.slice(0,3).map(n=>IF.logo(n,true)).join('')}</span></dd></div>
+      <div><dt>${IF.icon('globe')}${t.site}</dt><dd>${p.link?`<a class="ulink" href="${p.link}" target="_blank" rel="noopener" style="color:var(--primary)">${p.domain} ${IF.OUT}</a>`:t.none}</dd></div>
     </dl>
     <div class="hero-shot frame" data-r><div class="frame-bar"><i></i><i></i><i></i><span>${p.domain||(lang==='ar'?'رسم توضيحي':'schematic')}</span></div>${vis}</div>
   </section>
 
   <div class="wrap">
-    <section class="case-sec"><div class="side"><div class="wp"><i></i><span class="label num">01</span><span class="bar"></span></div><h2>${t.problem}</h2><p>${t.problemS}</p></div>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('alert')}</span><div class="wp"><i></i><span class="label num">01</span><span class="bar"></span></div><h2>${t.problem}</h2><p>${t.problemS}</p></div>
       <p class="problem" data-r>${c.problem}</p></section>
 
-    <section class="case-sec"><div class="side"><div class="wp"><i></i><span class="label num">02</span><span class="bar"></span></div><h2>${t.actors}</h2><p>${t.actorsS}</p></div>
-      <div class="actors">${c.actors.map((a,i)=>`<div class="actor" data-r style="transition-delay:${i*80}ms"><div class="av a${i}">${[...a[0]][0]}</div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div></section>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('users')}</span><div class="wp"><i></i><span class="label num">02</span><span class="bar"></span></div><h2>${t.actors}</h2><p>${t.actorsS}</p></div>
+      <div class="actors">${c.actors.map((a,i)=>`<div class="actor" data-r style="transition-delay:${i*80}ms"><div class="av a${i}">${IF.icon('user')}</div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div></section>
 
-    <section class="case-sec"><div class="side"><div class="wp"><i></i><span class="label num">03</span><span class="bar"></span></div><h2>${t.uc}</h2><p>${t.ucS}</p></div>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('route')}</span><div class="wp"><i></i><span class="label num">03</span><span class="bar"></span></div><h2>${t.uc}</h2><p>${t.ucS}</p></div>
       <ol class="flow-steps" id="steps"><span class="flow-fill" aria-hidden="true"></span>
         ${c.steps.map((s,i)=>{ const k=actorIx(s[0]); return `<li class="step"><span class="step-dot num">${i+1}</span>
           <div class="step-card"><span class="who"><i class="av a${k}" style="width:9px;height:9px;margin:0"></i>${s[0]}</span><p>${s[1]}</p></div></li>`; }).join('')}
       </ol></section>
 
-    <section class="case-sec"><div class="side"><div class="wp"><i></i><span class="label num">04</span><span class="bar"></span></div><h2>${t.built}</h2><p>${t.builtS}</p></div>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('wrench')}</span><div class="wp"><i></i><span class="label num">04</span><span class="bar"></span></div><h2>${t.built}</h2><p>${t.builtS}</p></div>
       <ol class="built">${c.built.map((b,i)=>`<li data-r><span class="num">0${i+1}</span>${b}</li>`).join('')}</ol></section>
 
-    <section class="case-sec"><div class="side"><div class="wp"><i></i><span class="label num">05</span><span class="bar"></span></div><h2>${t.stackT}</h2></div>
-      <ul class="stack-big" data-r>${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul></section>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('cpu')}</span><div class="wp"><i></i><span class="label num">05</span><span class="bar"></span></div><h2>${t.stackT}</h2></div>
+      <div class="logos" data-r>${p.stack.map(s=>IF.logo(s)).join('')}</div></section>
 
-    ${p.img2?`<section class="case-sec"><div class="side"><div class="wp"><i></i><span class="label num">06</span><span class="bar"></span></div><h2>${t.more}</h2></div>
+    ${p.img2?`<section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('image')}</span><div class="wp"><i></i><span class="label num">06</span><span class="bar"></span></div><h2>${t.more}</h2></div>
       <div class="gallery"><div class="frame" data-r><div class="frame-bar"><i></i><i></i><i></i><span>dashboard</span></div><div class="frame-view"><img src="${p.img2}" alt="${c.title} dashboard" loading="lazy"></div></div></div></section>`:''}
 
     <a class="next-p" href="${IF.href('project.html?id='+nx.id)}">
@@ -98,6 +98,6 @@ window.afterRender=()=>{
   window._caseScroll=onScroll;
 };
 </script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>

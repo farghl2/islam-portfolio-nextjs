@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <div id="chrome-header"></div>
@@ -15,7 +15,7 @@
 <main id="main"></main>
 <div id="chrome-footer"></div>
 
-<script src="assets/data.js?v=3"></script>
+<script src="assets/data.js?v=4"></script>
 <script>
 const H = {
  en:{
@@ -100,23 +100,32 @@ window.renderPage = (lang) => {
   <section class="hero" id="top">
     <div class="grid-sheet" aria-hidden="true"></div>
     <div class="cross" aria-hidden="true"><i class="cx"></i><i class="cy"></i><b>X 0000 · Y 0000</b></div>
-    <div class="hud"><div class="wrap"><span><span class="dot"></span>${t.hudL}</span><span>${t.hudR}</span></div></div>
-    <div class="wrap">
-      <h1 class="name" aria-label="${t.first} ${t.last}">
-        <span class="w"><span>${t.first}</span></span>
-        <span class="pill"><img src="../../public/hero-bg.webp" alt="" width="1024" height="952"></span>
-        <span class="w"><span>${t.last}</span></span>
-      </h1>
-      <div class="hero-low">
-        <p class="statement">${t.statement}</p>
-        <div class="hero-side">
-          <p>${t.side}</p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="#work">${t.seeWork} ${IF.ARROW}</a>
-            <a class="btn btn-ghost" href="${href('projects.html')}">${t.allWork}</a>
+    <div class="hud"><div class="wrap"><span style="display:inline-flex;align-items:center;gap:8px">${IF.icon('briefcase')}${t.hudL}</span><span style="display:inline-flex;align-items:center;gap:8px">${IF.icon('code')}${t.hudR}</span></div></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="name" aria-label="${t.first} ${t.last}">
+          <span class="w"><span>${t.first}</span></span>
+          <span class="w"><span>${t.last}</span></span>
+        </h1>
+        <div class="hero-low">
+          <p class="statement">${t.statement}</p>
+          <div class="hero-side">
+            <p>${t.side}</p>
+            <div class="logos">${['Next.js','React','NestJS','TypeScript','Tailwind CSS','PostgreSQL','n8n'].map(n=>IF.logo(n)).join('')}</div>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="#work">${IF.icon('layers')}${t.seeWork} ${IF.ARROW}</a>
+              <a class="btn btn-ghost" href="${href('projects.html')}">${IF.icon('dashboard')}${t.allWork}</a>
+            </div>
           </div>
         </div>
       </div>
+      <figure class="portrait">
+        <div class="portrait-box">
+          <img src="../../public/hero-bg.webp" alt="${t.first} ${t.last}" width="1024" height="952">
+          <span class="portrait-tag"><img src="../../public/tools-images/nextjslogo.png" alt="">Full-stack · e-RAMO</span>
+        </div>
+        <figcaption class="portrait-cap"><span>${IF.icon('pin')}${lang==='ar'?'مصر':'Egypt'}</span><span>${IF.icon('globe')}${lang==='ar'?'عربي · English':'English · عربي'}</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -134,13 +143,14 @@ window.renderPage = (lang) => {
           : `<div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>${p.domain}</span></div><div class="frame-view"><img src="${p.img}" alt="${c.title}" loading="lazy"></div></div>`;
         return `<article class="card" style="top:${96+i*14}px">
           <div>
-            <div class="card-n"><span class="num">${String(i+1).padStart(2,'0')} / 05</span><span class="meta"><span class="chip">${companyLabel(p,lang)}</span>${p.tbc?`<span class="draft">${t.tbc}</span>`:''}</span></div>
+            <div class="card-n"><span class="num">${String(i+1).padStart(2,'0')} / 05</span><span class="meta"><span class="chip cat">${IF.icon(IF.CAT_ICON[p.cat])}${window.CATS[p.cat][lang]}</span><span class="chip cat">${IF.icon('building')}${companyLabel(p,lang)}</span>${p.tbc?`<span class="draft">${t.tbc}</span>`:''}</span></div>
             <h3>${c.title}</h3><p class="type">${c.type}</p>
             <p class="sum">${c.summary}</p>
             <p class="label" style="margin:0 0 8px">${t.steps}</p>
             <ol class="mini">${c.steps.slice(0,3).map(s=>`<li><span><b>${s[0]}:</b> ${s[1]}</span></li>`).join('')}</ol>
-            <div class="card-actions"><a class="btn btn-solid" href="${href('project.html?id='+p.id)}">${t.readCase} ${IF.ARROW}</a>
-              ${p.link?`<a class="ulink" href="${p.link}" target="_blank" rel="noopener" style="color:var(--muted)">${t.visit} ${IF.OUT}</a>`:''}</div>
+            <div class="logos" style="margin-bottom:22px">${p.stack.slice(0,4).map(n=>IF.logo(n,true)).join('')}</div>
+            <div class="card-actions"><a class="btn btn-solid" href="${href('project.html?id='+p.id)}">${IF.icon('route')}${t.readCase} ${IF.ARROW}</a>
+              ${p.link?`<a class="ulink" href="${p.link}" target="_blank" rel="noopener" style="color:var(--muted)">${IF.icon('link')} ${t.visit}</a>`:''}</div>
           </div>
           ${vis}
         </article>`;}).join('')}
@@ -149,13 +159,13 @@ window.renderPage = (lang) => {
 
   <section class="section" id="build" style="padding-top:0"><div class="wrap">
     <div class="sec-top"><div><div class="wp"><i></i><span class="label num">WP 02</span><span class="bar"></span></div><h2 class="h2" data-split>${t.buildT}</h2></div></div>
-    <div class="caps">${t.caps.map((c,i)=>`<article class="cap" style="transition-delay:${i*60}ms">${MOTIFS[i]}<h3>${c[0]}</h3><p>${c[1]}</p><a class="ulink" href="${href('project.html?id='+c[3])}">${t.example}: ${c[2]}</a></article>`).join('')}</div>
+    <div class="caps">${t.caps.map((c,i)=>`<article class="cap" style="transition-delay:${i*60}ms"><div class="cap-head"><span class="icon-badge">${IF.icon(['store','shield','languages','workflow'][i])}</span><h3>${c[0]}</h3></div>${MOTIFS[i]}<p>${c[1]}</p><a class="ulink" href="${href('project.html?id='+c[3])}">${t.example}: ${c[2]}</a></article>`).join('')}</div>
   </div></section>
 
   <section class="section" id="experience" style="padding-top:0"><div class="wrap">
     <div class="sec-top"><div><div class="wp"><i></i><span class="label num">WP 03</span><span class="bar"></span></div><h2 class="h2" data-split>${t.xpT}</h2></div>
-      <a class="btn btn-ghost" href="../../public/Islam_mohamed_farghl_CV.pdf" download data-r>${t.cv}</a></div>
-    <div class="xp">${t.xp.map(r=>`<div class="xp-row" data-r><div class="xp-when num">${r.when} ${r.tbc?`<span class="draft">${t.tbc}</span>`:''}</div><div><h3 class="xp-role">${r.role}</h3><p class="xp-co">${r.co}</p></div><ul>${r.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+      <a class="btn btn-ghost" href="../../public/Islam_mohamed_farghl_CV.pdf" download data-r>${IF.icon('download')}${t.cv}</a></div>
+    <div class="xp">${t.xp.map(r=>`<div class="xp-row" data-r><div class="xp-when num">${r.when} ${r.tbc?`<span class="draft">${t.tbc}</span>`:''}</div><div class="co"><span class="co-mark ${r.co.startsWith('Rock')?'alt':''}">${r.co.startsWith('Rock')?'R':'e'}</span><div><h3 class="xp-role">${r.role}</h3><p class="xp-co">${r.co}</p></div></div><ul>${r.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
   </div></section>
 
   <section class="section" id="about" style="padding-top:0"><div class="wrap">
@@ -164,13 +174,13 @@ window.renderPage = (lang) => {
       <div data-r>
         <p class="big">${t.big}</p><p>${t.p}</p>
       </div>
-      <div data-r><p class="label" style="margin:0 0 12px">${lang==='ar'?'التقنيات':'Stack'}</p><dl class="stackgrid" style="margin-top:0">${t.st.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl></div>
+      <div data-r>${[[IF.icon('layers'),'Frontend',['Next.js','React','TypeScript','Tailwind CSS','Zustand','Redux','RxJS','Angular']],[IF.icon('server'),'Backend',['NestJS','PostgreSQL','MySQL']],[IF.icon('workflow'),lang==='ar'?'Automation و تصميم':'Automation & design',['n8n','Figma','shadcn/ui','MUI']]].map(([ic,g,list])=>`<div class="logo-group"><p>${ic}${g}</p><div class="logo-wall">${list.map(n=>`<div class="logo-tile"><img src="${IF.logoSrc(n)}" alt="" loading="lazy">${n}</div>`).join('')}</div></div>`).join('')}</div>
     </div>
   </div></section>
 
   <section class="section" id="faq" style="padding-top:0"><div class="wrap">
     <div class="about"><div><div class="wp"><i></i><span class="label num">WP 05</span><span class="bar"></span></div><h2 class="h2" data-split>${t.faqT}</h2></div>
-    <div class="faq">${t.faq.map(([q,a],i)=>`<div class="qa" data-r><h3 style="margin:0"><button class="qa-b" aria-expanded="false" aria-controls="q${i}"><span>${q}</span><span class="plus" aria-hidden="true"></span></button></h3><div class="acc" id="q${i}" role="region"><div><p>${a}</p></div></div></div>`).join('')}</div></div>
+    <div class="faq">${t.faq.map(([q,a],i)=>`<div class="qa" data-r><h3 style="margin:0"><button class="qa-b" aria-expanded="false" aria-controls="q${i}"><span style="display:inline-flex;gap:12px;align-items:flex-start"><span style="color:var(--primary);margin-top:2px">${IF.icon('help')}</span>${q}</span><span class="plus" aria-hidden="true"></span></button></h3><div class="acc" id="q${i}" role="region"><div><p>${a}</p></div></div></div>`).join('')}</div></div>
   </div></section>`;
 
   const rail=document.getElementById('rail'); const R=IF.C[lang].rail;
@@ -208,6 +218,6 @@ window.afterRender = () => {
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
 };
 </script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>
