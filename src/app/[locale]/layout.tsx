@@ -45,7 +45,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       alternateLocale: locale === "ar" ? ["en_US"] : ["ar_EG"],
     },
     twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
-    icons: { icon: "/islam.webp", apple: "/islam.webp" },
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      apple: "/apple-touch-icon.png",
+    },
     formatDetection: { telephone: false },
   };
 }

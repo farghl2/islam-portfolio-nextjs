@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { type Locale, other, WHATSAPP } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionary";
 import { Icon } from "./icons";
+import { LogoMark } from "./LogoMark";
 
 type Key = "services" | "work" | "with" | "faq";
 
@@ -82,7 +83,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
         <div className="wrap">
           <div className="header-in">
             <Link className="brand" href={home}>
-              <span className="brand-mark" aria-hidden="true" />
+              <LogoMark size={30} />
               <span>{t.name}</span>
             </Link>
             <nav className="nav" aria-label="Primary" ref={navRef}>

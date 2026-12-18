@@ -2,6 +2,7 @@ import { CV, EMAIL, GITHUB, LINKEDIN, TIKTOK, WHATSAPP } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionary";
 import { CopyEmail } from "./CopyEmail";
 import { Icon } from "./icons";
+import { LogoMark } from "./LogoMark";
 
 export function Contact({ t }: { t: Dict }) {
   const c = t.contact;
@@ -28,7 +29,8 @@ export function Contact({ t }: { t: Dict }) {
           <CopyEmail label={c.copy} done={c.copied} />
         </div>
         <div className="foot">
-          <span>
+          <span className="foot-brand">
+            <LogoMark size={28} light />
             © 2026 {t.name} · {c.place}
           </span>
           <nav className="soc" aria-label="Links">

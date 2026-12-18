@@ -59,6 +59,8 @@ export function homeLd(l: Locale): Ld {
       {
         "@type": "ProfessionalService",
         name: "Islam Farghl",
+        logo: `${SITE_URL}/logo-512.png`,
+        image: `${SITE_URL}/logo-512.png`,
         url: url(l),
         founder: { "@id": PERSON_ID },
         areaServed: ["EG", "SA", "AE", "Worldwide"],

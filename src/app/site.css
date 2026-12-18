@@ -575,3 +575,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .btn-solid:hover,.c-wa:hover{transform:scale(1.02);box-shadow:0 12px 28px -12px rgba(37,99,235,.55)}
 .btn-solid:active,.c-wa:active{transform:scale(.95)}
 @media (prefers-reduced-motion:reduce){.btn-solid::after,.c-wa::after{display:none}.btn-solid:hover,.c-wa:hover{transform:none}}
+
+/* ───── Logo B ───── */
+.logo-mark{display:block;flex:none}
+.brand .logo-mark .logo-ring{transform-box:fill-box;transform-origin:center;transition:transform .6s var(--ease)}
+.brand .logo-mark .logo-dot{transition:transform .6s var(--ease)}
+.brand:hover .logo-mark .logo-ring{transform:scale(1.18)}
+.brand:hover .logo-mark .logo-dot{transform:translateY(-3px)}
+.foot-brand{display:inline-flex;align-items:center;gap:10px}
