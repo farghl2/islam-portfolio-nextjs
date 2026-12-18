@@ -3,789 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Islam Farghl — Software Engineer (prototype)</title>
-<meta name="description" content="Prototype of the farghl.com redesign: bilingual, editorial, light.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Islam Farghl · Software Engineer (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-/* ───────── Design system (kept from farghl.com) ───────── */
-:root{
-  --bg:#F8FAFC; --surface:#FFFFFF; --text:#0F1729; --navy:#172554;
-  --primary:#2563EB; --sky:#38BDF8; --muted:#475569; --faint:#64748B;
-  --line:#E2E8F0; --line-strong:#CBD5E1; --sky-wash:#E0F2FE;
-  --radius:8px; --max:1200px; --gutter:clamp(20px,4vw,48px);
-  --ease:cubic-bezier(.2,.7,.1,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
-  --font:"Outfit","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --dir:1;
-}
-[dir=rtl]{--dir:-1}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-[lang=ar] body{font-size:17.5px;line-height:1.85}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:var(--radius);z-index:100;transition:top .2s}
-.skip:focus{top:12px}
-.dir-icon{display:inline-block;transition:transform .35s var(--ease)}
-[dir=rtl] .dir-icon{transform:scaleX(-1)}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-
-/* Labels */
-.eyebrow{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-[lang=ar] .eyebrow{letter-spacing:0;text-transform:none;font-size:14px}
-.tbc{display:inline-block;font-size:12px;font-weight:500;color:#92400E;background:#FEF3C7;border:1px dashed #F59E0B;padding:1px 8px;border-radius:999px;margin-inline-start:8px;vertical-align:middle;letter-spacing:0;text-transform:none}
-
-/* Underline-draw links */
-.ulink{background:linear-gradient(currentColor,currentColor) no-repeat;background-size:0% 1px;background-position:0 100%;transition:background-size .4s var(--ease);padding-bottom:2px}
-[dir=rtl] .ulink{background-position:100% 100%}
-.ulink:hover,.ulink:focus-visible{background-size:100% 1px}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding-inline:20px;border-radius:var(--radius);font-weight:500;font-size:15.5px;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
-.btn-solid{background:var(--navy);color:#fff}
-.btn-solid:hover{background:var(--primary)}
-.btn-ghost{border:1px solid var(--line-strong);background:var(--surface)}
-.btn-ghost:hover{border-color:var(--navy)}
-.btn:hover .dir-icon{transform:translateX(calc(3px * var(--dir))) scaleX(var(--dir))}
-.btn:active{transform:translateY(1px)}
-
-/* ───────── Progress + header ───────── */
-.progress{position:fixed;inset-inline:0;top:0;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;z-index:60}
-[dir=rtl] .progress{transform-origin:right}
-.header{position:sticky;top:0;z-index:50;background:rgba(248,250,252,.92);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
-@supports (backdrop-filter:blur(1px)){.header{background:rgba(248,250,252,.85);backdrop-filter:saturate(1.2) blur(8px)}}
-.header.scrolled{border-bottom-color:var(--line)}
-.header.hide{transform:translateY(-100%)}
-.header-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{font-weight:600;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:0}
-.nav{position:relative;display:flex;gap:28px}
-.nav a{font-size:15px;color:var(--muted);padding-block:6px;transition:color .2s}
-.nav a:hover,.nav a.active{color:var(--text)}
-.nav-ind{position:absolute;bottom:0;height:2px;background:var(--sky);border-radius:2px;left:0;width:0;transition:left .45s var(--ease),width .45s var(--ease),opacity .3s;opacity:0}
-.head-actions{display:flex;align-items:center;gap:12px}
-.lang{font-size:14.5px;font-weight:500;height:38px;padding-inline:12px;border-radius:var(--radius);border:1px solid var(--line-strong);background:var(--surface);transition:border-color .2s}
-.lang:hover{border-color:var(--navy)}
-.head-cta{height:38px;font-size:14.5px;padding-inline:14px}
-@media (max-width:860px){.nav{display:none}.head-cta{display:none}}
-
-/* ───────── Hero ───────── */
-.hero{padding-block:clamp(48px,8vw,104px) clamp(40px,6vw,72px)}
-.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(32px,6vw,80px);align-items:end}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
-.status{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted);margin-bottom:28px}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px var(--sky-wash)}
-.h1{font-size:clamp(44px,7.2vw,92px);line-height:1;font-weight:600;letter-spacing:-.035em;margin:0 0 28px;color:var(--navy)}
-[lang=ar] .h1{letter-spacing:0;line-height:1.2}
-.h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
-.h1 .line>span{display:inline-block}
-.h1 .role{display:block;font-size:.42em;font-weight:400;letter-spacing:-.015em;color:var(--text);margin-top:.35em;line-height:1.2}
-[lang=ar] .h1 .role{letter-spacing:0;line-height:1.5}
-.lede{font-size:clamp(18px,1.6vw,20.5px);color:var(--muted);max-width:36em;margin:0 0 36px}
-.lede strong{color:var(--text);font-weight:500}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.portrait{position:relative}
-.portrait-frame{aspect-ratio:4/4.4;border-radius:var(--radius);overflow:hidden;background:#E2E8F0}
-.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.portrait figcaption{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--faint)}
-.facts{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.facts>div{padding:20px 0;padding-inline-end:20px}
-.facts>div+div{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
-.facts dt{font-size:13px;color:var(--faint);margin-bottom:6px}
-.facts dd{margin:0;font-weight:500;font-size:16px}
-@media (max-width:860px){.facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-inline-start:0;padding-inline-start:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line)}}
-
-/* Hero entrance (only when JS) */
-.js .h1 .line>span{transform:translateY(105%)}
-.js .status,.js .lede,.js .hero-actions,.js .facts>div{opacity:0;transform:translateY(12px)}
-.js .portrait-frame{clip-path:inset(100% 0 0 0)}
-.js .portrait-frame img{transform:scale(1.08)}
-.js .portrait figcaption{opacity:0}
-.loaded .h1 .line>span{transform:none;transition:transform .9s var(--ease)}
-.loaded .h1 .line:nth-child(2)>span{transition-delay:.08s}
-.loaded .status{opacity:1;transform:none;transition:opacity .6s,transform .6s var(--ease)}
-.loaded .lede{opacity:1;transform:none;transition:opacity .6s .25s,transform .6s .25s var(--ease)}
-.loaded .hero-actions{opacity:1;transform:none;transition:opacity .6s .35s,transform .6s .35s var(--ease)}
-.loaded .facts>div{opacity:1;transform:none;transition:opacity .6s,transform .6s var(--ease)}
-.loaded .facts>div:nth-child(1){transition-delay:.45s}.loaded .facts>div:nth-child(2){transition-delay:.52s}.loaded .facts>div:nth-child(3){transition-delay:.59s}.loaded .facts>div:nth-child(4){transition-delay:.66s}
-.loaded .portrait-frame{clip-path:inset(0 0 0 0);transition:clip-path 1.1s .1s var(--ease-in-out)}
-.loaded .portrait-frame img{transform:none;transition:transform 1.6s .1s var(--ease)}
-.loaded .portrait figcaption{opacity:1;transition:opacity .6s .9s}
-
-/* ───────── Focus strip (marquee) ───────── */
-.strip{border-block:1px solid var(--line);background:var(--surface);overflow:hidden}
-.strip-track{display:flex;width:max-content;animation:marquee 60s linear infinite}
-.strip:hover .strip-track{animation-play-state:paused}
-[dir=rtl] .strip-track{animation-name:marquee-rtl}
-.strip ul{display:flex;margin:0;padding:0;list-style:none}
-.strip li{padding:18px 28px;font-size:16px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:28px}
-.strip li::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--line-strong);margin-inline-start:28px}
-@keyframes marquee{to{transform:translateX(-50%)}}
-@keyframes marquee-rtl{to{transform:translateX(50%)}}
-
-/* ───────── Sections ───────── */
-.section{padding-block:clamp(72px,10vw,128px)}
-.sec-head{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-bottom:clamp(36px,5vw,56px);align-items:baseline}
-@media (max-width:860px){.sec-head{grid-template-columns:1fr;gap:10px}}
-.sec-num{font-size:14px;color:var(--faint);display:flex;align-items:center;gap:12px}
-.sec-num::after{content:"";flex:1;height:1px;background:var(--line-strong);transform-origin:left;max-width:80px}
-[dir=rtl] .sec-num::after{transform-origin:right}
-.h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:0;color:var(--navy)}
-[lang=ar] .h2{letter-spacing:0;line-height:1.35}
-.sec-intro{color:var(--muted);max-width:40em;margin:14px 0 0}
-
-/* Reveal on scroll (progressive) */
-.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
-.js [data-reveal].in{opacity:1;transform:none}
-.js .sec-head .sec-num::after{transform:scaleX(0);transition:transform .8s .15s var(--ease)}
-.js .sec-head.in .sec-num::after{transform:scaleX(1)}
-
-/* ───────── Work index ───────── */
-.work{border-top:1px solid var(--line-strong)}
-.row{border-bottom:1px solid var(--line)}
-.row-btn{width:100%;display:grid;grid-template-columns:56px 1.4fr 1fr 150px 28px;gap:20px;align-items:center;padding:26px 4px;text-align:start;transition:background-color .3s}
-.row-btn:hover{background:rgba(255,255,255,.7)}
-.row-num{font-size:14px;color:var(--faint);transition:color .3s}
-.row-title{font-size:clamp(20px,2.2vw,27px);font-weight:500;letter-spacing:-.015em;transition:transform .45s var(--ease),color .3s}
-[lang=ar] .row-title{letter-spacing:0}
-.row-type{color:var(--muted);font-size:15.5px}
-.row-ctx{font-size:14px;color:var(--faint);text-align:end}
-.row-plus{width:28px;height:28px;position:relative;border-radius:50%;border:1px solid var(--line-strong);transition:transform .45s var(--ease),background-color .3s,border-color .3s}
-.row-plus::before,.row-plus::after{content:"";position:absolute;inset:50% auto auto 50%;width:10px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
-.row-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
-.row-btn:hover .row-title{transform:translateX(calc(8px * var(--dir)));color:var(--primary)}
-.row-btn:hover .row-num{color:var(--primary)}
-.row[open] .row-plus{transform:rotate(45deg);background:var(--navy);border-color:var(--navy);color:#fff}
-.row[open] .row-title{color:var(--navy)}
-@media (max-width:860px){
-  .row-btn{grid-template-columns:36px 1fr 28px;row-gap:4px}
-  .row-type{grid-column:2;grid-row:2}
-  .row-ctx{display:none}
-  .row-plus{grid-column:3;grid-row:1}
-}
-.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease-in-out)}
-.row[open] .panel{grid-template-rows:1fr}
-.panel>div{overflow:hidden}
-.panel-in{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,56px);padding:8px 4px 40px;padding-inline-start:76px;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s var(--ease)}
-.row[open] .panel-in{opacity:1;transform:none;transition-delay:.15s}
-@media (max-width:860px){.panel-in{grid-template-columns:1fr;padding-inline-start:4px}}
-.shot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);aspect-ratio:16/10}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.shot.schematic{display:grid;place-items:center;padding:20px}
-.p-label{font-size:13px;color:var(--faint);margin:0 0 6px}
-.p-text{margin:0 0 22px;color:var(--text)}
-.p-list{margin:0 0 22px;padding:0;list-style:none}
-.p-list li{padding-block:7px;border-top:1px solid var(--line);color:var(--muted);display:flex;gap:12px}
-.p-list li::before{content:"";flex:none;width:6px;height:1.5px;background:var(--primary);margin-top:.85em}
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
-.stack li{font-size:13.5px;padding:3px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--muted);direction:ltr}
-.ext{font-weight:500;color:var(--primary);display:inline-flex;gap:6px;align-items:center}
-
-/* Cursor-follow preview */
-.preview{position:fixed;top:0;left:0;width:300px;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .35s var(--ease);box-shadow:0 10px 30px -12px rgba(15,23,41,.35);border:1px solid var(--line);background:#fff}
-.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.preview img{width:100%;height:100%;object-fit:cover;object-position:top}
-@media (hover:none),(max-width:1000px){.preview{display:none}}
-
-/* Schematic SVGs */
-.flow{width:100%;height:auto;font-family:var(--font)}
-.flow .edge{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:4 5}
-.flow .edge-live{fill:none;stroke:var(--primary);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
-.row[open] .flow .edge-live{animation:draw 1.6s .4s var(--ease-in-out) forwards}
-.flow .node rect{fill:#fff;stroke:var(--line-strong)}
-.flow .node text{font-size:12.5px;fill:var(--text)}
-.flow .node .sub{font-size:10.5px;fill:var(--faint)}
-.flow .node{opacity:.35;transition:opacity .4s}
-.row[open] .flow .node{opacity:1}
-.row[open] .flow .node:nth-of-type(2){transition-delay:.5s}.row[open] .flow .node:nth-of-type(3){transition-delay:.9s}.row[open] .flow .node:nth-of-type(4){transition-delay:1.3s}.row[open] .flow .node:nth-of-type(5){transition-delay:1.5s}
-.flow .node.key rect{stroke:var(--primary)}
-.flow .node.warn rect{stroke:#F59E0B}
-.flow .packet{fill:var(--sky);opacity:0}
-.row[open] .flow .packet{animation:packet 2.2s .4s var(--ease-in-out) 2 forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes packet{0%{opacity:0;offset-distance:0%}8%{opacity:1}92%{opacity:1}100%{opacity:0;offset-distance:100%}}
-
-/* ───────── What I build ───────── */
-.build{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong)}
-.build>article{padding:28px 0;padding-inline-end:28px}
-.build>article+article{padding-inline-start:28px;border-inline-start:1px solid var(--line)}
-@media (max-width:960px){.build{grid-template-columns:1fr 1fr}.build>article:nth-child(3){border-inline-start:0;padding-inline-start:0}.build>article:nth-child(n+3){border-top:1px solid var(--line)}}
-@media (max-width:560px){.build{grid-template-columns:1fr}.build>article{border-inline-start:0!important;padding-inline-start:0!important}.build>article+article{border-top:1px solid var(--line)}}
-.build h3{font-size:20px;font-weight:500;margin:14px 0 10px;letter-spacing:-.01em}
-.build p{margin:0 0 16px;color:var(--muted);font-size:16px}
-.build .see{font-size:14.5px;color:var(--primary);font-weight:500}
-.b-idx{font-size:13px;color:var(--faint)}
-
-/* ───────── Experience ───────── */
-.xp{border-top:1px solid var(--line-strong)}
-.xp-row{display:grid;grid-template-columns:200px 1fr 1.3fr;gap:32px;padding-block:32px;border-bottom:1px solid var(--line)}
-@media (max-width:860px){.xp-row{grid-template-columns:1fr;gap:8px}}
-.xp-when{font-size:15px;color:var(--faint)}
-.xp-role{font-size:21px;font-weight:500;margin:0;letter-spacing:-.01em}
-.xp-co{color:var(--muted);margin:4px 0 0}
-.xp ul{margin:0;padding:0;list-style:none}
-.xp li{color:var(--muted);padding-block:5px;display:flex;gap:12px}
-.xp li::before{content:"";flex:none;width:6px;height:1.5px;background:var(--sky);margin-top:.85em}
-.cv{margin-top:28px}
-
-/* ───────── About ───────── */
-.about-grid{display:grid;grid-template-columns:200px 1fr 1fr;gap:32px}
-@media (max-width:960px){.about-grid{grid-template-columns:1fr}}
-.about-body p{margin:0 0 18px;font-size:19px;color:var(--text)}
-.about-body p+p{color:var(--muted);font-size:17px}
-.next{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-.next h3{margin:0 0 6px;font-size:19px;font-weight:500}
-.next>p{margin:0 0 18px;color:var(--muted);font-size:15.5px}
-.next ol{margin:0;padding:0;list-style:none;counter-reset:n}
-.next li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding-block:12px;border-top:1px solid var(--line)}
-.next li::before{content:counter(n,decimal-leading-zero);font-size:13px;color:var(--primary);padding-top:3px}
-.next li b{font-weight:500;display:block}
-.next li span{color:var(--muted);font-size:15px}
-.edu{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-.edu b{font-weight:500;display:block}
-.edu span{color:var(--muted);font-size:15.5px}
-.stacklist{margin-top:28px;display:grid;gap:10px;font-size:15.5px}
-.stacklist div{display:grid;grid-template-columns:130px 1fr;gap:12px}
-.stacklist dt{color:var(--faint)}
-.stacklist dd{margin:0;direction:ltr;text-align:start}
-[dir=rtl] .stacklist dd{text-align:right}
-
-/* ───────── FAQ ───────── */
-.faq{border-top:1px solid var(--line-strong);max-width:880px}
-.qa{border-bottom:1px solid var(--line)}
-.qa-btn{width:100%;display:flex;justify-content:space-between;gap:24px;padding:24px 0;text-align:start;font-size:19px;font-weight:500}
-.qa-btn:hover{color:var(--primary)}
-.qa .row-plus{flex:none;margin-top:2px}
-.qa[open] .row-plus{transform:rotate(45deg);background:var(--navy);border-color:var(--navy);color:#fff}
-.qa .panel>div>p{margin:0 0 26px;color:var(--muted);max-width:44em;opacity:0;transition:opacity .4s}
-.qa[open] .panel{grid-template-rows:1fr}
-.qa[open] .panel>div>p{opacity:1;transition-delay:.12s}
-
-/* ───────── Contact ───────── */
-.contact{background:var(--navy);color:#fff;padding-block:clamp(72px,10vw,128px)}
-.contact .eyebrow{color:#93C5FD}
-.contact h2{font-size:clamp(34px,5vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin:16px 0 18px;max-width:14em}
-[lang=ar] .contact h2{letter-spacing:0;line-height:1.3}
-.contact .sub{color:#CBD5E1;max-width:34em;margin:0 0 44px;font-size:18px}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-block:22px;border-block:1px solid rgba(255,255,255,.16)}
-.mail a{font-size:clamp(22px,3.2vw,38px);font-weight:500;letter-spacing:-.015em;direction:ltr}
-.copy{display:inline-flex;align-items:center;gap:8px;height:38px;padding-inline:14px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.3);font-size:14.5px;color:#fff;transition:background-color .25s,border-color .25s}
-.copy:hover{background:rgba(255,255,255,.08);border-color:#fff}
-.copy svg path{stroke-dasharray:24;stroke-dashoffset:24}
-.copy.done svg path{stroke-dashoffset:0;transition:stroke-dashoffset .4s var(--ease)}
-.copy .ic-copy{display:block}.copy .ic-ok{display:none}
-.copy.done .ic-copy{display:none}.copy.done .ic-ok{display:block}
-.channels{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
-.channels a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.16);color:#E2E8F0;transition:color .2s}
-.channels a+a{padding-inline-start:24px}
-.channels a:not(:last-child){padding-inline-end:24px;border-inline-end:1px solid rgba(255,255,255,.16)}
-.channels a:hover{color:#fff}
-.channels a .dir-icon{color:var(--sky)}
-.channels a:hover .dir-icon{transform:translate(calc(3px * var(--dir)),-3px) scaleX(var(--dir))}
-@media (max-width:860px){.channels{grid-template-columns:1fr 1fr}.channels a:nth-child(2){border-inline-end:0}.channels a:nth-child(3){padding-inline-start:0}}
-.footer{background:var(--navy);color:#94A3B8;font-size:14px;border-top:1px solid rgba(255,255,255,.1)}
-.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px}
-
-/* Language switch transition */
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:var(--ease)}
-.swap-fallback main,.swap-fallback .header{opacity:0;transition:opacity .18s}
-
-/* Prototype badge */
-.proto{position:fixed;inset-block-end:16px;inset-inline-start:16px;z-index:70;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted);box-shadow:0 4px 14px -8px rgba(15,23,41,.3)}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
-  .js [data-reveal],.js .status,.js .lede,.js .hero-actions,.js .facts>div,.js .portrait figcaption{opacity:1!important;transform:none!important}
-  .js .h1 .line>span,.js .portrait-frame img{transform:none!important}
-  .js .portrait-frame{clip-path:none!important}
-  .flow .edge-live{stroke-dashoffset:0}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#work" data-i18n="skip">Skip to work</a>
-<div class="progress" aria-hidden="true"></div>
+<div id="chrome-header"></div>
+<nav class="rail" id="rail" aria-label="Sections"><span class="rail-line"></span><span class="rail-fill"></span></nav>
+<main id="main"></main>
+<div id="chrome-footer"></div>
 
-<header class="header" id="top">
-  <div class="wrap header-in">
-    <a class="brand" href="#top" aria-label="Islam Farghl — home">
-      <span class="brand-mark" aria-hidden="true">IF</span>
-      <span data-i18n="name">Islam Farghl</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <span class="nav-ind" aria-hidden="true"></span>
-    </nav>
-    <div class="head-actions">
-      <button class="lang" id="lang" type="button" lang="ar" aria-label="Switch language">العربية</button>
-      <a class="btn btn-solid head-cta" href="#contact" data-i18n="cta">Get in touch</a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="status"><i aria-hidden="true"></i><span data-i18n="hero.status">Software Engineer at e-RAMO · Egypt</span></p>
-          <h1 class="h1">
-            <span class="line"><span data-i18n="name">Islam Farghl</span></span>
-            <span class="line"><span class="role" data-i18n="hero.role">Full-stack engineer building marketplaces, CRMs and SaaS, in Arabic and English.</span></span>
-          </h1>
-          <p class="lede" data-i18n-html="hero.lede">I build web products end to end with <strong>Next.js, React, NestJS and TypeScript</strong>: public platforms, the dashboards that run them, and the automations around them. Now growing into <strong>applied AI engineering</strong>: reliable systems around AI models.</p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="#work"><span data-i18n="hero.work">See selected work</span> <svg class="dir-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-            <a class="btn btn-ghost" href="#contact" data-i18n="cta">Get in touch</a>
-          </div>
-        </div>
-        <figure class="portrait" style="margin:0">
-          <div class="portrait-frame"><img src="../../public/hero-bg.webp" alt="Portrait of Islam Farghl" width="1024" height="952" data-i18n-alt="hero.alt"></div>
-          <figcaption><span data-i18n="name">Islam Farghl</span><span data-i18n="hero.loc">Egypt</span></figcaption>
-        </figure>
-      </div>
-      <dl class="facts">
-        <div><dt data-i18n="f.now">Now</dt><dd data-i18n="f.nowv">Software Engineer, e-RAMO</dd></div>
-        <div><dt data-i18n="f.stack">Core stack</dt><dd class="ltr">Next.js · React · NestJS · TS</dd></div>
-        <div><dt data-i18n="f.lang">Builds in</dt><dd data-i18n="f.langv">Arabic &amp; English (RTL)</dd></div>
-        <div><dt data-i18n="f.next">Growing into</dt><dd data-i18n="f.nextv">Applied AI engineering</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- FOCUS STRIP -->
-  <div class="strip" aria-label="Focus areas">
-    <div class="strip-track" id="strip"></div>
-  </div>
-
-  <!-- WORK -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-num">01</span>
-        <div>
-          <h2 class="h2" data-i18n="work.title">Selected work</h2>
-          <p class="sec-intro" data-i18n="work.intro">Five projects that show what I build: two platforms I work on at e-RAMO, a full-stack store, a personal AI automation, and my graduation project.</p>
-        </div>
-      </div>
-      <div class="work" id="work-list"></div>
-      <div style="margin-top:48px" data-reveal>
-        <p class="eyebrow" data-i18n="work.other">Other work</p>
-        <p id="other" style="color:var(--muted);margin:10px 0 0;max-width:60em"></p>
-      </div>
-    </div>
-  </section>
-  <div class="preview" aria-hidden="true"><img alt=""></div>
-
-  <!-- WHAT I BUILD -->
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-num">02</span>
-        <h2 class="h2" data-i18n="build.title">What I build</h2>
-      </div>
-      <div class="build" id="build"></div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="section" id="experience" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-num">03</span>
-        <h2 class="h2" data-i18n="xp.title">Experience</h2>
-      </div>
-      <div class="xp" id="xp"></div>
-      <a class="btn btn-ghost cv" href="../../public/Islam_mohamed_farghl_CV.pdf" download data-reveal><span data-i18n="xp.cv">Download CV (PDF)</span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m-4-4 4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section" id="about" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-num">04</span>
-        <h2 class="h2" data-i18n="about.title">About</h2>
-      </div>
-      <div class="about-grid">
-        <div></div>
-        <div class="about-body" data-reveal>
-          <p data-i18n="about.p1">I'm a software engineer in Egypt. I like the unglamorous parts of a product: the admin dashboard, the permission rules, the edge cases in a checkout, the Arabic layout that has to be as good as the English one.</p>
-          <p data-i18n="about.p2">At e-RAMO I work on iTashteeb and Employer Magazine. Before that, at RockaiDev, I built a CRM, a real-estate platform and a full-stack medical-supplies store. I studied at the Faculty of Navigation Science &amp; Space Technology, which is where I learned to think in systems.</p>
-          <div class="edu">
-            <b data-i18n="about.edu">Faculty of Navigation Science &amp; Space Technology, Beni-Suef University</b>
-            <span data-i18n="about.edu2">B.Sc., Space Navigation program</span><span class="tbc" data-i18n="tbc">To confirm: year</span>
-          </div>
-          <dl class="stacklist">
-            <div><dt data-i18n="s.fe">Frontend</dt><dd>Next.js, React, TypeScript, Tailwind, Zustand, TanStack Query, Angular</dd></div>
-            <div><dt data-i18n="s.be">Backend</dt><dd>NestJS, Node.js, PostgreSQL, MySQL, REST, JWT</dd></div>
-            <div><dt data-i18n="s.ai">Automation &amp; AI</dt><dd>n8n, LLM APIs, webhooks</dd></div>
-          </dl>
-        </div>
-        <aside class="next" data-reveal>
-          <h3 data-i18n="next.title">Where I'm heading</h3>
-          <p data-i18n="next.intro">Applied AI engineering: making AI features behave predictably inside real products.</p>
-          <ol>
-            <li><div><b data-i18n="next.1">Knowledge base</b><span data-i18n="next.1d">Give the model the right, current facts, not guesses.</span></div></li>
-            <li><div><b data-i18n="next.2">Guardrails</b><span data-i18n="next.2d">Limit what it can say and do, and fail safely.</span></div></li>
-            <li><div><b data-i18n="next.3">Checks</b><span data-i18n="next.3d">Validate outputs before they reach a user or a database.</span></div></li>
-            <li><div><b data-i18n="next.4">Evaluation</b><span data-i18n="next.4d">Measure quality with test sets, not impressions.</span></div></li>
-          </ol>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-num">05</span>
-        <h2 class="h2" data-i18n="faq.title">Questions people ask</h2>
-      </div>
-      <div class="about-grid"><div></div><div class="faq" id="faq-list" style="grid-column:span 2"></div></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="c.eyebrow">Contact</p>
-      <h2 data-i18n="c.title" data-reveal>Let's talk about what you're building.</h2>
-      <p class="sub" data-i18n="c.sub" data-reveal>I'm a full-time engineer at e-RAMO, and I'm always happy to talk about product engineering, Arabic/English platforms and AI systems.</p>
-      <div class="mail" data-reveal>
-        <a href="mailto:islamfarghl2020@gmail.com" class="ulink">islamfarghl2020@gmail.com</a>
-        <button class="copy" id="copy" type="button">
-          <svg class="ic-copy" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3H3.5A1.5 1.5 0 0 0 2 4.5V11" fill="none" stroke="currentColor" stroke-width="1.4" style="stroke-dasharray:none"/></svg>
-          <svg class="ic-ok" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#38BDF8" stroke-width="1.8"/></svg>
-          <span data-i18n="c.copy">Copy</span>
-        </button>
-      </div>
-      <nav class="channels" aria-label="Contact channels" data-reveal>
-        <a href="https://www.linkedin.com/in/farghl2" target="_blank" rel="noopener">LinkedIn <svg class="dir-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a href="https://github.com/farghl2" target="_blank" rel="noopener">GitHub <svg class="dir-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a href="https://wa.me/201122882154" target="_blank" rel="noopener"><span data-i18n="c.wa">WhatsApp</span> <svg class="dir-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a href="../../public/Islam_mohamed_farghl_CV.pdf" download><span data-i18n="c.cv">CV (PDF)</span> <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="color:var(--sky)"><path d="M8 2v9m-4-4 4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-      </nav>
-    </div>
-  </section>
-</main>
-<footer class="footer">
-  <div class="wrap">
-    <span>© 2026 <span data-i18n="name">Islam Farghl</span></span>
-    <span data-i18n="foot">Built with Next.js · English / العربية</span>
-  </div>
-</footer>
-<div class="proto" data-i18n="proto">Prototype · not the final copy</div>
-
+<script src="assets/data.js"></script>
 <script>
-/* ───────── Content ───────── */
-const PROJECTS = [
-  { id:'itashteeb', img:'../../public/projects/itashteeb.png', link:'https://itashteeb.com', linkLabel:'itashteeb.com',
-    stack:['Next.js','React','TypeScript','next-intl','Zustand','Tailwind CSS','React + Vite (dashboard)'],
-    en:{ title:'iTashteeb', type:'Construction & finishing marketplace', ctx:'e-RAMO',
-      problem:'People in Egypt who want to build or finish a home have no single, trusted place to find, compare and hire architects, finishing companies and contractors.',
-      built:['Public marketplace connecting clients with architects, finishing and contracting companies, with idea books for inspiration.','Tender flow: clients post a job, contractors submit proposals and quotations.','Contractor and admin dashboard for proposals, quotations and operations, fully Arabic/English.'] },
-    ar:{ title:'iTashteeb (إي تشطيب)', type:'منصة للمقاولات والتشطيبات', ctx:'e-RAMO',
-      problem:'اللي عايز يبني أو يشطّب بيته في مصر مالوش مكان واحد موثوق يلاقي فيه المهندسين وشركات التشطيب والمقاولين ويقارن بينهم.',
-      built:['منصة بتوصّل العملاء بالمهندسين وشركات التشطيب والمقاولات، وفيها كتب أفكار (Idea books) للإلهام.','نظام مناقصات: العميل بينزّل طلبه، والمقاولين بيقدّموا عروض وأسعار.','لوحة تحكم للمقاولين والإدارة لإدارة العروض والأسعار والتشغيل، بالعربي والإنجليزي.'] } },
-  { id:'employer', img:'../../public/projects/employermagazine.png', link:'https://employermagazine.com', linkLabel:'employermagazine.com',
-    stack:['Next.js','React','Vite','TypeScript','Zustand','RBAC','Tailwind CSS'],
-    en:{ title:'Employer Magazine', type:'Recruitment platform & ATS', ctx:'e-RAMO',
-      problem:'Job seekers need a fast way to find roles by city and field; hiring teams need one place to manage vacancies and applicants with the right permissions.',
-      built:['Job portal with search by city and role, company directory and a CV builder.','Applicant tracking dashboard for hiring teams: vacancy workflows and billing.','Role-based access control: what each team member can see and do.'] },
-    ar:{ title:'Employer Magazine', type:'منصة توظيف ونظام ATS', ctx:'e-RAMO',
-      problem:'الباحث عن شغل محتاج يلاقي وظايف بسرعة حسب المدينة والمجال، وفريق التوظيف محتاج مكان واحد يدير فيه الوظايف والمتقدمين بصلاحيات واضحة.',
-      built:['بوابة وظايف فيها بحث بالمدينة والمسمى، ودليل شركات، وأداة لعمل الـ CV.','لوحة متابعة المتقدمين (ATS) لفرق التوظيف: مراحل الوظيفة والفواتير.','نظام صلاحيات (RBAC): كل عضو في الفريق يشوف ويعمل اللي مسموح له بيه بس.'] } },
-  { id:'kmc', img:'../../public/projects/kmc.jpg', link:'https://kandilmedicalortho.com', linkLabel:'kandilmedicalortho.com',
-    stack:['Next.js','React','NestJS','TypeScript','JWT','SendGrid'],
-    en:{ title:'KMC Medical', type:'Dental supplies store: storefront, admin, backend', ctx:'RockaiDev',
-      problem:'A dental and orthodontic supplier needed to sell online, with a team managing products and orders behind it.',
-      built:['Storefront for browsing and ordering dental and orthodontic supplies.','Admin dashboard for products, orders and customers.','NestJS backend: authentication (JWT), payments and transactional email.'] },
-    ar:{ title:'KMC Medical', type:'متجر مستلزمات أسنان: واجهة، ولوحة تحكم، وباك إند', ctx:'RockaiDev',
-      problem:'مورّد مستلزمات أسنان وتقويم كان محتاج يبيع أونلاين، ووراه فريق بيدير المنتجات والطلبات.',
-      built:['واجهة متجر لتصفّح وطلب مستلزمات الأسنان والتقويم.','لوحة تحكم للمنتجات والطلبات والعملاء.','باك إند بـ NestJS: تسجيل دخول (JWT)، ودفع، وإيميلات للطلبات.'] } },
-  { id:'n8n', schematic:'flow', stack:['n8n','LLM API','Webhooks','Google Sheets / CRM'], tbc:true,
-    en:{ title:'AI lead qualification', type:'Automation with n8n', ctx:'Personal project',
-      problem:'Sales teams lose time on leads that will never buy, and reply too slowly to the ones that will.',
-      built:['New leads arrive by webhook from a form.','An AI step scores each lead against clear criteria and explains why.','Qualified leads go to the CRM and notify the team; unclear ones are flagged for a human instead of guessed.'] },
-    ar:{ title:'تأهيل العملاء المحتملين بالـ AI', type:'Automation بـ n8n', ctx:'مشروع شخصي',
-      problem:'فرق المبيعات بتضيّع وقت مع عملاء مش هيشتروا، وبترد متأخر على اللي هيشتروا.',
-      built:['العملاء الجداد بيوصلوا من فورم عن طريق webhook.','خطوة AI بتقيّم كل عميل على معايير واضحة وبتشرح السبب.','العميل المؤهَّل بيروح للـ CRM والفريق بيوصله تنبيه، واللي مش واضح بيتعلّم لمراجعة بشرية بدل التخمين.'] } },
-  { id:'airport', schematic:'airport', stack:['Mixed Reality','AI'], tbc:true,
-    en:{ title:'Mixed Reality & AI Airport Navigation', type:'Graduation project', ctx:'Beni-Suef University',
-      problem:'Airports are large, unfamiliar and stressful; travellers need guidance that appears where they are looking.',
-      built:['A mixed-reality guidance system for finding your way inside an airport.','AI-assisted route guidance.','Faculty of Navigation Science & Space Technology.'] },
-    ar:{ title:'نظام ملاحة داخل المطارات بالواقع المختلط والـ AI', type:'مشروع التخرج', ctx:'جامعة بني سويف',
-      problem:'المطارات كبيرة ومش مألوفة ومرهقة، والمسافر محتاج إرشاد يظهر قدامه في المكان اللي بيبص فيه.',
-      built:['نظام إرشاد بالواقع المختلط للتنقل جوه المطار.','توجيه المسار بمساعدة الـ AI.','كلية علوم الملاحة وتكنولوجيا الفضاء.'] } },
+const H = {
+ en:{
+  hudL:'Software Engineer at <b>e-RAMO</b>', hudR:'Full-stack · Arabic / English',
+  first:'Islam', last:'Farghl',
+  statement:'Full-stack software engineer. I build marketplaces, CRMs and SaaS products end to end, in <em>Arabic and English</em>.',
+  side:'Next.js, React, NestJS and TypeScript. Public platforms, the dashboards that run them, and the automations around them.',
+  seeWork:'See the work', allWork:'All 13 projects',
+  strip:['Marketplaces','CRM & leads','Recruitment & ATS','Commerce','Arabic / English RTL','Dashboards & RBAC','n8n AI automation'],
+  workT:'Selected<br>work', workP:'Five projects, each with the use case behind it: who uses it, what they do, and what I built.',
+  readCase:'Read the use case', visit:'Visit site', steps:'Use case',
+  buildT:'What I<br>build',
+  caps:[
+   ['Marketplaces','Two-sided platforms where clients find, compare and hire providers.','iTashteeb','itashteeb'],
+   ['Dashboards & permissions','The admin and team tools behind a product, with role-based access.','Employer Magazine','employer'],
+   ['Arabic / English, properly','Right-to-left layouts designed in, not flipped at the end.','Bariqe Al-Tamyoz','bariq'],
+   ['AI automation','n8n workflows that use AI with clear rules and a human in the loop.','Lead qualification','n8n']],
+  example:'Example',
+  xpT:'Experience', tbc:'To confirm', cv:'Download CV',
+  xp:[
+   {when:'— Present', tbc:true, role:'Software Engineer', co:'e-RAMO for Digital Solutions', pts:['iTashteeb: marketplace, plus contractor and admin dashboard.','Employer Magazine: job portal, plus ATS with role-based access.','Arabic/English products with full RTL support.']},
+   {when:'2024 — 2025', role:'Full-Stack Engineer', co:'RockaiDev', pts:['PropAI CRM: roles, lead management, dashboards.','Done Egypt: multilingual real-estate platform with maps.','KMC Medical: storefront, admin dashboard and NestJS backend.']}],
+  aboutT:'About',
+  big:'Software engineer, full-stack. I build web products with Next.js, React, NestJS and TypeScript: the public platform, the admin dashboard and the backend, in Arabic and English.',
+  p:'At e-RAMO I work on iTashteeb and Employer Magazine. Before that, at RockaiDev, I worked on a CRM, a real-estate platform and a medical-supplies store.',
+  st:[['Frontend','Next.js, React, TypeScript, Tailwind, Zustand, TanStack Query, Angular'],['Backend','NestJS, Node.js, PostgreSQL, MySQL, REST, JWT'],['Automation & AI','n8n, LLM APIs, webhooks']],
+  faqT:'Questions<br>people ask',
+  faq:[
+   ['Who is Islam Farghl?','Islam Farghl is a full-stack software engineer at e-RAMO in Egypt. He builds full-stack web products (marketplaces, CRMs, recruitment platforms and SaaS) with Next.js, React, NestJS and TypeScript, in Arabic and English.'],
+   ['What has he built?','iTashteeb, a construction and finishing marketplace; Employer Magazine, a job portal and applicant tracking system; KMC Medical, a dental supplies store with admin dashboard and NestJS backend; and AI automations with n8n.'],
+   ['Does he build Arabic (RTL) products?','Yes. Most of his production work is bilingual Arabic/English with full right-to-left support.'],
+   ['How can I contact him?','Email islamfarghl2020@gmail.com or LinkedIn (linkedin.com/in/farghl2). He works full-time at e-RAMO.']]
+ },
+ ar:{
+  hudL:'Software Engineer في <b>e-RAMO</b>', hudR:'Full-stack · عربي / إنجليزي',
+  first:'إسلام', last:'فرغل',
+  statement:'Software engineer، Full-stack. ببني منصات و CRM ومنتجات SaaS من أولها لآخرها، <em>بالعربي والإنجليزي</em>.',
+  side:'Next.js و React و NestJS و TypeScript. المنصات اللي الناس بتستخدمها، ولوحات التحكم اللي بتشغّلها، والـ automations اللي حواليها.',
+  seeWork:'شوف الأعمال', allWork:'كل المشاريع (13)',
+  strip:['منصات وأسواق','CRM وعملاء','توظيف و ATS','تجارة إلكترونية','عربي / إنجليزي RTL','لوحات تحكم وصلاحيات','Automation بالـ AI'],
+  workT:'أعمال<br>مختارة', workP:'خمس مشاريع، وكل مشروع معاه الـ use case بتاعه: مين بيستخدمه، وبيعمل إيه، وأنا بنيت إيه.',
+  readCase:'اقرأ الـ use case', visit:'زيارة الموقع', steps:'الـ Use case',
+  buildT:'ببني<br>إيه',
+  caps:[
+   ['منصات وأسواق','منصات بتوصّل العملاء بمقدّمي الخدمة: يدوّروا، ويقارنوا، ويختاروا.','iTashteeb','itashteeb'],
+   ['لوحات تحكم وصلاحيات','أدوات الإدارة والفرق اللي ورا المنتج، بصلاحيات حسب الدور.','Employer Magazine','employer'],
+   ['عربي وإنجليزي صح','تصميم RTL معمول من الأول، مش مقلوب في الآخر.','بريق التميّز','bariq'],
+   ['Automation بالـ AI','Workflows بـ n8n بتستخدم الـ AI بقواعد واضحة ومراجعة بشرية.','تأهيل العملاء','n8n']],
+  example:'مثال',
+  xpT:'الخبرة', tbc:'يحتاج تأكيد', cv:'تحميل الـ CV',
+  xp:[
+   {when:'— حتى الآن', tbc:true, role:'Software Engineer', co:'e-RAMO for Digital Solutions', pts:['iTashteeb: المنصة، ولوحة المقاولين والإدارة.','Employer Magazine: بوابة الوظايف، ونظام ATS بصلاحيات.','منتجات بالعربي والإنجليزي بدعم كامل للـ RTL.']},
+   {when:'2024 — 2025', role:'Full-Stack Engineer', co:'RockaiDev', pts:['PropAI CRM: أدوار، وإدارة عملاء، ولوحات متابعة.','Done Egypt: منصة عقارات متعددة اللغات بخرائط.','KMC Medical: واجهة متجر، ولوحة تحكم، وباك إند NestJS.']}],
+  aboutT:'عني',
+  big:'Software engineer، Full-stack. ببني منتجات ويب بـ Next.js و React و NestJS و TypeScript: المنصة نفسها، ولوحة التحكم، والباك إند، بالعربي والإنجليزي.',
+  p:'في e-RAMO بشتغل على iTashteeb و Employer Magazine. وقبلها في RockaiDev اشتغلت على CRM، ومنصة عقارات، ومتجر مستلزمات طبية.',
+  st:[['Frontend','Next.js, React, TypeScript, Tailwind, Zustand, TanStack Query, Angular'],['Backend','NestJS, Node.js, PostgreSQL, MySQL, REST, JWT'],['Automation و AI','n8n, LLM APIs, webhooks']],
+  faqT:'أسئلة<br>بتتسأل كتير',
+  faq:[
+   ['مين إسلام فرغل؟','إسلام فرغل Software Engineer (Full-stack) في e-RAMO في مصر. بيبني منتجات ويب Full-stack (منصات، و CRM، ومنصات توظيف، و SaaS) بـ Next.js و React و NestJS و TypeScript، بالعربي والإنجليزي.'],
+   ['بنى إيه؟','iTashteeb، منصة مقاولات وتشطيبات. و Employer Magazine، بوابة وظايف ونظام ATS. و KMC Medical، متجر مستلزمات أسنان بلوحة تحكم وباك إند NestJS. وكمان Automations بالـ AI على n8n.'],
+   ['بيبني مواقع بالعربي (RTL)؟','أيوه. أغلب شغله اللي على الإنتاج بالعربي والإنجليزي، بدعم كامل لاتجاه اليمين لليسار.'],
+   ['أتواصل معاه إزاي؟','على الإيميل islamfarghl2020@gmail.com أو على LinkedIn (linkedin.com/in/farghl2). بيشتغل بدوام كامل في e-RAMO.']]
+ }
+};
+
+const MOTIFS = [
+ `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="m-line" d="M40 30 L120 60 M40 60 L120 60 M40 90 L120 60 M120 60 L200 30 M120 60 L200 90"/><path class="m-live" pathLength="1" d="M40 90 L120 60 L200 30"/><circle class="m-node" cx="40" cy="30" r="7"/><circle class="m-node" cx="40" cy="60" r="7"/><circle class="m-node" cx="40" cy="90" r="7"/><rect class="m-fill" x="104" y="44" width="32" height="32" rx="8"/><circle class="m-node" cx="200" cy="30" r="9"/><circle class="m-node" cx="200" cy="90" r="9"/><circle class="m-acc" cx="200" cy="30" r="4"/></svg>`,
+ `<svg viewBox="0 0 240 120" aria-hidden="true"><rect class="m-fill" x="14" y="14" width="64" height="92" rx="6"/><rect class="m-fill" x="88" y="14" width="64" height="92" rx="6"/><rect class="m-fill" x="162" y="14" width="64" height="92" rx="6"/><rect class="m-node" x="22" y="26" width="48" height="14" rx="3"/><rect class="m-node" x="22" y="46" width="48" height="14" rx="3"/><rect class="m-node" x="96" y="26" width="48" height="14" rx="3"/><rect class="m-node" x="170" y="26" width="48" height="14" rx="3" style="stroke:#2563EB"/><path class="m-live" pathLength="1" d="M70 53 H96 V33 M144 33 H170"/><circle class="m-acc" cx="208" cy="90" r="5"/><path class="m-line" d="M196 90 h-20"/></svg>`,
+ `<svg viewBox="0 0 240 120" aria-hidden="true"><rect class="m-fill" x="18" y="30" width="86" height="60" rx="8"/><rect class="m-fill" x="136" y="30" width="86" height="60" rx="8"/><text class="m-txt" x="61" y="67" text-anchor="middle" style="font-size:20px">Aa</text><text class="m-txt" x="179" y="67" text-anchor="middle" style="font-size:20px;font-family:'IBM Plex Sans Arabic'">أب</text><g class="m-flip"><path class="m-line" d="M106 60 H134" style="stroke:#2563EB"/><path class="m-line" d="M126 53 L134 60 L126 67" style="stroke:#2563EB"/></g><path class="m-live" pathLength="1" d="M28 104 H94 M146 104 H212"/></svg>`,
+ `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="m-line" d="M40 60 H96 M144 60 H170 Q186 60 186 44 V34 M170 60 Q186 60 186 76 V86" stroke-dasharray="4 5"/><path class="m-live" pathLength="1" d="M40 60 H170 Q186 60 186 44 V34"/><circle class="m-node" cx="32" cy="60" r="9"/><rect class="m-node" x="96" y="44" width="48" height="32" rx="8" style="stroke:#2563EB"/><text class="m-txt" x="120" y="64" text-anchor="middle">AI</text><rect class="m-node" x="170" y="14" width="34" height="20" rx="5"/><rect class="m-node" x="170" y="86" width="34" height="20" rx="5" style="stroke:#F59E0B"/></svg>`
 ];
-const OTHER = [['PropAI CRM','https://propaicrm.com'],['Done Egypt','https://doneeg.com'],['Nourborsa','https://nourborsa.com'],['Bariqe Al-Tamyoz','https://bariqealtamyoz.com'],['ReyadaAI','https://reyada.vercel.app'],['Ramsa','https://ramsa.vercel.app'],['SmartSuq','https://angular-smart-suq-app-gday.vercel.app']];
 
-const XP = {
-  en:[
-    {when:'— Present', tbc:true, role:'Software Engineer', co:'e-RAMO for Digital Solutions', pts:['Build iTashteeb (marketplace + contractor/admin dashboard) and Employer Magazine (job portal + ATS).','Role-based permission systems, multi-step tender flows and complex dashboards.','Arabic/English products with full RTL support.']},
-    {when:'2024 — 2025', role:'Full-Stack Engineer', co:'RockaiDev', pts:['PropAI CRM: role-based access, lead management and dashboards.','Done Egypt: multilingual real-estate platform with maps.','KMC Medical: storefront, admin dashboard and NestJS backend.']},
-  ],
-  ar:[
-    {when:'— حتى الآن', tbc:true, role:'Software Engineer', co:'e-RAMO for Digital Solutions', pts:['بشتغل على iTashteeb (المنصة ولوحة المقاولين والإدارة) و Employer Magazine (بوابة الوظايف ونظام الـ ATS).','أنظمة صلاحيات، ومناقصات متعددة الخطوات، ولوحات تحكم معقدة.','منتجات بالعربي والإنجليزي بدعم كامل للـ RTL.']},
-    {when:'2024 — 2025', role:'Full-Stack Engineer', co:'RockaiDev', pts:['PropAI CRM: صلاحيات، وإدارة العملاء المحتملين، ولوحات متابعة.','Done Egypt: منصة عقارات متعددة اللغات بخرائط.','KMC Medical: واجهة متجر، ولوحة تحكم، وباك إند بـ NestJS.']},
-  ]
-};
-const BUILD = {
-  en:[
-    ['Marketplaces & portals','Two-sided platforms where clients find and hire providers, with the dashboards that run them.','iTashteeb','itashteeb'],
-    ['Recruitment & ATS','Job portals and applicant tracking with role-based access for hiring teams.','Employer Magazine','employer'],
-    ['Commerce, end to end','Storefront, admin dashboard and NestJS backend as one system.','KMC Medical','kmc'],
-    ['AI automation','n8n workflows that put AI to work with clear rules and a human in the loop.','Lead qualification','n8n'],
-  ],
-  ar:[
-    ['منصات وأسواق إلكترونية','منصات بتوصّل العملاء بمقدّمي الخدمة، ومعاها لوحات التحكم اللي بتشغّلها.','iTashteeb','itashteeb'],
-    ['التوظيف و ATS','بوابات وظايف وأنظمة متابعة متقدمين بصلاحيات لفرق التوظيف.','Employer Magazine','employer'],
-    ['تجارة إلكترونية كاملة','واجهة متجر ولوحة تحكم وباك إند NestJS كنظام واحد.','KMC Medical','kmc'],
-    ['Automation بالـ AI','Workflows بـ n8n بتشغّل الـ AI بقواعد واضحة ومعاها مراجعة بشرية.','تأهيل العملاء','n8n'],
-  ]
-};
-const FAQ = {
-  en:[
-    ['Who is Islam Farghl?','Islam Farghl is a software engineer at e-RAMO in Egypt. He builds full-stack web products (marketplaces, CRMs, recruitment platforms and SaaS) with Next.js, React, NestJS and TypeScript, in Arabic and English.'],
-    ['What has he built?','iTashteeb, a construction and finishing marketplace; Employer Magazine, a job portal and applicant tracking system; KMC Medical, a dental supplies store with its admin dashboard and NestJS backend; and AI automations with n8n.'],
-    ['Does he build Arabic (RTL) products?','Yes. Most of his production work is bilingual Arabic/English with full right-to-left support.'],
-    ['What is he working towards?','Applied AI engineering: building reliable systems around AI models (knowledge bases, guardrails, output checks and evaluation) so AI features behave predictably in real products.'],
-    ['How can I contact him?','By email at islamfarghl2020@gmail.com or on LinkedIn (linkedin.com/in/farghl2). He works full-time at e-RAMO and is open to conversations about product engineering and AI systems.'],
-  ],
-  ar:[
-    ['مين إسلام فرغل؟','إسلام فرغل مهندس برمجيات (Software Engineer) في e-RAMO في مصر. بيبني منتجات ويب Full-stack (منصات وأسواق إلكترونية، و CRM، ومنصات توظيف، و SaaS) بـ Next.js و React و NestJS و TypeScript، بالعربي والإنجليزي.'],
-    ['بنى إيه؟','iTashteeb، منصة مقاولات وتشطيبات. و Employer Magazine، بوابة وظايف ونظام متابعة متقدمين. و KMC Medical، متجر مستلزمات أسنان بلوحة تحكم وباك إند NestJS. وكمان Automations بالـ AI على n8n.'],
-    ['بيبني مواقع بالعربي (RTL)؟','أيوه. أغلب شغله اللي على الإنتاج بالعربي والإنجليزي، بدعم كامل لاتجاه اليمين لليسار.'],
-    ['بيتجه لإيه؟','هندسة تطبيقات الـ AI: بناء أنظمة موثوقة حوالين نماذج الـ AI (قاعدة معرفة، وحدود أمان، وفحص للنتائج، وتقييم) عشان مزايا الـ AI تشتغل بشكل متوقع في المنتجات الحقيقية.'],
-    ['أتواصل معاه إزاي؟','على الإيميل islamfarghl2020@gmail.com أو على LinkedIn (linkedin.com/in/farghl2). بيشتغل بدوام كامل في e-RAMO، ومرحّب بأي كلام عن هندسة المنتجات وأنظمة الـ AI.'],
-  ]
-};
-const STRIP = {
-  en:['Marketplaces','CRM & lead management','Recruitment & ATS','E-commerce with admin & backend','Arabic / English RTL','Dashboards & role-based access','n8n AI automation'],
-  ar:['منصات وأسواق إلكترونية','CRM وإدارة العملاء','التوظيف و ATS','متاجر بلوحة تحكم وباك إند','عربي / إنجليزي RTL','لوحات تحكم وصلاحيات','Automation بالـ AI على n8n']
-};
-const T = {
-  en:{},
-  ar:{
-    'skip':'انتقل للأعمال','name':'إسلام فرغل','nav.work':'الأعمال','nav.experience':'الخبرة','nav.about':'عني','nav.faq':'أسئلة','cta':'تواصل معي',
-    'hero.status':'Software Engineer في e-RAMO · مصر',
-    'hero.role':'مهندس Full-stack بيبني منصات، و CRM، و SaaS، بالعربي والإنجليزي.',
-    'hero.lede':'ببني منتجات الويب من أولها لآخرها بـ <strong class="ltr">Next.js, React, NestJS, TypeScript</strong>: المنصات اللي الناس بتستخدمها، ولوحات التحكم اللي بتشغّلها، والـ automations اللي حواليها. وبتطوّر حالياً في <strong>هندسة تطبيقات الـ AI</strong>: أنظمة موثوقة حوالين نماذج الـ AI.',
-    'hero.work':'شوف الأعمال المختارة','hero.alt':'صورة إسلام فرغل','hero.loc':'مصر',
-    'f.now':'حالياً','f.nowv':'Software Engineer في e-RAMO','f.stack':'التقنيات الأساسية','f.lang':'ببني بـ','f.langv':'العربي والإنجليزي (RTL)','f.next':'بتطوّر في','f.nextv':'هندسة تطبيقات الـ AI',
-    'work.title':'أعمال مختارة','work.intro':'خمس مشاريع بتوضّح أنا ببني إيه: منصتين بشتغل عليهم في e-RAMO، ومتجر Full-stack، و automation شخصي بالـ AI، ومشروع تخرجي.','work.other':'أعمال تانية',
-    'build.title':'ببني إيه','xp.title':'الخبرة','xp.cv':'تحميل الـ CV (PDF)',
-    'about.title':'عني',
-    'about.p1':'أنا مهندس برمجيات في مصر. بحب الأجزاء اللي محدش بيشوفها في المنتج: لوحة التحكم، وقواعد الصلاحيات، والحالات الصعبة في الدفع، والتصميم العربي اللي لازم يبقى بنفس جودة الإنجليزي.',
-    'about.p2':'في e-RAMO بشتغل على iTashteeb و Employer Magazine. وقبلها في RockaiDev بنيت CRM، ومنصة عقارات، ومتجر مستلزمات طبية Full-stack. درست في كلية علوم الملاحة وتكنولوجيا الفضاء، وهناك اتعلمت أفكّر بشكل منظومي.',
-    'about.edu':'كلية علوم الملاحة وتكنولوجيا الفضاء، جامعة بني سويف','about.edu2':'بكالوريوس، برنامج ملاحة الفضاء','tbc':'يحتاج تأكيد: السنة',
-    's.fe':'Frontend','s.be':'Backend','s.ai':'Automation و AI',
-    'next.title':'أنا رايح فين','next.intro':'هندسة تطبيقات الـ AI: إن مزايا الـ AI تشتغل بشكل متوقع جوه المنتجات الحقيقية.',
-    'next.1':'قاعدة معرفة','next.1d':'النموذج ياخد المعلومة الصح والمحدّثة، مش تخمين.',
-    'next.2':'حدود أمان (Guardrails)','next.2d':'تحديد هو يقدر يقول ويعمل إيه، ولو فشل يفشل بأمان.',
-    'next.3':'فحص النتائج','next.3d':'التأكد من الناتج قبل ما يوصل للمستخدم أو لقاعدة البيانات.',
-    'next.4':'تقييم','next.4d':'قياس الجودة بمجموعات اختبار، مش بالانطباع.',
-    'faq.title':'أسئلة بتتسأل كتير',
-    'c.eyebrow':'تواصل','c.title':'خلّينا نتكلم عن اللي بتبنيه.','c.sub':'أنا شغال بدوام كامل في e-RAMO، ودايماً مبسوط أتكلم عن هندسة المنتجات، والمنصات بالعربي والإنجليزي، وأنظمة الـ AI.','c.copy':'نسخ','c.copied':'اتنسخ','c.wa':'واتساب','c.cv':'الـ CV (PDF)',
-    'foot':'مبني بـ Next.js · English / العربية','proto':'نموذج أولي · النصوص مش نهائية'
-  },
-  enx:{ 'c.copied':'Copied', 'tbcN':'To confirm', 'open':'Visit', 'label.problem':'The problem', 'label.built':'What I built', 'label.stack':'Stack', 'label.schem':'Schematic, not a screenshot' },
-  arx:{ 'c.copied':'اتنسخ', 'tbcN':'يحتاج تأكيد', 'open':'زيارة', 'label.problem':'المشكلة', 'label.built':'اللي بنيته', 'label.stack':'التقنيات', 'label.schem':'رسم توضيحي، مش لقطة شاشة' }
-};
+const companyLabel=(p,lang)=>p.company==='Personal'?(lang==='ar'?'مشروع شخصي':'Personal'):p.company==='Graduation project'?(lang==='ar'?'مشروع تخرج':'Graduation'):p.company;
 
-/* Capture English defaults from the markup */
-document.querySelectorAll('[data-i18n]').forEach(el=>T.en[el.dataset.i18n]=el.textContent);
-document.querySelectorAll('[data-i18n-html]').forEach(el=>T.en[el.dataset.i18nHtml]=el.innerHTML);
-document.querySelectorAll('[data-i18n-alt]').forEach(el=>T.en[el.dataset.i18nAlt]=el.alt);
-T.en['tbc']='To confirm: year';
-
-let lang = new URLSearchParams(location.search).get('lang')==='ar'?'ar':'en';
-const X = () => lang==='ar'?T.arx:T.enx;
-const arrow = '<svg class="dir-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
-
-function schematic(kind){
-  const ar = lang==='ar';
-  if(kind==='flow'){
-    const L = ar?['فورم / Webhook','تقييم بالـ AI','قواعد + ثقة','CRM + تنبيه','مراجعة بشرية']:['Form / Webhook','AI scoring','Rules + confidence','CRM + notify','Human review'];
-    const S = ar?['عميل جديد','درجة + سبب','حد أدنى للثقة','مؤهَّل','غير واضح']:['new lead','score + reason','threshold','qualified','unclear'];
-    return `<svg class="flow" viewBox="0 0 520 260" role="img" aria-label="${ar?'تدفق تأهيل العملاء':'Lead qualification flow'}">
-      <path class="edge" d="M110 70 H190 M330 70 H350 Q370 70 370 90 V150 M370 150 Q370 175 395 175 H400 M370 150 Q370 230 345 230 H330"/>
-      <path class="edge-live" pathLength="1" d="M110 70 H350 Q370 70 370 90 V150 Q370 175 395 175 H400"/>
-      <g class="node"><rect x="10" y="45" width="100" height="50" rx="6"/><text x="60" y="67" text-anchor="middle">${L[0]}</text><text class="sub" x="60" y="83" text-anchor="middle">${S[0]}</text></g>
-      <g class="node key"><rect x="190" y="45" width="140" height="50" rx="6"/><text x="260" y="67" text-anchor="middle">${L[1]}</text><text class="sub" x="260" y="83" text-anchor="middle">${S[1]}</text></g>
-      <g class="node"><text x="382" y="124" class="sub">${L[2]}</text></g>
-      <g class="node key"><rect x="400" y="150" width="110" height="50" rx="6"/><text x="455" y="172" text-anchor="middle">${L[3]}</text><text class="sub" x="455" y="188" text-anchor="middle">${S[3]}</text></g>
-      <g class="node warn"><rect x="220" y="205" width="110" height="50" rx="6"/><text x="275" y="227" text-anchor="middle">${L[4]}</text><text class="sub" x="275" y="243" text-anchor="middle">${S[4]}</text></g>
-      <circle class="packet" r="5" style="offset-path:path('M110 70 H350 Q370 70 370 90 V150 Q370 175 395 175 H400')"/>
-    </svg>`;
-  }
-  // airport: abstract floor plan + route
-  const L = ar?['البوابة A12','أنت هنا','الأمن','الجوازات']:['Gate A12','You are here','Security','Passport'];
-  return `<svg class="flow" viewBox="0 0 520 260" role="img" aria-label="${ar?'مسار داخل مطار':'Route inside an airport'}">
-    <rect x="20" y="20" width="480" height="220" rx="8" fill="#fff" stroke="#E2E8F0"/>
-    <path class="edge" d="M20 130 H180 M180 20 V90 M180 170 V240 M330 20 V100 M330 160 V240 M330 130 H500"/>
-    <g class="node"><rect x="200" y="40" width="110" height="34" rx="6"/><text x="255" y="62" text-anchor="middle">${L[2]}</text></g>
-    <g class="node"><rect x="200" y="186" width="110" height="34" rx="6"/><text x="255" y="208" text-anchor="middle">${L[3]}</text></g>
-    <g class="node key"><rect x="400" y="40" width="88" height="34" rx="6"/><text x="444" y="62" text-anchor="middle">${L[0]}</text></g>
-    <g class="node"><circle cx="60" cy="190" r="6" fill="#38BDF8" stroke="none"/><text x="76" y="194">${L[1]}</text></g>
-    <path class="edge-live" pathLength="1" d="M60 190 V130 H255 V130 H380 Q444 130 444 90 V74" stroke-width="2.5"/>
-    <circle class="packet" r="5" style="offset-path:path('M60 190 V130 H380 Q444 130 444 90 V74')"/>
-  </svg>`;
-}
-
-function renderDynamic(){
-  const x = X();
-  // strip
-  const items = STRIP[lang].map(s=>`<li>${s}</li>`).join('');
-  document.getElementById('strip').innerHTML = `<ul>${items}</ul><ul aria-hidden="true">${items}</ul>`;
-  // work
-  document.getElementById('work-list').innerHTML = PROJECTS.map((p,i)=>{
-    const c = p[lang];
-    const visual = p.schematic
-      ? `<div><div class="shot schematic">${schematic(p.schematic)}</div><p class="p-label" style="margin-top:8px">${x['label.schem']}</p></div>`
-      : `<div class="shot"><img src="${p.img}" alt="${c.title}" loading="lazy"></div>`;
-    return `<article class="row" id="w-${p.id}" data-reveal data-img="${p.img||''}">
-      <h3 style="margin:0"><button class="row-btn" aria-expanded="false" aria-controls="p-${p.id}">
-        <span class="row-num">${String(i+1).padStart(2,'0')}</span>
-        <span class="row-title">${c.title}</span>
-        <span class="row-type">${c.type}</span>
-        <span class="row-ctx">${c.ctx}</span>
-        <span class="row-plus" aria-hidden="true"></span>
-      </button></h3>
-      <div class="panel" id="p-${p.id}" role="region"><div><div class="panel-in">
-        ${visual}
-        <div>
-          ${p.tbc?`<p style="margin:0 0 14px"><span class="tbc" style="margin:0">${x.tbcN}</span></p>`:''}
-          <p class="p-label">${x['label.problem']}</p><p class="p-text">${c.problem}</p>
-          <p class="p-label">${x['label.built']}</p><ul class="p-list">${c.built.map(b=>`<li>${b}</li>`).join('')}</ul>
-          <p class="p-label">${x['label.stack']}</p><ul class="stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
-          ${p.link?`<a class="ext ulink" href="${p.link}" target="_blank" rel="noopener">${x.open} ${p.linkLabel} ${arrow}</a>`:''}
+window.PAGE_NAV = null;
+window.renderPage = (lang) => {
+  const t = H[lang], P = window.PROJECTS, href = IF.href;
+  const feat = P.filter(p=>p.featured);
+  const stripItems = t.strip.map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('main').innerHTML = `
+  <section class="hero" id="top">
+    <div class="grid-sheet" aria-hidden="true"></div>
+    <div class="cross" aria-hidden="true"><i class="cx"></i><i class="cy"></i><b>X 0000 · Y 0000</b></div>
+    <div class="hud"><div class="wrap"><span><span class="dot"></span>${t.hudL}</span><span>${t.hudR}</span></div></div>
+    <div class="wrap">
+      <h1 class="name" aria-label="${t.first} ${t.last}">
+        <span class="w"><span>${t.first}</span></span>
+        <span class="pill"><img src="../../public/hero-bg.webp" alt="" width="1024" height="952"></span>
+        <span class="w"><span>${t.last}</span></span>
+      </h1>
+      <div class="hero-low">
+        <p class="statement">${t.statement}</p>
+        <div class="hero-side">
+          <p>${t.side}</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#work">${t.seeWork} ${IF.ARROW}</a>
+            <a class="btn btn-ghost" href="${href('projects.html')}">${t.allWork}</a>
+          </div>
         </div>
-      </div></div></div>
-    </article>`;}).join('');
-  document.getElementById('other').innerHTML = OTHER.map(([n,u])=>`<a class="ulink" href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
-  // build
-  document.getElementById('build').innerHTML = BUILD[lang].map((b,i)=>`<article data-reveal style="transition-delay:${i*70}ms">
-      <span class="b-idx">0${i+1}</span><h3>${b[0]}</h3><p>${b[1]}</p>
-      <a class="see ulink" href="#w-${b[3]}" data-open="${b[3]}">${lang==='ar'?'مثال':'Example'}: ${b[2]}</a></article>`).join('');
-  // xp
-  document.getElementById('xp').innerHTML = XP[lang].map(r=>`<div class="xp-row" data-reveal>
-      <div class="xp-when">${r.when}${r.tbc?`<span class="tbc">${x.tbcN}</span>`:''}</div>
-      <div><h3 class="xp-role">${r.role}</h3><p class="xp-co">${r.co}</p></div>
-      <ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
-  // faq
-  document.getElementById('faq-list').innerHTML = FAQ[lang].map(([q,a],i)=>`<div class="qa" data-reveal>
-      <h3 style="margin:0"><button class="qa-btn" aria-expanded="false" aria-controls="q-${i}"><span>${q}</span><span class="row-plus" aria-hidden="true"></span></button></h3>
-      <div class="panel" id="q-${i}" role="region"><div><p>${a}</p></div></div></div>`).join('');
-  observeReveals();
-}
+      </div>
+    </div>
+  </section>
 
-function applyLang(){
-  const d = document.documentElement;
-  d.lang = lang; d.dir = lang==='ar'?'rtl':'ltr';
-  const dict = T[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=dict[el.dataset.i18n]??T.en[el.dataset.i18n]; if(v!=null) el.textContent=v; });
-  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ const v=dict[el.dataset.i18nHtml]??T.en[el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v; });
-  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{ const v=dict[el.dataset.i18nAlt]??T.en[el.dataset.i18nAlt]; if(v!=null) el.alt=v; });
-  const btn = document.getElementById('lang');
-  btn.textContent = lang==='ar'?'English':'العربية'; btn.lang = lang==='ar'?'en':'ar';
-  document.title = lang==='ar'?'إسلام فرغل · مهندس برمجيات (نموذج أولي)':'Islam Farghl · Software Engineer (prototype)';
-  renderDynamic();
-  requestAnimationFrame(moveIndicator);
-}
+  <div class="strip" aria-hidden="true"><div class="strip-track"><ul>${stripItems}</ul><ul>${stripItems}</ul></div></div>
 
-/* ───────── Interactions ───────── */
-// Reveal on scroll
-let io;
-function observeReveals(){
-  if(io) io.disconnect();
-  io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  document.querySelectorAll('[data-reveal]:not(.in)').forEach(el=>io.observe(el));
-}
+  <section class="section" id="work"><div class="wrap">
+    <div class="sec-top">
+      <div><div class="wp"><i></i><span class="label num">WP 01</span><span class="bar"></span></div>
+        <h2 class="h2" data-split>${t.workT}</h2></div>
+      <div><p data-r>${t.workP}</p><p data-r style="margin-top:16px"><a class="ulink" href="${href('projects.html')}" style="color:var(--navy);font-weight:500">${t.allWork} ${IF.ARROW}</a></p></div>
+    </div>
+    <div class="deck">
+      ${feat.map((p,i)=>{ const c=p[lang];
+        const vis = p.schematic ? `<div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>${lang==='ar'?'رسم توضيحي':'schematic'}</span></div><div class="schem">${IF.schematic(p.schematic)}</div></div>`
+          : `<div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>${p.domain}</span></div><div class="frame-view"><img src="${p.img}" alt="${c.title}" loading="lazy"></div></div>`;
+        return `<article class="card" style="top:${96+i*14}px">
+          <div>
+            <div class="card-n"><span class="num">${String(i+1).padStart(2,'0')} / 05</span><span class="meta"><span class="chip">${companyLabel(p,lang)}</span>${p.tbc?`<span class="draft">${t.tbc}</span>`:''}</span></div>
+            <h3>${c.title}</h3><p class="type">${c.type}</p>
+            <p class="sum">${c.summary}</p>
+            <p class="label" style="margin:0 0 8px">${t.steps}</p>
+            <ol class="mini">${c.steps.slice(0,3).map(s=>`<li><span><b>${s[0]}:</b> ${s[1]}</span></li>`).join('')}</ol>
+            <div class="card-actions"><a class="btn btn-solid" href="${href('project.html?id='+p.id)}">${t.readCase} ${IF.ARROW}</a>
+              ${p.link?`<a class="ulink" href="${p.link}" target="_blank" rel="noopener" style="color:var(--muted)">${t.visit} ${IF.OUT}</a>`:''}</div>
+          </div>
+          ${vis}
+        </article>`;}).join('')}
+    </div>
+  </div></section>
 
-// Accordions (work rows + FAQ)
-document.addEventListener('click',e=>{
-  const b = e.target.closest('.row-btn,.qa-btn');
-  if(b){ const item=b.closest('.row,.qa'); const open=!item.hasAttribute('open');
-    item.toggleAttribute('open',open); b.setAttribute('aria-expanded',open);
-    if(open && item.classList.contains('row')){ // replay schematic
-      item.querySelectorAll('.edge-live,.packet').forEach(n=>{n.style.animation='none';n.getBoundingClientRect();n.style.animation='';});
-    }
-    hidePreview(); return; }
-  const see = e.target.closest('[data-open]');
-  if(see){ const row=document.getElementById('w-'+see.dataset.open); if(row && !row.hasAttribute('open')) row.querySelector('.row-btn').click(); }
-});
+  <section class="section" id="build" style="padding-top:0"><div class="wrap">
+    <div class="sec-top"><div><div class="wp"><i></i><span class="label num">WP 02</span><span class="bar"></span></div><h2 class="h2" data-split>${t.buildT}</h2></div></div>
+    <div class="caps">${t.caps.map((c,i)=>`<article class="cap" style="transition-delay:${i*60}ms">${MOTIFS[i]}<h3>${c[0]}</h3><p>${c[1]}</p><a class="ulink" href="${href('project.html?id='+c[3])}">${t.example}: ${c[2]}</a></article>`).join('')}</div>
+  </div></section>
 
-// Cursor-follow preview on work rows
-const pv = document.querySelector('.preview'), pvImg = pv.querySelector('img');
-let tx=0,ty=0,cx=0,cy=0,raf=null;
-function loop(){ cx+=(tx-cx)*.18; cy+=(ty-cy)*.18; pv.style.left=cx+'px'; pv.style.top=cy+'px'; raf = pv.classList.contains('on')||Math.abs(tx-cx)>.5?requestAnimationFrame(loop):null; }
-function hidePreview(){ pv.classList.remove('on'); }
-document.getElementById('work-list').addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse') return;
-  const row = e.target.closest('.row'); const btn = e.target.closest('.row-btn');
-  if(!row||!btn||!row.dataset.img||row.hasAttribute('open')){ hidePreview(); return; }
-  if(pvImg.getAttribute('src')!==row.dataset.img) pvImg.src=row.dataset.img;
-  tx=e.clientX+(lang==='ar'?-190:190); ty=e.clientY;
-  if(!pv.classList.contains('on')){ cx=tx; cy=ty; pv.classList.add('on'); }
-  if(!raf) raf=requestAnimationFrame(loop);
-});
-document.getElementById('work-list').addEventListener('pointerleave',hidePreview);
+  <section class="section" id="experience" style="padding-top:0"><div class="wrap">
+    <div class="sec-top"><div><div class="wp"><i></i><span class="label num">WP 03</span><span class="bar"></span></div><h2 class="h2" data-split>${t.xpT}</h2></div>
+      <a class="btn btn-ghost" href="../../public/Islam_mohamed_farghl_CV.pdf" download data-r>${t.cv}</a></div>
+    <div class="xp">${t.xp.map(r=>`<div class="xp-row" data-r><div class="xp-when num">${r.when} ${r.tbc?`<span class="draft">${t.tbc}</span>`:''}</div><div><h3 class="xp-role">${r.role}</h3><p class="xp-co">${r.co}</p></div><ul>${r.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  </div></section>
 
-// Header hide/show + progress + active nav
-const header=document.querySelector('.header'), prog=document.querySelector('.progress');
-let lastY=scrollY;
-addEventListener('scroll',()=>{
-  const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
-  prog.style.transform=`scaleX(${h>0?y/h:0})`;
-  header.classList.toggle('scrolled',y>8);
-  header.classList.toggle('hide',y>lastY&&y>400);
-  lastY=y;
-},{passive:true});
-const navLinks=[...document.querySelectorAll('.nav a')], ind=document.querySelector('.nav-ind');
-let activeId=null;
-function moveIndicator(){
-  const a=navLinks.find(l=>l.hash==='#'+activeId);
-  navLinks.forEach(l=>l.classList.toggle('active',l===a));
-  if(!a){ ind.style.opacity=0; return; }
-  ind.style.opacity=1; ind.style.left=a.offsetLeft+'px'; ind.style.width=a.offsetWidth+'px';
-}
-const secIO=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting) activeId=e.target.id; }); moveIndicator(); },{rootMargin:'-45% 0px -50% 0px'});
-['work','experience','about','faq','contact'].forEach(id=>secIO.observe(document.getElementById(id)));
+  <section class="section" id="about" style="padding-top:0"><div class="wrap">
+    <div class="sec-top"><div><div class="wp"><i></i><span class="label num">WP 04</span><span class="bar"></span></div><h2 class="h2" data-split>${t.aboutT}</h2></div></div>
+    <div class="about">
+      <div data-r>
+        <p class="big">${t.big}</p><p>${t.p}</p>
+      </div>
+      <div data-r><p class="label" style="margin:0 0 12px">${lang==='ar'?'التقنيات':'Stack'}</p><dl class="stackgrid" style="margin-top:0">${t.st.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl></div>
+    </div>
+  </div></section>
 
-// Copy email
-document.getElementById('copy').addEventListener('click',async e=>{
-  const b=e.currentTarget, label=b.querySelector('span');
-  try{ await navigator.clipboard.writeText('islamfarghl2020@gmail.com'); }catch(_){}
-  b.classList.add('done'); label.textContent=X()['c.copied'];
-  setTimeout(()=>{ b.classList.remove('done'); label.textContent=(T[lang]['c.copy']??T.en['c.copy']); },1800);
-});
+  <section class="section" id="faq" style="padding-top:0"><div class="wrap">
+    <div class="about"><div><div class="wp"><i></i><span class="label num">WP 05</span><span class="bar"></span></div><h2 class="h2" data-split>${t.faqT}</h2></div>
+    <div class="faq">${t.faq.map(([q,a],i)=>`<div class="qa" data-r><h3 style="margin:0"><button class="qa-b" aria-expanded="false" aria-controls="q${i}"><span>${q}</span><span class="plus" aria-hidden="true"></span></button></h3><div class="acc" id="q${i}" role="region"><div><p>${a}</p></div></div></div>`).join('')}</div></div>
+  </div></section>`;
 
-// Language switch with a soft cross-fade
-document.getElementById('lang').addEventListener('click',()=>{
-  lang = lang==='ar'?'en':'ar';
-  const url=new URL(location); url.searchParams.set('lang',lang); history.replaceState(null,'',url);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(document.startViewTransition && !reduce){ document.startViewTransition(()=>{ applyLang(); document.querySelectorAll('[data-reveal]').forEach(el=>{ if(el.getBoundingClientRect().top<innerHeight) el.classList.add('in'); }); }); }
-  else { document.body.classList.add('swap-fallback'); setTimeout(()=>{ applyLang(); document.body.classList.remove('swap-fallback'); },180); }
-});
+  const rail=document.getElementById('rail'); const R=IF.C[lang].rail;
+  rail.querySelectorAll('a').forEach(a=>a.remove());
+  ['top','work','build','experience','about','faq','contact'].forEach(id=>{ const a=document.createElement('a'); a.href='#'+id; a.innerHTML=`<span>${R[id]}</span>`; rail.appendChild(a); });
+};
 
-// Boot
-applyLang();
-requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('loaded')));
-addEventListener('resize',moveIndicator);
+let wired=false, secIO=null;
+window.afterRender = () => {
+  const hero=document.querySelector('.hero'), cross=document.querySelector('.cross');
+  const cx=cross.querySelector('.cx'), cy=cross.querySelector('.cy'), lb=cross.querySelector('b');
+  hero.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const r=hero.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
+    cx.style.left=x+'px'; cy.style.top=y+'px'; lb.style.left=x+'px'; lb.style.top=y+'px';
+    lb.textContent=`X ${String(Math.round(x)).padStart(4,'0')} · Y ${String(Math.round(y)).padStart(4,'0')}`; });
+
+  document.querySelectorAll('.qa-b').forEach(b=>b.addEventListener('click',()=>{ const q=b.closest('.qa'); const o=!q.hasAttribute('open'); q.toggleAttribute('open',o); b.setAttribute('aria-expanded',o); }));
+
+  const ids=['top','work','build','experience','about','faq','contact'];
+  secIO && secIO.disconnect();
+  secIO=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ const id=e.target.id, k=ids.indexOf(id);
+      document.querySelectorAll('#rail a').forEach((a,i)=>{ a.classList.toggle('active',i===k); a.classList.toggle('passed',i<k); });
+      IF.setNav && IF.setNav(['experience','about','faq'].includes(id)?id:(id==='work'||id==='build')?'work':null); } }); },{rootMargin:'-45% 0px -50% 0px'});
+  ids.forEach(id=>{ const el=document.getElementById(id); el && secIO.observe(el); });
+
+  if(wired) return; wired=true;
+  const onScroll=()=>{
+    const h=document.documentElement.scrollHeight-innerHeight, p=h>0?scrollY/h:0;
+    const rail=document.getElementById('rail');
+    rail.querySelector('.rail-fill').style.height=(rail.querySelector('.rail-line').offsetHeight*p)+'px';
+    if(innerWidth>920 && !IF.reduce){ const cards=[...document.querySelectorAll('.card')];
+      cards.forEach((c,i)=>{ const n=cards[i+1]; if(!n){c.style.transform='';return;}
+        const d=n.getBoundingClientRect().top-c.getBoundingClientRect().top; const k=Math.min(Math.max(1-d/c.offsetHeight,0),1);
+        c.style.transform=`scale(${1-k*.06})`; c.style.filter=`saturate(${1-k*.6})`; }); }
+  };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+};
 </script>
+<script src="assets/app.js"></script>
 </body>
 </html>

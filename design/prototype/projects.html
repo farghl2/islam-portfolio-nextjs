@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Islam Farghl (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="chrome-header"></div>
+<main id="main"></main>
+<div id="chrome-footer"></div>
+<script src="assets/data.js"></script>
+<script>
+const T={
+ en:{title:'Work',intro:'Thirteen products I have built or worked on: marketplaces, recruitment platforms, stores, CRMs and AI automation. Every project has a use case: who uses it, what they do, and what I built.',
+   all:'All',grid:'Grid',list:'List',featured:'Selected',read:'Use case',empty:'Nothing here yet.',draft:'Use cases are drafts for review'},
+ ar:{title:'الأعمال',intro:'تلاتاشر منتج بنيتهم أو اشتغلت عليهم: منصات، ومنصات توظيف، ومتاجر، و CRM، و Automation بالـ AI. كل مشروع معاه الـ use case بتاعه: مين بيستخدمه، وبيعمل إيه، وأنا بنيت إيه.',
+   all:'الكل',grid:'شبكة',list:'قائمة',featured:'مختار',read:'الـ Use case',empty:'مفيش حاجة هنا لسه.',draft:'الـ use cases مسودّة للمراجعة'}
+};
+let filter=new URLSearchParams(location.search).get('cat')||'all', view='grid';
+const coLabel=(p,l)=>p.company==='Personal'?(l==='ar'?'شخصي':'Personal'):p.company==='Graduation project'?(l==='ar'?'تخرج':'Graduation'):(p.company||'—');
+
+window.PAGE_NAV='work';
+window.renderPage=(lang)=>{
+  const t=T[lang], P=window.PROJECTS, C=window.CATS;
+  document.title=`${t.title} · ${lang==='ar'?'إسلام فرغل':'Islam Farghl'} (prototype)`;
+  const counts={all:P.length}; P.forEach(p=>counts[p.cat]=(counts[p.cat]||0)+1);
+  document.getElementById('main').innerHTML=`
+  <section class="wrap page-head">
+    <div class="wp in"><i></i><span class="label">${lang==='ar'?'كل المشاريع':'All projects'}</span><span class="bar"></span></div>
+    <h1 data-split>${t.title}<sup class="num">(${P.length})</sup></h1>
+    <p data-r>${t.intro}</p>
+    <p data-r style="margin-top:16px"><span class="draft">${t.draft}</span></p>
+  </section>
+  <section class="wrap" style="padding-bottom:120px">
+    <div class="filters" role="toolbar" aria-label="Filter">
+      ${['all',...Object.keys(C)].filter(k=>counts[k]).map(k=>`<button type="button" data-cat="${k}" aria-pressed="${k===filter}">${k==='all'?t.all:C[k][lang]} <sup class="num">${counts[k]}</sup></button>`).join('')}
+      <div class="view-t"><button type="button" data-view="grid" aria-pressed="${view==='grid'}">${t.grid}</button><button type="button" data-view="list" aria-pressed="${view==='list'}">${t.list}</button></div>
+    </div>
+    <div class="grid ${view==='list'?'list':''}" id="grid">
+      ${P.map((p,i)=>{ const c=p[lang];
+        const vis=p.schematic?`<div class="schem">${IF.schematic(p.schematic)}</div>`:`<div class="frame-view"><img src="${p.img}" alt="${c.title}" loading="lazy"></div>`;
+        return `<a class="tile" href="${IF.href('project.html?id='+p.id)}" data-cat="${p.cat}" data-r style="transition-delay:${(i%2)*80}ms">
+          <span class="l-only num">${String(i+1).padStart(2,'0')}</span>
+          <div class="frame">${p.featured?`<span class="chip feat">${t.featured}</span>`:''}<div class="frame-bar"><i></i><i></i><i></i><span>${p.domain||(lang==='ar'?'رسم توضيحي':'schematic')}</span></div>${vis}</div>
+          <div class="tile-info"><h2>${c.title}</h2><p>${c.type} · <span style="color:var(--faint)">${coLabel(p,lang)}</span></p>
+            <span class="l-only">${C[p.cat][lang]}</span>
+            <span class="go" aria-hidden="true">${IF.ARROW}</span></div>
+        </a>`;}).join('')}
+    </div>
+    <p class="empty" id="empty" hidden>${t.empty}</p>
+  </section>`;
+};
+
+window.afterRender=()=>{
+  const grid=document.getElementById('grid');
+  const apply=(animate)=>{
+    const tiles=[...grid.children];
+    const first=new Map(tiles.map(el=>[el,el.getBoundingClientRect()]));
+    tiles.forEach(el=>{ el.hidden = !(filter==='all'||el.dataset.cat===filter); if(!el.hidden) el.classList.add('in'); });
+    document.getElementById('empty').hidden = tiles.some(el=>!el.hidden);
+    if(!animate||IF.reduce) return;
+    tiles.filter(el=>!el.hidden).forEach(el=>{ const a=first.get(el), b=el.getBoundingClientRect();
+      if(a.width===0){ el.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.7,.1,1)'}); return; }
+      const dx=a.left-b.left, dy=a.top-b.top; if(dx||dy) el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.7,.1,1)'}); });
+  };
+  document.querySelectorAll('[data-cat]').forEach(b=>{ if(b.tagName!=='BUTTON') return; b.addEventListener('click',()=>{
+    filter=b.dataset.cat; document.querySelectorAll('.filters [data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const u=new URL(location); filter==='all'?u.searchParams.delete('cat'):u.searchParams.set('cat',filter); history.replaceState(null,'',u); apply(true); }); });
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+    view=b.dataset.view; document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const go=()=>grid.classList.toggle('list',view==='list');
+    document.startViewTransition&&!IF.reduce?document.startViewTransition(go):go(); }));
+  apply(false);
+};
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>

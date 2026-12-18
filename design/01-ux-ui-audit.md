@@ -11,11 +11,10 @@
 | # | المشكلة | الأثر | الحل |
 |---|---|---|---|
 | P0 | الـ Hero بيقول **"Available for Work"** و **"Hire Me"** مرتين، وإنت شغال حالياً في e-RAMO. | أي HR أو مدير بيشوفها هيستغرب، ولو حد من e-RAMO شافها هتعمل إحراج. الرسالة ما بتتطابقش مع LinkedIn. | "Get in touch" هادية، وسطر واضح: Software Engineer at e-RAMO. |
-| P0 | المسمى مختلف في كل مكان: "Fullstack Developer" في الـ Hero، و "Frontend Engineer" في Experience، و "Full-Stack Engineer" في الـ title، و "Fullstack Developer crafting… bleeding-edge" في الفوتر. | الزائر مش فاهم إنت مين بالظبط، ومحركات البحث والـ AI بيلاقوا 4 أوصاف متضاربة. | مسمى واحد في كل حتة: **Software Engineer · Full-Stack**، والاتجاه الجديد (AI Applied Engineering) يتقال مرة واحدة بوضوح. |
+| P0 | المسمى مختلف في كل مكان: "Fullstack Developer" في الـ Hero، و "Frontend Engineer" في Experience، و "Full-Stack Engineer" في الـ title، و "Fullstack Developer crafting… bleeding-edge" في الفوتر. | الزائر مش فاهم إنت مين بالظبط، ومحركات البحث والـ AI بيلاقوا 4 أوصاف متضاربة. | مسمى واحد في كل حتة: **Software Engineer · Full-Stack**. |
 | P0 | أرقام الـ Counter (15+ Projects، 8+ Happy Clients، 100% Commitment) مالهاش مصدر، و "100% Commitment" مش رقم أصلاً. | أي CEO أو HR عنده خبرة بيقرأها كحشو، فبتقلل الثقة بدل ما تزودها. | نشيل الـ Counter، والدليل يبقى من المشاريع نفسها: دورك وإيه اللي بنيته. |
 | P1 | الـ Typewriter بيقلّب بين "Next.js / ERP & CRM / n8n / Nest.js / React / Angular". | أهم سطر في الصفحة مش مقروء في أي لحظة (في الـ screenshot ظاهر "n8n AI Aut_"). وكمان شكله template. | جملة ثابتة واحدة بتقول إنت بتبني إيه ولمين. |
 | P1 | الـ Services مكتوبة كأنها وكالة: "Fintech & AI Commerce"، "High-scale digital marketplaces". | كلام عام ممكن يتقال عن أي حد، ومش مربوط بمشروع حقيقي. | "What I build" مربوطة بمشاريع: Marketplaces → iTashteeb، Recruitment/ATS → Employer Magazine، إلخ. |
-| P1 | مفيش أي ذكر للدراسة (Navigation Science & Space Technology) ولا لمشروع التخرج. | دي نقطة مميزة وبتفتح كلام في أي مقابلة. | سطر في About، ومشروع التخرج في الـ Work. |
 | P2 | الفوتر فيه "Privacy Policy" و "Terms of Service" كـ span مش لينكات. | عناصر شكلها قابل للضغط ومبتعملش حاجة، وده بيقلل الثقة. | نشيلهم. |
 
 ## 2. الـ Information Architecture

@@ -51,7 +51,7 @@
 
 **US-2.4: أشوف مشروع التخرج**
 بصفتي Tech Lead أو HR، عايز أعرف خلفيتك الأكاديمية ومشروعك.
-- [ ] Mixed Reality & AI Airport Navigation، كلية علوم الملاحة وتكنولوجيا الفضاء، جامعة بني سويف
+- [ ] Mixed Reality & AI Airport Navigation (مشروع التخرج). من غير ذكر الكلية
 - [ ] التفاصيل التقنية **بعد تأكيد إسلام** (مفيش افتراضات)
 
 ## Epic 3: الخبرة والمصداقية
@@ -61,11 +61,6 @@
 - [ ] e-RAMO: Software Engineer (التاريخ يتأكد)، و RockaiDev: Full-Stack Engineer 2024 إلى 2025
 - [ ] نقطتين أو تلاتة لكل وظيفة، مربوطين بالمشاريع
 - [ ] لينك "Download CV (PDF)" شغال
-
-**US-3.2: أفهم الاتجاه الجاي**
-بصفتي CTO بيدوّر على حد يشتغل على AI features، عايز أعرف إنت فين من AI.
-- [ ] فقرة "Where I'm heading": AI Applied Engineering، يعني أنظمة موثوقة حوالين AI (knowledge base، و guardrails، و checks، و evaluation)
-- [ ] من غير مبالغة. مكتوب إنه اتجاه بيكبر فيه، مش ادعاء خبرة 10 سنين
 
 ## Epic 4: العربي والإنجليزي
 
