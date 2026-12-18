@@ -1,0 +1,141 @@
+import type { Project } from "@/content/projects";
+import { CATEGORIES, PROJECTS } from "@/content/projects";
+import { EMAIL, GITHUB, LINKEDIN, type Locale, SITE_URL, url } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionary";
+
+type Ld = Record<string, unknown>;
+
+export function JsonLd({ data }: { data: Ld | Ld[] }) {
+  // JSON.stringify output with "<" escaped so content can never close the script tag.
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}
+
+const PERSON_ID = `${SITE_URL}/#person`;
+const SITE_ID = `${SITE_URL}/#website`;
+
+export function person(l: Locale): Ld {
+  const t = getDict(l);
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: "Islam Farghl",
+    alternateName: "إسلام فرغل",
+    jobTitle: "Full-Stack Engineer",
+    description: t.meta.description,
+    url: url(l),
+    image: `${SITE_URL}/hero-bg.webp`,
+    email: `mailto:${EMAIL}`,
+    address: { "@type": "PostalAddress", addressCountry: "EG" },
+    worksFor: { "@type": "Organization", name: "e-RAMO for Digital Solutions" },
+    knowsLanguage: ["ar", "en"],
+    knowsAbout: ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "n8n", "ERP", "CRM", "Marketplaces", "AI automation"],
+    sameAs: [LINKEDIN, GITHUB],
+  };
+}
+
+export function homeLd(l: Locale): Ld {
+  const t = getDict(l);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      person(l),
+      {
+        "@type": "WebSite",
+        "@id": SITE_ID,
+        url: SITE_URL,
+        name: "Islam Farghl",
+        inLanguage: ["en", "ar"],
+        publisher: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "ProfilePage",
+        url: url(l),
+        name: t.meta.title,
+        inLanguage: l,
+        isPartOf: { "@id": SITE_ID },
+        mainEntity: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "ProfessionalService",
+        name: "Islam Farghl",
+        url: url(l),
+        founder: { "@id": PERSON_ID },
+        areaServed: ["EG", "SA", "AE", "Worldwide"],
+        availableLanguage: ["ar", "en"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: t.home.servT,
+          itemListElement: t.home.services.map(([, name, description]) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name, description },
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        inLanguage: l,
+        mainEntity: t.home.faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    ],
+  };
+}
+
+export function projectsLd(l: Locale): Ld {
+  const t = getDict(l);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t.meta.projectsTitle,
+    description: t.meta.projectsDescription,
+    url: url(l, "/projects"),
+    inLanguage: l,
+    author: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: PROJECTS.length,
+      itemListElement: PROJECTS.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: url(l, `/projects/${p.id}`),
+        name: p[l].title,
+      })),
+    },
+  };
+}
+
+export function projectLd(l: Locale, p: Project): Ld {
+  const t = getDict(l);
+  const c = p[l];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: c.title,
+        headline: `${c.title}: ${c.type}`,
+        description: c.summary,
+        url: url(l, `/projects/${p.id}`),
+        inLanguage: l,
+        genre: CATEGORIES[p.cat][l],
+        keywords: p.stack.join(", "),
+        ...(p.img ? { image: `${SITE_URL}${p.img.src}` } : {}),
+        ...(p.link ? { sameAs: p.link } : {}),
+        creator: { "@type": "Person", "@id": PERSON_ID, name: "Islam Farghl" },
+        ...(p.company && p.company !== "Personal" ? { sourceOrganization: { "@type": "Organization", name: p.company } } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.name, item: url(l) },
+          { "@type": "ListItem", position: 2, name: t.meta.projectsTitle, item: url(l, "/projects") },
+          { "@type": "ListItem", position: 3, name: c.title, item: url(l, `/projects/${p.id}`) },
+        ],
+      },
+    ],
+  };
+}
