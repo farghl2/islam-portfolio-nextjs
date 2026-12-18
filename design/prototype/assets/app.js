@@ -56,14 +56,14 @@ const CAT_ICON={marketplace:'store',recruitment:'briefcase',commerce:'cart',real
 function logo(name,sm){ const src=logoSrc(name); return `<span class="lg${sm?' sm':''}">${src?`<img src="${src}" alt="" loading="lazy">`:icon(/api|webhook|jwt|rbac/i.test(name)?'server':'code')}${name}</span>`; }
 
 const C = {
- en:{name:"Islam Farghl",work:"Work",xp:"Experience",about:"About",faq:"FAQ",cta:"Get in touch",langBtn:"العربية",
-   c_label:"Contact",c_title:"Let's talk about<br>what you're building.",c_sub:"I work full-time at e-RAMO. For a question or a conversation about a product, email or LinkedIn is the best way to reach me.",
-   copy:"Copy email",copied:"Copied",wa:"WhatsApp",cv:"CV (PDF)",time:"Local time in Egypt",built:"Prototype · copy is not final",
-   rail:{top:"Start",work:"Work",build:"What I build",experience:"Experience",about:"About",faq:"FAQ",contact:"Contact"}},
- ar:{name:"إسلام فرغل",work:"الأعمال",xp:"الخبرة",about:"عني",faq:"أسئلة",cta:"تواصل معي",langBtn:"English",
-   c_label:"تواصل",c_title:"خلّينا نتكلم<br>عن اللي بتبنيه.",c_sub:"أنا شغال بدوام كامل في e-RAMO. لو عندك سؤال أو عايز نتكلم عن منتج، الإيميل أو LinkedIn أسهل طريقة توصلّي.",
-   copy:"انسخ الإيميل",copied:"اتنسخ",wa:"واتساب",cv:"الـ CV (PDF)",time:"الوقت دلوقتي في مصر",built:"نموذج أولي · النصوص مش نهائية",
-   rail:{top:"البداية",work:"الأعمال",build:"ببني إيه",experience:"الخبرة",about:"عني",faq:"أسئلة",contact:"تواصل"}}
+ en:{name:"Islam Farghl",services:"Services",work:"Projects",with:"Worked with",faq:"FAQ",cta:"Start a project",langBtn:"العربية",
+   c_label:"Contact",c_title:"Let's work<br>together.",c_sub:"Have a project in mind? Let's talk.",
+   copy:"Copy email",copied:"Copied",wa:"WhatsApp",cv:"CV (PDF)",time:"Egypt",built:"",
+   rail:{top:"Start",services:"Services",work:"Projects",with:"Worked with",faq:"FAQ",contact:"Contact"}},
+ ar:{name:"إسلام فرغل",services:"الخدمات",work:"المشاريع",with:"اشتغلت مع",faq:"أسئلة",cta:"ابدأ مشروعك",langBtn:"English",
+   c_label:"تواصل",c_title:"يلا نشتغل<br>مع بعض.",c_sub:"عندك فكرة مشروع؟ خلّينا نتكلم.",
+   copy:"انسخ الإيميل",copied:"اتنسخ",wa:"واتساب",cv:"السيرة الذاتية",time:"مصر",built:"",
+   rail:{top:"البداية",services:"الخدمات",work:"المشاريع",with:"اشتغلت مع",faq:"أسئلة",contact:"تواصل"}}
 };
 
 function href(p){ return p + (p.includes('?')?'&':'?') + 'lang=' + lang; }
@@ -76,14 +76,14 @@ function header(){
     <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true"></span><span>${c.name}</span></a>
     <nav class="nav" aria-label="Primary">
       <span class="nav-pill" aria-hidden="true"></span>
+      <a href="${home}#services" data-k="services">${c.services}</a>
       <a href="${href('projects.html')}" data-k="work">${c.work}</a>
-      <a href="${home}#experience" data-k="experience">${c.xp}</a>
-      <a href="${home}#about" data-k="about">${c.about}</a>
+      <a href="${home}#with" data-k="with">${c.with}</a>
       <a href="${home}#faq" data-k="faq">${c.faq}</a>
     </nav>
     <div class="head-r">
       <button class="lang" id="lang" type="button" lang="${lang==='ar'?'en':'ar'}">${icon('globe')}${c.langBtn}</button>
-      <a class="btn btn-solid" href="#contact">${icon('mail')}${c.cta}</a>
+      <a class="btn btn-solid" href="https://wa.me/201122882154" target="_blank" rel="noopener">${icon('whatsapp')}${c.cta}</a>
     </div>
   </div></div></header>`;
 }
@@ -103,7 +103,7 @@ function footer(){
     </nav>
     <div class="foot"><span>© 2026 ${c.name}</span><span style="display:inline-flex;align-items:center;gap:8px">${icon('clock')}${c.time} · <b class="clock num ltr" id="clock">--:--</b></span></div>
   </div></section>
-  <div class="proto">${c.built}</div>`;
+`;
 }
 
 /* Schematics used for projects without screenshots */

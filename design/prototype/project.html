@@ -7,21 +7,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div id="chrome-header"></div>
 <main id="main"></main>
 <div id="chrome-footer"></div>
-<script src="assets/data.js?v=4"></script>
+<script src="assets/data.js?v=5"></script>
 <script>
 const T={
- en:{work:'Work',company:'Company',cat:'Category',stack:'Core stack',site:'Live site',none:'Not public',
+ en:{work:'Projects',company:'Company',cat:'Category',stack:'Core stack',site:'Live site',none:'Not public',
    problem:'The problem',problemS:'Why this product exists.',actors:'Who uses it',actorsS:'The people the product is for.',
    uc:'Use case',ucS:'One journey through the product, step by step.',built:'What I built',builtS:'My part of the work.',
    stackT:'Stack',more:'More screens',next:'Next project',draft:'Draft use case: Islam to review',tbc:'Details to confirm',
    companyMap:{Personal:'Personal project','Graduation project':'Graduation project'}},
- ar:{work:'الأعمال',company:'الجهة',cat:'المجال',stack:'التقنيات الأساسية',site:'الموقع',none:'مش متاح للعامة',
+ ar:{work:'المشاريع',company:'الجهة',cat:'المجال',stack:'التقنيات الأساسية',site:'الموقع',none:'مش متاح للعامة',
    problem:'المشكلة',problemS:'ليه المنتج ده موجود.',actors:'مين بيستخدمه',actorsS:'الناس اللي المنتج معمول عشانهم.',
    uc:'الـ Use case',ucS:'رحلة واحدة جوه المنتج، خطوة بخطوة.',built:'اللي بنيته',builtS:'الجزء بتاعي في الشغل.',
    stackT:'التقنيات',more:'شاشات تانية',next:'المشروع اللي بعده',draft:'مسودّة use case: محتاجة مراجعة إسلام',tbc:'التفاصيل محتاجة تأكيد',
@@ -41,7 +41,6 @@ window.renderPage=(lang)=>{
     <h1 data-split>${c.title}</h1>
     <p class="case-type" data-r>${c.type}</p>
     <p class="case-sum" data-r>${c.summary}</p>
-    <p data-r style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap"><span class="draft">${t.draft}</span>${p.tbc?`<span class="draft">${t.tbc}</span>`:''}</p>
     <dl class="facts" data-r>
       <div><dt>${IF.icon('building')}${t.company}</dt><dd>${t.companyMap[p.company]||p.company||'—'}</dd></div>
       <div><dt>${IF.icon(IF.CAT_ICON[p.cat])}${t.cat}</dt><dd>${C[p.cat][lang]}</dd></div>
@@ -52,19 +51,19 @@ window.renderPage=(lang)=>{
   </section>
 
   <div class="wrap">
-    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('alert')}</span><div class="wp"><i></i><span class="label num">01</span><span class="bar"></span></div><h2>${t.problem}</h2><p>${t.problemS}</p></div>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('alert')}</span><div class="wp"><i></i><span class="label num">01</span><span class="bar"></span></div><h2>${t.problem}</h2></div>
       <p class="problem" data-r>${c.problem}</p></section>
 
-    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('users')}</span><div class="wp"><i></i><span class="label num">02</span><span class="bar"></span></div><h2>${t.actors}</h2><p>${t.actorsS}</p></div>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('users')}</span><div class="wp"><i></i><span class="label num">02</span><span class="bar"></span></div><h2>${t.actors}</h2></div>
       <div class="actors">${c.actors.map((a,i)=>`<div class="actor" data-r style="transition-delay:${i*80}ms"><div class="av a${i}">${IF.icon('user')}</div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div></section>
 
-    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('route')}</span><div class="wp"><i></i><span class="label num">03</span><span class="bar"></span></div><h2>${t.uc}</h2><p>${t.ucS}</p></div>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('route')}</span><div class="wp"><i></i><span class="label num">03</span><span class="bar"></span></div><h2>${t.uc}</h2></div>
       <ol class="flow-steps" id="steps"><span class="flow-fill" aria-hidden="true"></span>
         ${c.steps.map((s,i)=>{ const k=actorIx(s[0]); return `<li class="step"><span class="step-dot num">${i+1}</span>
           <div class="step-card"><span class="who"><i class="av a${k}" style="width:9px;height:9px;margin:0"></i>${s[0]}</span><p>${s[1]}</p></div></li>`; }).join('')}
       </ol></section>
 
-    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('wrench')}</span><div class="wp"><i></i><span class="label num">04</span><span class="bar"></span></div><h2>${t.built}</h2><p>${t.builtS}</p></div>
+    <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('wrench')}</span><div class="wp"><i></i><span class="label num">04</span><span class="bar"></span></div><h2>${t.built}</h2></div>
       <ol class="built">${c.built.map((b,i)=>`<li data-r><span class="num">0${i+1}</span>${b}</li>`).join('')}</ol></section>
 
     <section class="case-sec"><div class="side"><span class="sec-ico">${IF.icon('cpu')}</span><div class="wp"><i></i><span class="label num">05</span><span class="bar"></span></div><h2>${t.stackT}</h2></div>
@@ -98,6 +97,6 @@ window.afterRender=()=>{
   window._caseScroll=onScroll;
 };
 </script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>

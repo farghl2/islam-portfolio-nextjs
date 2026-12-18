@@ -7,18 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div id="chrome-header"></div>
 <main id="main"></main>
 <div id="chrome-footer"></div>
-<script src="assets/data.js?v=4"></script>
+<script src="assets/data.js?v=5"></script>
 <script>
 const T={
- en:{title:'Work',intro:'Thirteen products I have built or worked on: marketplaces, recruitment platforms, stores, CRMs and AI automation. Every project has a use case: who uses it, what they do, and what I built.',
+ en:{title:'Projects',intro:'Platforms, dashboards and automation I built for companies.',
    all:'All',grid:'Grid',list:'List',featured:'Selected',read:'Use case',empty:'Nothing here yet.',draft:'Use cases are drafts for review'},
- ar:{title:'الأعمال',intro:'تلاتاشر منتج بنيتهم أو اشتغلت عليهم: منصات، ومنصات توظيف، ومتاجر، و CRM، و Automation بالـ AI. كل مشروع معاه الـ use case بتاعه: مين بيستخدمه، وبيعمل إيه، وأنا بنيت إيه.',
+ ar:{title:'المشاريع',intro:'منصات ولوحات تحكم و Automation بنيتها لشركات.',
    all:'الكل',grid:'شبكة',list:'قائمة',featured:'مختار',read:'الـ Use case',empty:'مفيش حاجة هنا لسه.',draft:'الـ use cases مسودّة للمراجعة'}
 };
 let filter=new URLSearchParams(location.search).get('cat')||'all', view='grid';
@@ -31,10 +31,9 @@ window.renderPage=(lang)=>{
   const counts={all:P.length}; P.forEach(p=>counts[p.cat]=(counts[p.cat]||0)+1);
   document.getElementById('main').innerHTML=`
   <section class="wrap page-head">
-    <div class="wp in"><i></i><span class="label">${lang==='ar'?'كل المشاريع':'All projects'}</span><span class="bar"></span></div>
+    <div class="wp in"><i></i><span class="label">${lang==='ar'?'الأعمال':'Portfolio'}</span><span class="bar"></span></div>
     <h1 data-split>${t.title}<sup class="num">(${P.length})</sup></h1>
     <p data-r>${t.intro}</p>
-    <p data-r style="margin-top:16px"><span class="draft">${t.draft}</span></p>
   </section>
   <section class="wrap" style="padding-bottom:120px">
     <div class="filters" role="toolbar" aria-label="Filter">
@@ -79,6 +78,6 @@ window.afterRender=()=>{
   apply(false);
 };
 </script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>
