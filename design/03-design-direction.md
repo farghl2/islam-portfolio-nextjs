@@ -25,7 +25,7 @@
 - All projects the same size → 4 featured + the rest on the projects page, each with a use-case page.
 - WhatsApp is the primary button everywhere, email as second.
 
-## Three directions (see `prototype/directions.html`)
-- **A. Classic, polished**: closest to today's site. Same layout, cleaner and calmer.
-- **B. Studio trust**: same colours, more "agency": large headline, client bar under the hero, projects as large alternating rows.
-- **C. Product proof**: the hero shows your real dashboards as stacked screenshots next to the photo; services and projects as a bento grid.
+## Decision (18 Dec 2026)
+Islam tried three alternative directions (classic, studio, product) and rejected all three.
+**The chosen direction is the first prototype: `prototype/index.html`** (grid background, side waypoints, stacked project cards, the original Services cards, Worked With, dark contact).
+We refine that one; no new directions.
