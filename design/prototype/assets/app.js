@@ -52,7 +52,7 @@ function icon(n){ return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true
 const LP='../../public/tools-images/';
 const LOGOS=[[/^next/i,'nextjslogo.png'],[/^react(?! \+)/i,'reactjs.png'],[/nest/i,'nestjs.png'],[/typescript|^ts$/i,'typescript.png'],[/tailwind/i,'Tailwind.png'],[/zustand/i,'zustand.jpeg'],[/angular material/i,'angmat.jpg'],[/^angular/i,'ang.jpg'],[/n8n/i,'n8n.svg'],[/postgres/i,'postgresql.png'],[/mysql/i,'mySql.png'],[/redux/i,'Redux.png'],[/rxjs/i,'rxjs.svg'],[/figma/i,'figma.png'],[/shadcn/i,'shadcn.png'],[/^mui/i,'mui.png'],[/react \+ vite/i,'reactjs.png']];
 function logoSrc(name){ const m=LOGOS.find(([r])=>r.test(name)); return m?LP+m[1]:null; }
-const CAT_ICON={marketplace:'store',recruitment:'briefcase',commerce:'cart',realestate:'home',fintech:'trend',ai:'bot',research:'flask'};
+const CAT_ICON={marketplace:'store',recruitment:'briefcase',commerce:'cart',realestate:'home',fintech:'trend',ai:'bot'};
 function logo(name,sm){ const src=logoSrc(name); return `<span class="lg${sm?' sm':''}">${src?`<img src="${src}" alt="" loading="lazy">`:icon(/api|webhook|jwt|rbac/i.test(name)?'server':'code')}${name}</span>`; }
 
 const C = {
@@ -123,17 +123,7 @@ function schematic(kind){
       <circle class="pk" r="5" style="offset-path:path('M120 70 H360 Q380 70 380 90 V165 Q380 185 400 185')"/>
     </svg>`;
   }
-  const L=ar?['البوابة A12','أنت هنا','الأمن','الجوازات']:['Gate A12','You are here','Security','Passport'];
-  return `<svg class="flow" viewBox="0 0 520 270" role="img" aria-label="${ar?'مسار داخل مطار':'Route inside an airport'}">
-    <rect x="16" y="16" width="488" height="238" rx="10" fill="#fff" stroke="#CBD5E1"/>
-    <path class="e" d="M16 135 H180 M180 16 V95 M180 175 V254 M330 16 V100 M330 170 V254 M330 135 H504"/>
-    <g class="n"><rect x="198" y="38" width="114" height="36" rx="8"/><text x="255" y="61" text-anchor="middle">${L[2]}</text></g>
-    <g class="n"><rect x="198" y="196" width="114" height="36" rx="8"/><text x="255" y="219" text-anchor="middle">${L[3]}</text></g>
-    <g class="n k"><rect x="398" y="38" width="92" height="36" rx="8"/><text x="444" y="61" text-anchor="middle">${L[0]}</text></g>
-    <g class="n"><circle cx="60" cy="200" r="7" fill="#38BDF8"/><text x="${ar?52:76}" y="${ar?228:205}">${L[1]}</text></g>
-    <path class="el" pathLength="1" d="M60 200 V135 H380 Q444 135 444 95 V74"/>
-    <circle class="pk" r="5" style="offset-path:path('M60 200 V135 H380 Q444 135 444 95 V74')"/>
-  </svg>`;
+  return '';
 }
 
 /* ───── Behaviour ───── */

@@ -7,7 +7,6 @@ window.CATS = {
   realestate:{en:"Real estate & CRM",ar:"عقارات و CRM"},
   fintech:{en:"Fintech",ar:"تكنولوجيا مالية"},
   ai:{en:"AI & automation",ar:"AI و Automation"},
-  research:{en:"Research",ar:"بحث"}
 };
 
 window.PROJECTS = [
@@ -75,21 +74,6 @@ window.PROJECTS = [
     actors:[["العميل المحتمل","بيملا فورم ومستني رد سريع."],["فريق المبيعات","عايز العملاء المؤهَّلين بس، ومعاهم سبب التأهيل."]],
     steps:[["العميل المحتمل","بيبعت الفورم، فالـ webhook بيشغّل الـ workflow."],["الـ Workflow","خطوة AI بتقيّم العميل على معايير مكتوبة وبتشرح سبب الدرجة."],["الـ Workflow","لو الدرجة عالية والنموذج واثق، العميل بيروح للـ CRM والفريق بيوصله تنبيه."],["فريق المبيعات","العملاء اللي النموذج مش متأكد منهم بيروحوا لقائمة مراجعة، وإنسان هو اللي يقرر."]],
     built:["استقبال البيانات بـ webhook وتنظيفها.","خطوة تقييم بالـ AI بصيغة ثابتة للنتيجة ومعاها السبب.","حد أدنى للثقة، وفرع مراجعة بشرية كـ guardrail."] } },
-
-{ id:"airport", featured:true, cat:"research", company:"Graduation project", tbc:true, schematic:"airport",
-  stack:["Mixed Reality","AI"],
-  en:{ title:"Mixed Reality & AI Airport Navigation", type:"Graduation project",
-    summary:"My graduation project: a mixed-reality system that guides travellers inside an airport, with AI helping with the route.",
-    problem:"Airports are large, unfamiliar and stressful. Signs are easy to miss when you are in a hurry and do not speak the language.",
-    actors:[["Traveller","Wants to reach a gate or service without getting lost."]],
-    steps:[["Traveller","Opens the system on arrival."],["Traveller","Chooses where to go: a gate, check-in or a service."],["System","Shows the route as guidance overlaid on the real space."],["System","Uses AI to help with route guidance as the traveller moves."]],
-    built:["Details to be added with Islam: platform, AI part, team and his role."] },
-  ar:{ title:"ملاحة داخل المطارات بالواقع المختلط والـ AI", type:"مشروع التخرج",
-    summary:"مشروع تخرجي: نظام بالواقع المختلط بيرشد المسافرين جوه المطار، والـ AI بيساعد في تحديد المسار.",
-    problem:"المطارات كبيرة ومش مألوفة ومرهقة، واللافتات سهل تفوت عليك لو مستعجل أو مش بتتكلم لغة البلد.",
-    actors:[["المسافر","عايز يوصل للبوابة أو للخدمة من غير ما يتوه."]],
-    steps:[["المسافر","بيفتح النظام أول ما يوصل."],["المسافر","بيختار رايح فين: بوابة، أو تسجيل سفر، أو خدمة."],["النظام","بيعرض المسار كإرشاد فوق المكان الحقيقي."],["النظام","بيستخدم الـ AI يساعد في توجيه المسار والمسافر ماشي."]],
-    built:["التفاصيل هتتضاف مع إسلام: المنصة، وجزء الـ AI، والفريق، ودوره."] } },
 
 { id:"propai", cat:"realestate", company:"RockaiDev", img:"../../public/projects/propai.jpg", link:"https://propaicrm.com", domain:"propaicrm.com",
   stack:["React 19","TypeScript","Vite","TanStack Query","Zustand","NestJS"],
