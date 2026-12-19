@@ -600,3 +600,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 /* Filtered-out tiles: the tile's own display rule must not override [hidden]. */
 .tile[hidden]{display:none!important}
+
+/* ───── Mobile overlap fixes ───── */
+/* Stacked cards: the inline top used for desktop stacking must not shift relative cards. */
+@media (max-width:920px){.deck .card{top:auto!important;transform:none!important;filter:none!important}}
+/* Case page: the section heading sticks only when it sits beside the content. */
+@media (max-width:880px){.case-sec .side{position:static}}
