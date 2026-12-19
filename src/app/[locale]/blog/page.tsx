@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Split, Wp } from "@/components/site/bits";
+import { Arrow } from "@/components/site/icons";
+import { blogLd, JsonLd } from "@/components/site/seo";
+import { postsIn, readMinutes } from "@/content/blog";
+import { alternates, isLocale } from "@/i18n/config";
+import { BLOG_UI, fmtDate } from "@/content/blog-ui";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const u = BLOG_UI[locale];
+  return {
+    title: u.metaTitle,
+    description: u.lead,
+    alternates: { ...alternates(locale, "/blog"), types: { "application/rss+xml": "/feed.xml" } },
+  };
+}
+
+export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const u = BLOG_UI[locale];
+  const posts = postsIn(locale);
+  return (
+    <section className="wrap case-head blog">
+      <JsonLd data={blogLd(locale, posts)} />
+      <Wp label={u.nav} />
+      <Split as="h1">{u.title}</Split>
+      <p className="case-sum" data-r="">{u.lead}</p>
+      {posts.length === 0 ? (
+        <p className="blog-empty">{u.empty}</p>
+      ) : (
+        <ul className="post-list">
+          {posts.map((p) => (
+            <li data-r="" key={p.slug}>
+              <Link href={`/${locale}/blog/${p.slug}`}>
+                <time dateTime={p.date}>{fmtDate(locale, p.date)}</time>
+                <h2>{p.title}</h2>
+                <p>{p.description}</p>
+                <span className="post-meta">
+                  {readMinutes(p)} {u.min} <Arrow />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

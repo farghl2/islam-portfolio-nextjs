@@ -5,6 +5,7 @@ import { Flow } from "@/components/site/Flow";
 import { Arrow, CAT_ICON, Icon } from "@/components/site/icons";
 import { Frame, SecTop, Split, Wp } from "@/components/site/bits";
 import { Logo, logoSrc } from "@/components/site/logos";
+import { SERVICES } from "@/content/services";
 import { JsonLd, homeLd } from "@/components/site/seo";
 import { CATEGORIES, getProject, PROJECTS } from "@/content/projects";
 import { isLocale, WHATSAPP } from "@/i18n/config";
@@ -94,12 +95,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           <SecTop label={h.servL} title={h.servT} />
           <div className="svc-grid">
             {h.services.map(([ic, title, desc], i) => (
-              <article className="svc" data-r="" style={{ transitionDelay: `${i * 70}ms` }} key={title}>
+              <Link className="svc" href={`/${locale}/services/${SERVICES[i].slug}`} data-r="" style={{ transitionDelay: `${i * 70}ms` }} key={title}>
                 <span className="svc-ico"><Icon name={ic} /></span>
                 <h3>{title}</h3>
                 <p>{desc}</p>
+                <span className="svc-more">{locale === "ar" ? "التفاصيل" : "Details"} <Arrow /></span>
                 <span className="svc-line" aria-hidden="true" />
-              </article>
+              </Link>
             ))}
           </div>
         </div>

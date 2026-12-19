@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { CV, EMAIL, GITHUB, LINKEDIN, TIKTOK, WHATSAPP } from "@/i18n/config";
 import type { Dict } from "@/i18n/dictionary";
 import { CopyEmail } from "./CopyEmail";
 import { Icon } from "./icons";
 import { LogoMark } from "./LogoMark";
 
-export function Contact({ t }: { t: Dict }) {
+export function Contact({ t, lang }: { t: Dict; lang: "en" | "ar" }) {
   const c = t.contact;
   return (
     <footer className="contact" id="contact">
@@ -34,6 +35,10 @@ export function Contact({ t }: { t: Dict }) {
             © 2026 {t.name} · {c.place}
           </span>
           <nav className="soc" aria-label="Links">
+            <Link href={`/${lang}/blog`}>
+              <Icon name="code" />
+              {lang === "ar" ? "المدونة" : "Blog"}
+            </Link>
             <a href={LINKEDIN} target="_blank" rel="noopener me">
               <Icon name="linkedin" />
               LinkedIn

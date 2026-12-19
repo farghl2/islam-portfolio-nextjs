@@ -1,6 +1,9 @@
 import { CATEGORIES, PROJECTS } from "@/content/projects";
 import { CV, EMAIL, GITHUB, LINKEDIN, SITE_URL, TIKTOK, url, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
+import { NAME_VARIANTS } from "@/components/site/seo";
+import { allPosts } from "@/content/blog";
+import { SERVICES } from "@/content/services";
 
 export const dynamic = "force-static";
 
@@ -12,13 +15,18 @@ export function GET() {
     "",
     `> ${t.meta.description}`,
     "",
+    `Also written: ${NAME_VARIANTS.join(", ")}.`,
+    "",
     "Islam Farghl (إسلام فرغل) is a Full-Stack Engineer based in Egypt. He works as a Software Engineer at e-RAMO for Digital Solutions and was a Full-Stack Engineer at RockaiDev (2024 to 2025). The site is available in English and Arabic.",
     "",
     "## Services",
-    ...t.home.services.map(([, name, desc]) => `- ${name}: ${desc}`),
+    ...SERVICES.map((s) => `- [${s.en.title}](${url("en", `/services/${s.slug}`)}): ${s.en.description}`),
     "",
     "## Projects",
     ...PROJECTS.map((p) => `- [${p.en.title}](${url("en", `/projects/${p.id}`)}): ${p.en.type} (${CATEGORIES[p.cat].en}). ${p.en.summary}`),
+    "",
+    "## Blog",
+    ...allPosts().map((p) => `- [${p.title}](${url(p.lang, `/blog/${p.slug}`)}) (${p.lang}, ${p.date}): ${p.description}`),
     "",
     "## Questions",
     ...t.home.faq.flatMap(([q, a]) => [`- ${q} ${a}`]),
@@ -35,6 +43,9 @@ export function GET() {
     `- [Home (English)](${url("en")})`,
     `- [Home (Arabic)](${url("ar")})`,
     `- [Projects](${url("en", "/projects")})`,
+    `- [Blog (English)](${url("en", "/blog")})`,
+    `- [Blog (Arabic)](${url("ar", "/blog")})`,
+    `- [RSS feed](${SITE_URL}/feed.xml)`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     "",
   ];
