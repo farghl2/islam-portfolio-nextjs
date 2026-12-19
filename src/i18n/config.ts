@@ -8,7 +8,7 @@ export const isLocale = (v: string): v is Locale =>
 export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
 export const other = (l: Locale): Locale => (l === "ar" ? "en" : "ar");
 
-export const SITE_URL = "https://farghl.com";
+export const SITE_URL = "https://www.farghl.com";
 export const EMAIL = "islamfarghl2020@gmail.com";
 export const WHATSAPP = "https://wa.me/201122882154";
 export const LINKEDIN = "https://www.linkedin.com/in/farghl2";

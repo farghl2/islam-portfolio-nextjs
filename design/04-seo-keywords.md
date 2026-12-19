@@ -45,8 +45,8 @@ Also important for the name: the same links everywhere (LinkedIn, GitHub, TikTok
 - `BlogPosting` JSON-LD, RSS feed (`/feed.xml`), sitemap and `llms.txt` entries.
 
 ## 5. Outside the code (Islam's side, needed to rank)
-1. Google Search Console: verify farghl.com, submit `https://farghl.com/sitemap.xml`, request indexing for `/en` and `/ar`.
+1. Google Search Console: verify farghl.com, submit `https://www.farghl.com/sitemap.xml`, request indexing for `/en` and `/ar`.
 2. Bing Webmaster Tools: same (Bing feeds ChatGPT search and Copilot).
-3. Put `https://farghl.com` in the LinkedIn profile, GitHub profile, TikTok bio, and the CV.
+3. Put `https://www.farghl.com` in the LinkedIn profile, GitHub profile, TikTok bio, and the CV.
 4. Ask companies/products he built (iTashteeb, Employer Magazine, KMC…) for a credit link if they allow it.
 5. Post on LinkedIn regularly and link back to the blog post version.
