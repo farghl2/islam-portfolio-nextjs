@@ -6,7 +6,7 @@ import { JsonLd, postLd } from "@/components/site/seo";
 import { allPosts, getPost, readMinutes, translationOf } from "@/content/blog";
 import { isLocale, url, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
-import { BLOG_UI, fmtDate } from "@/content/blog-ui";
+import { BLOG_UI, fmtDate, readTime } from "@/content/blog-ui";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -51,7 +51,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
       <header>
         <h1>{p.title}</h1>
         <p className="post-meta">
-          <time dateTime={p.date}>{fmtDate(locale, p.date)}</time> · {readMinutes(p)} {u.min} · {t.name}
+          <time dateTime={p.date}>{fmtDate(locale, p.date)}</time> · {readTime(locale, readMinutes(p))} · {t.name}
         </p>
       </header>
       <div className="post-body">

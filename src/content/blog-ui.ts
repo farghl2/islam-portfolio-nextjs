@@ -27,3 +27,7 @@ export const BLOG_UI = {
 export const fmtDate = (l: string, d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString(l === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+
+/** "1 min read" / "دقيقة قراية", "دقيقتين قراية", "5 دقايق قراية". */
+export const readTime = (l: string, n: number) =>
+  l === "ar" ? (n === 1 ? "دقيقة قراية" : n === 2 ? "دقيقتين قراية" : `${n} دقايق قراية`) : `${n} min read`;

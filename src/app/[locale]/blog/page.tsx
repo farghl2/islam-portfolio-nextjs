@@ -6,7 +6,7 @@ import { Arrow } from "@/components/site/icons";
 import { blogLd, JsonLd } from "@/components/site/seo";
 import { postsIn, readMinutes } from "@/content/blog";
 import { alternates, isLocale } from "@/i18n/config";
-import { BLOG_UI, fmtDate } from "@/content/blog-ui";
+import { BLOG_UI, fmtDate, readTime } from "@/content/blog-ui";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const { locale } = await params;
@@ -41,7 +41,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
                 <h2>{p.title}</h2>
                 <p>{p.description}</p>
                 <span className="post-meta">
-                  {readMinutes(p)} {u.min} <Arrow />
+                  {readTime(locale, readMinutes(p))} <Arrow />
                 </span>
               </Link>
             </li>
