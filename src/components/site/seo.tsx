@@ -1,4 +1,6 @@
 import type { Project } from "@/content/projects";
+import type { Service } from "@/content/services";
+import type { Post } from "@/content/blog";
 import { CATEGORIES, PROJECTS } from "@/content/projects";
 import { EMAIL, GITHUB, LINKEDIN, TIKTOK, type Locale, SITE_URL, url } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
@@ -11,6 +13,19 @@ export function JsonLd({ data }: { data: Ld | Ld[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 }
 
+/** Every common spelling of the name, so searches for any of them resolve to this person. */
+export const NAME_VARIANTS = [
+  "Islam Farghal",
+  "Eslam Farghl",
+  "Eslam Farghal",
+  "Islam Fargal",
+  "Islam Mohamed Farghl",
+  "farghl",
+  "إسلام فرغل",
+  "اسلام فرغل",
+  "إسلام محمد فرغل",
+];
+
 const PERSON_ID = `${SITE_URL}/#person`;
 const SITE_ID = `${SITE_URL}/#website`;
 
@@ -20,8 +35,10 @@ export function person(l: Locale): Ld {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Islam Farghl",
-    alternateName: "إسلام فرغل",
-    jobTitle: "Full-Stack Engineer",
+    alternateName: NAME_VARIANTS,
+    givenName: "Islam",
+    familyName: "Farghl",
+    jobTitle: ["Full-Stack Engineer", "Full-Stack Developer", "Software Engineer"],
     description: t.meta.description,
     url: url(l),
     image: `${SITE_URL}/hero-bg.webp`,
@@ -136,6 +153,84 @@ export function projectLd(l: Locale, p: Project): Ld {
           { "@type": "ListItem", position: 1, name: t.name, item: url(l) },
           { "@type": "ListItem", position: 2, name: t.meta.projectsTitle, item: url(l, "/projects") },
           { "@type": "ListItem", position: 3, name: c.title, item: url(l, `/projects/${p.id}`) },
+        ],
+      },
+    ],
+  };
+}
+
+export function serviceLd(l: Locale, sv: Service): Ld {
+  const t = getDict(l);
+  const c = sv[l];
+  const u = url(l, `/services/${sv.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: c.title,
+        serviceType: c.title,
+        description: c.description,
+        url: u,
+        inLanguage: l,
+        areaServed: [{ "@type": "Country", name: "Egypt" }, "Worldwide"],
+        availableLanguage: ["ar", "en"],
+        provider: { "@type": "Person", "@id": PERSON_ID, name: "Islam Farghl" },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t.name, item: url(l) },
+          { "@type": "ListItem", position: 2, name: t.nav.services, item: `${url(l)}#services` },
+          { "@type": "ListItem", position: 3, name: c.title, item: u },
+        ],
+      },
+    ],
+  };
+}
+
+export function blogLd(l: Locale, posts: Post[]): Ld {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: l === "ar" ? "مدونة إسلام فرغل" : "Islam Farghl · Blog",
+    url: url(l, "/blog"),
+    inLanguage: l,
+    author: { "@id": PERSON_ID },
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: url(p.lang, `/blog/${p.slug}`), datePublished: p.date })),
+  };
+}
+
+export function postLd(p: Post): Ld {
+  const u = url(p.lang, `/blog/${p.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: p.title,
+        description: p.description,
+        url: u,
+        mainEntityOfPage: u,
+        inLanguage: p.lang,
+        datePublished: p.date,
+        dateModified: p.date,
+        wordCount: p.words,
+        keywords: p.tags.join(", "),
+        author: { "@type": "Person", "@id": PERSON_ID, name: "Islam Farghl", url: SITE_URL },
+        publisher: { "@type": "Person", "@id": PERSON_ID, name: "Islam Farghl" },
+        ...(p.source ? { isBasedOn: p.source } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: getDict(p.lang).name, item: url(p.lang) },
+          { "@type": "ListItem", position: 2, name: p.lang === "ar" ? "المدونة" : "Blog", item: url(p.lang, "/blog") },
+          { "@type": "ListItem", position: 3, name: p.title, item: u },
         ],
       },
     ],

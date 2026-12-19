@@ -92,6 +92,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
               <Link href={`${home}/projects`} data-k="work">{t.nav.work}</Link>
               <a href={`${home}#with`} data-k="with">{t.nav.with}</a>
               <a href={`${home}#faq`} data-k="faq">{t.nav.faq}</a>
+              <Link href={`${home}/blog`} data-k="blog">{lang === "ar" ? "المدونة" : "Blog"}</Link>
             </nav>
             <div className="head-r">
               <Link className="lang" href={switchHref} hrefLang={other(lang)} lang={other(lang)} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>

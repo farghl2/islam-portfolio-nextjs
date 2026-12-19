@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest"
+    "test": "jest",
+    "import:linkedin": "node scripts/import-linkedin.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.5",

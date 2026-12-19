@@ -8,7 +8,7 @@ export const COMPANY_INFO = {
     'Fullstack Engineer at e-RAMO For Digital Solutions, crafting high-performance platforms across construction marketplaces (iTashteeb), recruitment & ATS systems (Employer Magazine), real estate, and e-commerce.',
   founder: 'Islam Farghl',
   foundedYear: 2025,
-  website: 'https://farghl.com',
+  website: 'https://www.farghl.com',
   email: 'islamfarghl2020@gmail.com',
   whatsapp: callMeData,
 };

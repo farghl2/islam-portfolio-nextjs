@@ -11,9 +11,9 @@ const en = {
   langBtn: "العربية",
   rail: { top: "Start", services: "Services", work: "Projects", with: "Worked with", faq: "FAQ", contact: "Contact" },
   meta: {
-    title: "Islam Farghl · Full-Stack Engineer",
+    title: "Islam Farghl · Full-Stack Developer in Egypt (Next.js, React, NestJS)",
     description:
-      "Full-Stack Engineer in Egypt. I build ERP & CRM systems, marketplaces and AI automation for businesses with Next.js, React and NestJS, in Arabic and English.",
+      "Islam Farghl (إسلام فرغل) is a full-stack engineer in Egypt. I build ERP & CRM systems, marketplaces and n8n AI automation for businesses with Next.js, React and NestJS, in Arabic and English.",
     projectsTitle: "Projects",
     projectsDescription:
       "Platforms, dashboards and automation built by Islam Farghl: iTashteeb, Employer Magazine, KMC Medical, PropAI CRM, Done Egypt and more.",
@@ -56,6 +56,7 @@ const en = {
     faqT: "Questions",
     faq: [
       ["Who is Islam Farghl?", "A full-stack engineer from Egypt building ERP, CRM, marketplaces and AI automation with Next.js, React and NestJS."],
+      ["How is the name written?", "Islam Farghl in English, إسلام فرغل in Arabic. Some people write it Eslam Farghal or Islam Farghal; it is the same person."],
       ["What has he built?", "iTashteeb, Employer Magazine, KMC Medical, PropAI CRM, Done Egypt and more."],
       ["Does he build Arabic websites?", "Yes. Arabic and English, with full RTL support."],
       ["How do I start a project?", "Send a message on WhatsApp or email islamfarghl2020@gmail.com."],
@@ -119,9 +120,9 @@ const ar: Dict = {
   langBtn: "English",
   rail: { top: "البداية", services: "الخدمات", work: "المشاريع", with: "اشتغلت مع", faq: "أسئلة", contact: "تواصل" },
   meta: {
-    title: "إسلام فرغل · Full-Stack Engineer",
+    title: "إسلام فرغل · مبرمج ومطور مواقع Full-Stack في مصر",
     description:
-      "Full-Stack Engineer في مصر. ببني أنظمة ERP و CRM، ومنصات وأسواق إلكترونية، و Automation بالـ AI للشركات بـ Next.js و React و NestJS، بالعربي والإنجليزي.",
+      "إسلام فرغل (Islam Farghl) مطور Full-Stack في مصر. ببني أنظمة ERP و CRM، ومنصات وأسواق إلكترونية، و Automation بالـ AI على n8n للشركات بـ Next.js و React و NestJS، بالعربي والإنجليزي.",
     projectsTitle: "المشاريع",
     projectsDescription:
       "منصات ولوحات تحكم و Automation بناها إسلام فرغل: iTashteeb، و Employer Magazine، و KMC Medical، و PropAI CRM، و Done Egypt، وغيرهم.",
@@ -164,6 +165,7 @@ const ar: Dict = {
     faqT: "أسئلة شائعة",
     faq: [
       ["مين إسلام فرغل؟", "Full-Stack Engineer من مصر، بيبني ERP و CRM ومنصات و Automation بالـ AI بـ Next.js و React و NestJS."],
+      ["الاسم بيتكتب إزاي؟", "إسلام فرغل بالعربي، و Islam Farghl بالإنجليزي. فيه ناس بتكتبه اسلام فرغل أو Eslam Farghal، وهو نفس الشخص."],
       ["بنى إيه؟", "iTashteeb، و Employer Magazine، و KMC Medical، و PropAI CRM، و Done Egypt، وغيرهم."],
       ["بيعمل مواقع عربي؟", "أيوه. عربي وإنجليزي بدعم كامل للـ RTL."],
       ["أبدأ مشروع إزاي؟", "ابعت رسالة على واتساب أو إيميل على islamfarghl2020@gmail.com."],

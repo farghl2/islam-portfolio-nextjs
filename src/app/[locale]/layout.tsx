@@ -72,7 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body>
         <Header lang={locale} t={t} />
         <main id="main">{children}</main>
-        <Contact t={t} />
+        <Contact t={t} lang={locale} />
         <SiteFx />
       </body>
     </html>
