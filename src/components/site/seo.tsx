@@ -45,10 +45,12 @@ export function person(l: Locale): Ld {
     url: url(l),
     image: `${SITE_URL}/hero-bg.webp`,
     email: `mailto:${EMAIL}`,
-    address: { "@type": "PostalAddress", addressCountry: "EG" },
+    address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Beni-Suef University" },
+    hasOccupation: { "@type": "Occupation", name: "Full-Stack Software Engineer", occupationLocation: { "@type": "Country", name: "Egypt" } },
     worksFor: { "@type": "Organization", name: "e-RAMO for Digital Solutions" },
     knowsLanguage: ["ar", "en"],
-    knowsAbout: ["Next.js", "React", "NestJS", "TypeScript", "PostgreSQL", "n8n", "ERP", "CRM", "Marketplaces", "AI automation"],
+    knowsAbout: ["Next.js", "React", "NestJS", "Node.js", "TypeScript", "PostgreSQL", "Prisma", "n8n", "ERP", "CRM", "E-commerce", "Marketplaces", "AI automation"],
     sameAs: [LINKEDIN, GITHUB, TIKTOK],
   };
 }
@@ -120,6 +122,23 @@ export function crumbLd(l: Locale, items: { name: string; item: string }[]): Ld 
     "@type": "BreadcrumbList",
     itemListElement: [{ name: HOME_LABEL[l], item: url(l) }, ...items].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
   };
+}
+
+export function aboutLd(l: Locale): Ld[] {
+  const t = getDict(l);
+  return [
+    crumbLd(l, [{ name: l === "ar" ? "عنّي" : "About", item: url(l, "/about") }]),
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: url(l, "/about"),
+      name: l === "ar" ? "عن إسلام فرغل" : "About Islam Farghl",
+      inLanguage: l,
+      isPartOf: { "@id": SITE_ID },
+      about: { "@id": PERSON_ID },
+      mainEntity: { ...person(l), description: t.meta.description },
+    },
+  ];
 }
 
 export function projectsLd(l: Locale): Ld[] {

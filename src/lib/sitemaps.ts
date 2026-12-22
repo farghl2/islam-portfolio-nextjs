@@ -26,7 +26,10 @@ function shared(path: string, priority: number, img?: (l: (typeof LOCALES)[numbe
 function entries(name: SitemapName): Entry[] {
   switch (name) {
     case "home":
-      return shared("", 1, () => [{ loc: `${SITE_URL}/hero-bg.webp`, title: "Islam Farghl" }]);
+      return [
+        ...shared("", 1, () => [{ loc: `${SITE_URL}/hero-bg.webp`, title: "Islam Farghl" }]),
+        ...shared("/about", 0.8, () => [{ loc: `${SITE_URL}/hero-bg.webp`, title: "Islam Farghl, Full-Stack Software Engineer" }]),
+      ];
     case "services":
       return SERVICES.flatMap((s) =>
         shared(`/services/${s.slug}`, 0.9, (l) =>

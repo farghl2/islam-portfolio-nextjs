@@ -28,7 +28,9 @@ Also important for the name: the same links everywhere (LinkedIn, GitHub, TikTok
 | ERP / CRM | ERP developer Egypt, custom CRM development, lead management system | برمجة نظام ERP، برمجة CRM، نظام إدارة عملاء | `/services/erp-crm` |
 | Automation | n8n automation expert, AI automation developer, workflow automation | أتمتة n8n، أتمتة بالذكاء الاصطناعي، AI agents | `/services/n8n-ai-automation` |
 | Marketplaces | marketplace development, bidding platform, job portal development | برمجة منصة إلكترونية، منصة مناقصات، موقع توظيف | `/services/marketplaces` |
-| Fintech / commerce | fintech web development, e-commerce development Next.js | برمجة متجر إلكتروني، منصة مالية | `/services/fintech-commerce` |
+| E-commerce | custom e-commerce website development, online store development | برمجة متجر إلكتروني، تصميم متجر إلكتروني | `/services/ecommerce` |
+| Web development | freelance web developer, hire Next.js developer | برمجة مواقع، مبرمج مواقع في مصر | `/services/web-development` |
+| Recruitment | software engineer, full-stack engineer | مهندس برمجيات، مطور برمجيات | `/about` |
 | Tech skills | Next.js developer, React developer, NestJS developer, bilingual RTL website | مطور Next.js، موقع عربي وإنجليزي | Home stack + blog posts |
 | Proof | iTashteeb, Employer Magazine, KMC Medical… | | `/projects/*` |
 | Long tail questions | "how to build a bilingual Next.js site", "n8n lead qualification" | | Blog |

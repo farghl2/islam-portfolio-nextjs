@@ -17,8 +17,8 @@ export function shotAlt(l: Locale, p: Project, extra?: string): string {
 const CAT_SERVICE: Record<string, string> = {
   marketplace: "marketplaces",
   recruitment: "marketplaces",
-  commerce: "fintech-commerce",
-  fintech: "fintech-commerce",
+  commerce: "ecommerce",
+  fintech: "marketplaces",
   realestate: "erp-crm",
   ai: "n8n-ai-automation",
 };

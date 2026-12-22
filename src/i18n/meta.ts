@@ -32,9 +32,13 @@ export const KEYWORDS: Record<string, Record<Locale, string[]>> = {
     en: ["marketplace development", "bidding platform development", "job portal development", "multi-vendor platform", "Next.js marketplace"],
     ar: ["برمجة منصة إلكترونية", "منصة مناقصات", "موقع توظيف", "برمجة سوق إلكتروني"],
   },
-  "fintech-commerce": {
-    en: ["fintech web development", "e-commerce development Next.js", "online store development", "payment integration"],
-    ar: ["برمجة متجر إلكتروني", "منصة مالية", "تطوير متجر أونلاين", "ربط بوابات الدفع"],
+  ecommerce: {
+    en: ["custom e-commerce website development", "online store development", "e-commerce developer", "Next.js e-commerce", "Arabic online store"],
+    ar: ["برمجة متجر إلكتروني", "تصميم متجر إلكتروني", "متجر إلكتروني احترافي", "إنشاء متجر إلكتروني", "ربط بوابات الدفع"],
+  },
+  "web-development": {
+    en: ["freelance web developer", "hire Next.js developer", "website development", "web application development", "company website"],
+    ar: ["برمجة مواقع", "مبرمج مواقع في مصر", "تطوير مواقع الويب", "تصميم موقع إلكتروني", "برمجة موقع شركة"],
   },
 };
 
@@ -46,6 +50,8 @@ type PageMetaInput = {
   path?: string;
   /** Short title; the layout template adds " · Islam Farghl" to <title>. */
   title?: string;
+  /** Use the title as is, without the " · Islam Farghl" suffix (when it already names the person). */
+  absoluteTitle?: boolean;
   /** Title for social cards. Defaults to "title · name". */
   socialTitle?: string;
   description: string;
@@ -84,7 +90,7 @@ export function pageMeta(m: PageMetaInput): Metadata {
       : [{ url: `${SITE_URL}/${m.locale}/opengraph-image`, width: 1200, height: 630, alt: `${t.name} · ${t.role}` }])
   ).map((i) => ({ type: imageType(i.url), alt: m.title ?? t.name, ...i, secureUrl: i.url }));
   return {
-    ...(m.title ? { title: m.title } : {}),
+    ...(m.title ? { title: m.absoluteTitle ? { absolute: m.title } : m.title } : {}),
     description: m.description,
     keywords: m.keywords,
     publisher: PUBLISHER,
