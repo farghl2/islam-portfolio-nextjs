@@ -387,8 +387,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .next-p strong{display:flex;align-items:center;gap:.3em;font-size:clamp(28px,4vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:600;color:var(--navy);transition:color .4s,transform .7s var(--ease)}
 [lang=ar] .next-p strong{letter-spacing:0;line-height:1.3}
 .next-p:hover strong{color:var(--primary);transform:translateX(calc(18px * var(--dir)))}
-.next-p .np-img{position:absolute;inset-inline-end:var(--g);top:50%;width:min(34vw,420px);transform:translateY(-50%) rotate(-3deg) scale(.9);opacity:0;transition:opacity .4s,transform .7s var(--ease);pointer-events:none}
-.next-p:hover .np-img{opacity:1;transform:translateY(-50%) rotate(-2deg) scale(1)}
+.next-p .np-img{position:absolute;inset-inline-end:var(--g);top:50%;width:min(32vw,400px);height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 30px 60px -30px rgba(15,23,41,.45);transform:translateY(-50%) translateX(calc(24px * var(--dir))) scale(.97);opacity:0;transition:opacity .4s,transform .7s var(--ease);pointer-events:none}
+.next-p:hover .np-img,.next-p:focus-visible .np-img{opacity:1;transform:translateY(-50%)}
 @media (max-width:880px){.next-p .np-img{display:none}}
 
 /* Schematic SVG (shared) */
