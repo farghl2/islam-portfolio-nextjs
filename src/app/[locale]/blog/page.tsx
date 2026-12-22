@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Split, Wp } from "@/components/site/bits";
+import { Crumbs, Split, Wp } from "@/components/site/bits";
 import { Arrow } from "@/components/site/icons";
 import { blogLd, JsonLd } from "@/components/site/seo";
 import { postsIn, readMinutes } from "@/content/blog";
 import { alternates, isLocale } from "@/i18n/config";
 import { BLOG_UI, fmtDate, readTime } from "@/content/blog-ui";
-import { KEYWORDS, pageMeta } from "@/i18n/meta";
+import { HOME_LABEL, KEYWORDS, pageMeta } from "@/i18n/meta";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const { locale } = await params;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog">):
     locale,
     path: "/blog",
     title: u.metaTitle,
-    description: u.lead,
+    description: u.metaDescription,
     keywords: KEYWORDS.blog[locale],
     alternates: { ...alternates(locale, "/blog"), types: { "application/rss+xml": "/feed.xml" } },
   });
@@ -31,6 +31,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
   return (
     <section className="wrap case-head blog">
       <JsonLd data={blogLd(locale, posts)} />
+      <Crumbs home={HOME_LABEL[locale]} homeHref={`/${locale}`} items={[{ name: u.nav }]} />
       <Wp label={u.nav} />
       <Split as="h1">{u.title}</Split>
       <p className="case-sum" data-r="">{u.lead}</p>

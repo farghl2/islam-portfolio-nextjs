@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Img } from "@/content/projects";
+import { Icon } from "./icons";
 
 /** Waypoint label: dot, small caps label, growing bar. */
 export function Wp({ label, num }: { label: string; num?: boolean }) {
@@ -75,5 +77,29 @@ export function Frame({
         children
       )}
     </div>
+  );
+}
+
+export type Crumb = { name: string; href?: string };
+
+/** Visible breadcrumb that always starts with "Home" (matches BreadcrumbList JSON-LD). */
+export function Crumbs({ home, homeHref, items }: { home: string; homeHref: string; items: Crumb[] }) {
+  return (
+    <nav className="crumb" aria-label="Breadcrumb" data-r="">
+      <ol>
+        <li>
+          <Link href={homeHref}>
+            <Icon name="home" />
+            {home}
+          </Link>
+        </li>
+        {items.map((c, i) => (
+          <li key={i}>
+            <span className="crumb-sep" aria-hidden="true">/</span>
+            {c.href && i < items.length - 1 ? <Link href={c.href}>{c.name}</Link> : <span aria-current="page">{c.name}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

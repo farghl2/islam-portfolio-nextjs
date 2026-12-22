@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Split, Wp } from "@/components/site/bits";
+import { Crumbs, Split, Wp } from "@/components/site/bits";
 import { ProjectsGrid } from "@/components/site/ProjectsGrid";
 import { JsonLd, projectsLd } from "@/components/site/seo";
 import { CATEGORIES, type CategoryId, PROJECTS } from "@/content/projects";
 import { isLocale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
-import { KEYWORDS, pageMeta } from "@/i18n/meta";
+import { HOME_LABEL, KEYWORDS, pageMeta } from "@/i18n/meta";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/projects">): Promise<Metadata> {
   const { locale } = await params;
@@ -24,6 +24,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
     <>
       <JsonLd data={projectsLd(locale)} />
       <section className="wrap page-head">
+        <Crumbs home={HOME_LABEL[locale]} homeHref={`/${locale}`} items={[{ name: t.meta.projectsTitle }]} />
         <Wp label={t.projects.label} />
         <h1 data-split="">
           <span className="ln">

@@ -89,3 +89,29 @@ export function pageMeta(m: PageMetaInput): Metadata {
     twitter: { card: "summary_large_image", title: social, description: m.description, images: images.map((i) => i.url) },
   };
 }
+
+/** "Home" label used first in every breadcrumb, visible and in JSON-LD. */
+export const HOME_LABEL: Record<Locale, string> = { en: "Home", ar: "الرئيسية" };
+
+const DESC_MIN = 110;
+const DESC_MAX = 160;
+
+/** Cut at a word boundary so the description stays under DESC_MAX characters. */
+export function clampDescription(text: string): string {
+  if (text.length <= DESC_MAX) return text;
+  const cut = text.slice(0, DESC_MAX - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,،:;.\s]+$/, "")}…`;
+}
+
+/**
+ * Meta description for a project page: the summary (or its shorter override),
+ * extended with the builder and stack when it is short, kept under DESC_MAX.
+ */
+export function projectDescription(l: Locale, c: { summary: string; metaDescription?: string }, stack: string[]): string {
+  const base = c.metaDescription ?? c.summary;
+  if (base.length >= DESC_MIN) return clampDescription(base);
+  const [a, b] = stack;
+  const tail = l === "ar" ? ` من تطوير إسلام فرغل بـ ${b ? `${a} و ${b}` : a}.` : ` Built by Islam Farghl with ${b ? `${a} and ${b}` : a}.`;
+  const out = `${base}${tail}`;
+  return out.length <= DESC_MAX ? out : clampDescription(base);
+}

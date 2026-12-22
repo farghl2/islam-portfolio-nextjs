@@ -7,7 +7,10 @@ import { allPosts, getPost, readMinutes, translationOf } from "@/content/blog";
 import { isLocale, url, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
 import { BLOG_UI, fmtDate, readTime } from "@/content/blog-ui";
-import { pageMeta } from "@/i18n/meta";
+import { HOME_LABEL, pageMeta } from "@/i18n/meta";
+import { Crumbs } from "@/components/site/bits";
+import { ServiceCards } from "@/components/site/Related";
+import { SERVICES } from "@/content/services";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -49,11 +52,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
   return (
     <article className="wrap post">
       <JsonLd data={postLd(p)} />
-      <nav className="crumb" aria-label="Breadcrumb">
-        <Link href={`/${locale}/blog`}>{u.back}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{p.title}</span>
-      </nav>
+      <Crumbs home={HOME_LABEL[locale]} homeHref={`/${locale}`} items={[{ name: u.nav, href: `/${locale}/blog` }, { name: p.title }]} />
       <header>
         <h1>{p.title}</h1>
         <p className="post-meta">
@@ -79,6 +78,10 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
         </p>
         <a className="btn btn-solid" href={WHATSAPP} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.cta}</a>
       </footer>
+      <section className="post-rel" aria-labelledby="rel-svc">
+        <h2 id="rel-svc">{locale === "ar" ? "خدمات مرتبطة" : "Related services"}</h2>
+        <ServiceCards lang={locale} services={SERVICES} />
+      </section>
     </article>
   );
 }

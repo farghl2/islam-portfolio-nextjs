@@ -5,6 +5,8 @@ export type CategoryId = "marketplace" | "recruitment" | "commerce" | "realestat
 export type Img = { src: string; width: number; height: number };
 export type ProjectCopy = {
   title: string; type: string; summary: string; problem: string;
+  /** Optional shorter text for <meta name="description"> when the summary runs past ~155 characters. */
+  metaDescription?: string;
   actors: [string, string][]; steps: [string, string][]; built: string[];
 };
 export type Project = {
@@ -71,6 +73,7 @@ export const PROJECTS: Project[] = [
       "title": "iTashteeb",
       "type": "Construction & finishing marketplace",
       "summary": "An Egypt-wide marketplace that connects people who want to build or finish a home with architects, finishing companies and contractors, plus the dashboard contractors and admins use to run it.",
+      "metaDescription": "iTashteeb: an Egypt-wide marketplace connecting homeowners with architects, finishing companies and contractors, with a dashboard for contractors and admins.",
       "problem": "Finding a trustworthy contractor in Egypt usually happens through word of mouth. There is no single place to see professionals, compare offers and keep the conversation in one thread.",
       "actors": [
         [
@@ -118,6 +121,7 @@ export const PROJECTS: Project[] = [
       "title": "iTashteeb (إي تشطيب)",
       "type": "منصة مقاولات وتشطيبات",
       "summary": "منصة على مستوى مصر بتوصّل اللي عايز يبني أو يشطّب بيته بالمهندسين وشركات التشطيب والمقاولين، ومعاها لوحة التحكم اللي المقاولين والإدارة بيشغّلوا بيها المنصة.",
+      "metaDescription": "iTashteeb: منصة على مستوى مصر بتوصّل اللي عايز يبني أو يشطّب بيته بالمهندسين وشركات التشطيب والمقاولين، مع لوحة تحكم للمقاولين والإدارة.",
       "problem": "في مصر الواحد غالباً بيلاقي المقاول عن طريق المعارف. مفيش مكان واحد تشوف فيه المحترفين وتقارن العروض وتفضل المتابعة كلها في مكان واحد.",
       "actors": [
         [

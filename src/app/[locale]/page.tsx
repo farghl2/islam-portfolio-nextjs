@@ -71,7 +71,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           </div>
           <figure className="portrait" style={{ margin: 0 }}>
             <div className="portrait-box">
-              <Image src="/hero-bg.webp" alt={t.name} width={1024} height={952} priority sizes="(max-width: 900px) 100vw, 460px" />
+              <Image src="/hero-bg.webp" alt={`${t.name} · ${t.role}`} width={1024} height={952} priority sizes="(max-width: 900px) 100vw, 460px" />
               <span className="portrait-tag">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/tools-images/nextjslogo.png" alt="" width={18} height={18} />
@@ -163,7 +163,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               <div className="xp-card" data-r="" key={r.co}>
                 <span className={r.m === "R" ? "co-mark alt" : "co-mark"}>{r.m}</span>
                 <div>
-                  <b>{r.co}</b>
+                  <h3>{r.co}</h3>
                   <span>{r.role}</span>
                 </div>
                 <em className="num">{r.when}</em>

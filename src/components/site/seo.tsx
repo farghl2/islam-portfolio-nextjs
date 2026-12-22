@@ -4,6 +4,7 @@ import type { Post } from "@/content/blog";
 import { CATEGORIES, PROJECTS } from "@/content/projects";
 import { EMAIL, GITHUB, LINKEDIN, TIKTOK, type Locale, SITE_URL, url } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
+import { HOME_LABEL } from "@/i18n/meta";
 
 type Ld = Record<string, unknown>;
 
@@ -112,9 +113,18 @@ export function homeLd(l: Locale): Ld {
   };
 }
 
-export function projectsLd(l: Locale): Ld {
-  const t = getDict(l);
+/** BreadcrumbList that always starts with Home. */
+export function crumbLd(l: Locale, items: { name: string; item: string }[]): Ld {
   return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: HOME_LABEL[l], item: url(l) }, ...items].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
+  };
+}
+
+export function projectsLd(l: Locale): Ld[] {
+  const t = getDict(l);
+  return [crumbLd(l, [{ name: t.meta.projectsTitle, item: url(l, "/projects") }]), {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: t.meta.projectsTitle,
@@ -132,7 +142,7 @@ export function projectsLd(l: Locale): Ld {
         name: p[l].title,
       })),
     },
-  };
+  }];
 }
 
 export function projectLd(l: Locale, p: Project): Ld {
@@ -158,7 +168,7 @@ export function projectLd(l: Locale, p: Project): Ld {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: t.name, item: url(l) },
+          { "@type": "ListItem", position: 1, name: HOME_LABEL[l], item: url(l) },
           { "@type": "ListItem", position: 2, name: t.meta.projectsTitle, item: url(l, "/projects") },
           { "@type": "ListItem", position: 3, name: c.title, item: url(l, `/projects/${p.id}`) },
         ],
@@ -192,7 +202,7 @@ export function serviceLd(l: Locale, sv: Service): Ld {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: t.name, item: url(l) },
+          { "@type": "ListItem", position: 1, name: HOME_LABEL[l], item: url(l) },
           { "@type": "ListItem", position: 2, name: t.nav.services, item: `${url(l)}#services` },
           { "@type": "ListItem", position: 3, name: c.title, item: u },
         ],
@@ -201,8 +211,8 @@ export function serviceLd(l: Locale, sv: Service): Ld {
   };
 }
 
-export function blogLd(l: Locale, posts: Post[]): Ld {
-  return {
+export function blogLd(l: Locale, posts: Post[]): Ld[] {
+  return [crumbLd(l, [{ name: l === "ar" ? "المدونة" : "Blog", item: url(l, "/blog") }]), {
     "@context": "https://schema.org",
     "@type": "Blog",
     name: l === "ar" ? "مدونة إسلام فرغل" : "Islam Farghl · Blog",
@@ -210,7 +220,7 @@ export function blogLd(l: Locale, posts: Post[]): Ld {
     inLanguage: l,
     author: { "@id": PERSON_ID },
     blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: url(p.lang, `/blog/${p.slug}`), datePublished: p.date })),
-  };
+  }];
 }
 
 export function postLd(p: Post): Ld {
@@ -237,7 +247,7 @@ export function postLd(p: Post): Ld {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: getDict(p.lang).name, item: url(p.lang) },
+          { "@type": "ListItem", position: 1, name: HOME_LABEL[p.lang], item: url(p.lang) },
           { "@type": "ListItem", position: 2, name: p.lang === "ar" ? "المدونة" : "Blog", item: url(p.lang, "/blog") },
           { "@type": "ListItem", position: 3, name: p.title, item: u },
         ],

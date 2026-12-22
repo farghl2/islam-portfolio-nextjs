@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Frame, Split, Wp } from "@/components/site/bits";
+import { Crumbs, Frame, Split, Wp } from "@/components/site/bits";
 import { Flow } from "@/components/site/Flow";
 import { Arrow, CAT_ICON, Icon, Out } from "@/components/site/icons";
 import { Logo } from "@/components/site/logos";
+import { ServiceCards, servicesFor, shotAlt } from "@/components/site/Related";
 import { JsonLd, projectLd } from "@/components/site/seo";
 import { CATEGORIES, getProject, PROJECTS } from "@/content/projects";
 import { isLocale, LOCALES, SITE_URL } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
-import { pageMeta } from "@/i18n/meta";
+import { HOME_LABEL, pageMeta, projectDescription } from "@/i18n/meta";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
     path: `/projects/${id}`,
     title: `${c.title}: ${c.type}`,
     socialTitle: `${c.title} · ${t.name}`,
-    description: c.summary,
+    description: projectDescription(locale, c, p.stack),
     type: "article",
     keywords: [c.title, c.type, CATEGORIES[p.cat][locale], ...p.stack.slice(0, 5), t.name],
     ...(p.img ? { images: [{ url: `${SITE_URL}${p.img.src}`, width: p.img.width, height: p.img.height, alt: c.title }] } : {}),
@@ -63,14 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
     <>
       <JsonLd data={projectLd(locale, p)} />
       <section className="wrap case-head">
-        <nav className="crumb" aria-label="Breadcrumb" data-r="">
-          <Link href={`/${locale}/projects`} style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
-            <Icon name="layers" />
-            {t.nav.work}
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{c.title}</span>
-        </nav>
+        <Crumbs home={HOME_LABEL[locale]} homeHref={`/${locale}`} items={[{ name: t.nav.work, href: `/${locale}/projects` }, { name: c.title }]} />
         <Split as="h1">{c.title}</Split>
         <p className="case-type" data-r="">{c.type}</p>
         <p className="case-sum" data-r="">{c.summary}</p>
@@ -101,7 +95,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </div>
         </dl>
         {p.img ? (
-          <Frame className="hero-shot frame" bar={p.domain ?? ""} img={p.img} alt={c.title} priority sizes="(max-width: 1240px) 100vw, 1180px" />
+          <Frame className="hero-shot frame" bar={p.domain ?? ""} img={p.img} alt={shotAlt(locale, p)} priority sizes="(max-width: 1240px) 100vw, 1180px" />
         ) : (
           <Frame className="hero-shot frame" bar={t.projects.schematic}>
             <div className="schem" style={{ aspectRatio: "16/8.4" }}>
@@ -123,7 +117,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             {c.actors.map((a, i) => (
               <div className="actor" data-r="" style={{ transitionDelay: `${i * 80}ms` }} key={a[0]}>
                 <div className={`av a${i}`}><Icon name="user" /></div>
-                <b>{a[0]}</b>
+                <h3>{a[0]}</h3>
                 <span>{a[1]}</span>
               </div>
             ))}
@@ -171,9 +165,16 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             <Side n="06" icon="image" title={tp.more} />
             <div className="gallery">
               <div data-r="">
-                <Frame bar="dashboard" img={p.img2} alt={`${c.title} dashboard`} sizes="(max-width: 880px) 100vw, 800px" />
+                <Frame bar="dashboard" img={p.img2} alt={shotAlt(locale, p, locale === "ar" ? "لوحة التحكم" : "dashboard")} sizes="(max-width: 880px) 100vw, 800px" />
               </div>
             </div>
+          </section>
+        )}
+
+        {servicesFor(p).length > 0 && (
+          <section className="case-sec">
+            <Side n={p.img2 ? "07" : "06"} icon="dashboard" title={locale === "ar" ? "خدمات مرتبطة" : "Related services"} />
+            <ServiceCards lang={locale} services={servicesFor(p)} />
           </section>
         )}
 

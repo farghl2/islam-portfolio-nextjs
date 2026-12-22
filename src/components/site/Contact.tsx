@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { CV, EMAIL, GITHUB, LINKEDIN, TIKTOK, WHATSAPP } from "@/i18n/config";
+import { PROJECTS } from "@/content/projects";
+import { SERVICES } from "@/content/services";
+import { CV, EMAIL, GITHUB, LINKEDIN, other, TIKTOK, WHATSAPP } from "@/i18n/config";
+import { HOME_LABEL } from "@/i18n/meta";
 import type { Dict } from "@/i18n/dictionary";
 import { CopyEmail } from "./CopyEmail";
 import { Icon } from "./icons";
 import { LogoMark } from "./LogoMark";
+
+const F = {
+  en: { pages: "Pages", blog: "Blog", allProjects: "All projects", sitemap: "Sitemap", email: "Email", rights: "All rights reserved.", made: "Built with Next.js · Arabic & English" },
+  ar: { pages: "الصفحات", blog: "المدونة", allProjects: "كل المشاريع", sitemap: "خريطة الموقع", email: "الإيميل", rights: "جميع الحقوق محفوظة.", made: "مبني بـ Next.js · عربي وإنجليزي" },
+};
 
 export function Contact({ t, lang }: { t: Dict; lang: "en" | "ar" }) {
   const c = t.contact;
@@ -29,33 +37,59 @@ export function Contact({ t, lang }: { t: Dict; lang: "en" | "ar" }) {
           </a>
           <CopyEmail label={c.copy} done={c.copied} />
         </div>
-        <div className="foot">
-          <span className="foot-brand">
-            <LogoMark size={28} light />
-            © 2026 {t.name} · {c.place}
-          </span>
-          <nav className="soc" aria-label="Links">
-            <Link href={`/${lang}/blog`}>
-              <Icon name="code" />
-              {lang === "ar" ? "المدونة" : "Blog"}
+        <div className="foot-grid">
+          <div className="foot-col foot-about">
+            <Link className="foot-brand" href={`/${lang}`}>
+              <LogoMark size={32} light />
+              <span>
+                <b>{t.name}</b>
+                <small>{t.role} · {c.place}</small>
+              </span>
             </Link>
-            <a href={LINKEDIN} target="_blank" rel="noopener me">
-              <Icon name="linkedin" />
-              LinkedIn
-            </a>
-            <a href={GITHUB} target="_blank" rel="noopener me">
-              <Icon name="github" />
-              GitHub
-            </a>
-            <a href={TIKTOK} target="_blank" rel="noopener me">
-              <Icon name="tiktok" />
-              TikTok
-            </a>
-            <a href={CV} download>
-              <Icon name="download" />
-              {c.cv}
-            </a>
+            <p>{t.meta.description}</p>
+          </div>
+          <nav className="foot-col" aria-labelledby="f-svc">
+            <h3 id="f-svc">{t.nav.services}</h3>
+            <ul>
+              {SERVICES.map((s) => (
+                <li key={s.slug}><Link href={`/${lang}/services/${s.slug}`}>{s[lang].title}</Link></li>
+              ))}
+            </ul>
           </nav>
+          <nav className="foot-col" aria-labelledby="f-work">
+            <h3 id="f-work">{t.nav.work}</h3>
+            <ul>
+              {PROJECTS.filter((p) => p.featured).slice(0, 5).map((p) => (
+                <li key={p.id}><Link href={`/${lang}/projects/${p.id}`}>{p[lang].title}</Link></li>
+              ))}
+              <li><Link href={`/${lang}/projects`}>{F[lang].allProjects}</Link></li>
+            </ul>
+          </nav>
+          <nav className="foot-col" aria-labelledby="f-pages">
+            <h3 id="f-pages">{F[lang].pages}</h3>
+            <ul>
+              <li><Link href={`/${lang}`}>{HOME_LABEL[lang]}</Link></li>
+              <li><Link href={`/${lang}/blog`}>{F[lang].blog}</Link></li>
+              <li><Link href={`/${lang}#faq`}>{t.nav.faq}</Link></li>
+              <li><a href={CV} download>{c.cv}</a></li>
+              <li><a href="/sitemap.xml">{F[lang].sitemap}</a></li>
+              <li><Link href={`/${other(lang)}`} hrefLang={other(lang)} lang={other(lang)}>{t.langBtn}</Link></li>
+            </ul>
+          </nav>
+          <nav className="foot-col" aria-labelledby="f-contact">
+            <h3 id="f-contact">{c.label}</h3>
+            <ul className="soc">
+              <li><a href={WHATSAPP} target="_blank" rel="noopener"><Icon name="whatsapp" />{c.wa}</a></li>
+              <li><a href={`mailto:${EMAIL}`}><Icon name="mail" />{F[lang].email}</a></li>
+              <li><a href={LINKEDIN} target="_blank" rel="noopener me"><Icon name="linkedin" />LinkedIn</a></li>
+              <li><a href={GITHUB} target="_blank" rel="noopener me"><Icon name="github" />GitHub</a></li>
+              <li><a href={TIKTOK} target="_blank" rel="noopener me"><Icon name="tiktok" />TikTok</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div className="foot">
+          <span>© {new Date().getFullYear()} {t.name}. {F[lang].rights}</span>
+          <span>{F[lang].made}</span>
         </div>
       </div>
     </footer>
