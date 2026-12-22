@@ -7,16 +7,20 @@ import { blogLd, JsonLd } from "@/components/site/seo";
 import { postsIn, readMinutes } from "@/content/blog";
 import { alternates, isLocale } from "@/i18n/config";
 import { BLOG_UI, fmtDate, readTime } from "@/content/blog-ui";
+import { KEYWORDS, pageMeta } from "@/i18n/meta";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const u = BLOG_UI[locale];
-  return {
+  return pageMeta({
+    locale,
+    path: "/blog",
     title: u.metaTitle,
     description: u.lead,
+    keywords: KEYWORDS.blog[locale],
     alternates: { ...alternates(locale, "/blog"), types: { "application/rss+xml": "/feed.xml" } },
-  };
+  });
 }
 
 export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) {

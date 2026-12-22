@@ -6,8 +6,9 @@ import { Arrow, CAT_ICON, Icon } from "@/components/site/icons";
 import { JsonLd, serviceLd } from "@/components/site/seo";
 import { CATEGORIES, getProject } from "@/content/projects";
 import { getService, SERVICES } from "@/content/services";
-import { alternates, isLocale, LOCALES, WHATSAPP } from "@/i18n/config";
+import { isLocale, LOCALES, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
+import { KEYWORDS, pageMeta } from "@/i18n/meta";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,12 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   const s = getService(slug);
   if (!isLocale(locale) || !s) return {};
   const c = s[locale];
-  return {
-    title: c.metaTitle,
-    description: c.description,
-    alternates: alternates(locale, `/services/${slug}`),
-    openGraph: { title: `${c.metaTitle} · ${getDict(locale).name}`, description: c.description, url: `/${locale}/services/${slug}` },
-  };
+  return pageMeta({ locale, path: `/services/${slug}`, title: c.metaTitle, description: c.description, keywords: KEYWORDS[slug]?.[locale] });
 }
 
 function Side({ n, icon, title }: { n: string; icon: string; title: string }) {

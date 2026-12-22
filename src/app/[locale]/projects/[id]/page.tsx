@@ -8,8 +8,9 @@ import { Arrow, CAT_ICON, Icon, Out } from "@/components/site/icons";
 import { Logo } from "@/components/site/logos";
 import { JsonLd, projectLd } from "@/components/site/seo";
 import { CATEGORIES, getProject, PROJECTS } from "@/content/projects";
-import { alternates, isLocale, LOCALES } from "@/i18n/config";
+import { isLocale, LOCALES, SITE_URL } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
+import { pageMeta } from "@/i18n/meta";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -22,18 +23,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   if (!isLocale(locale) || !p) return {};
   const c = p[locale];
   const t = getDict(locale);
-  return {
+  return pageMeta({
+    locale,
+    path: `/projects/${id}`,
     title: `${c.title}: ${c.type}`,
+    socialTitle: `${c.title} · ${t.name}`,
     description: c.summary,
-    alternates: alternates(locale, `/projects/${id}`),
-    openGraph: {
-      type: "article",
-      title: `${c.title} · ${t.name}`,
-      description: c.summary,
-      url: `/${locale}/projects/${id}`,
-      ...(p.img ? { images: [{ url: p.img.src, width: p.img.width, height: p.img.height, alt: c.title }] } : {}),
-    },
-  };
+    type: "article",
+    keywords: [c.title, c.type, CATEGORIES[p.cat][locale], ...p.stack.slice(0, 5), t.name],
+    ...(p.img ? { images: [{ url: `${SITE_URL}${p.img.src}`, width: p.img.width, height: p.img.height, alt: c.title }] } : {}),
+  });
 }
 
 function Side({ n, icon, title }: { n: string; icon: string; title: string }) {

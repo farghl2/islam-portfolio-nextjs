@@ -28,6 +28,7 @@ export const NAME_VARIANTS = [
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const SITE_ID = `${SITE_URL}/#website`;
+const SERVICE_ID = `${SITE_URL}/#service`;
 
 export function person(l: Locale): Ld {
   const t = getDict(l);
@@ -62,6 +63,8 @@ export function homeLd(l: Locale): Ld {
         "@id": SITE_ID,
         url: SITE_URL,
         name: "Islam Farghl",
+        alternateName: ["farghl.com", "إسلام فرغل"],
+        description: t.meta.description,
         inLanguage: ["en", "ar"],
         publisher: { "@id": PERSON_ID },
       },
@@ -72,10 +75,15 @@ export function homeLd(l: Locale): Ld {
         inLanguage: l,
         isPartOf: { "@id": SITE_ID },
         mainEntity: { "@id": PERSON_ID },
+        about: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
       },
       {
         "@type": "ProfessionalService",
+        "@id": SERVICE_ID,
         name: "Islam Farghl",
+        description: t.meta.description,
+        email: EMAIL,
         logo: `${SITE_URL}/logo-512.png`,
         image: `${SITE_URL}/logo-512.png`,
         url: url(l),
@@ -220,6 +228,7 @@ export function postLd(p: Post): Ld {
         datePublished: p.date,
         dateModified: p.date,
         wordCount: p.words,
+        image: `${SITE_URL}/${p.lang}/opengraph-image`,
         keywords: p.tags.join(", "),
         author: { "@type": "Person", "@id": PERSON_ID, name: "Islam Farghl", url: SITE_URL },
         publisher: { "@type": "Person", "@id": PERSON_ID, name: "Islam Farghl" },

@@ -7,6 +7,7 @@ import { allPosts, getPost, readMinutes, translationOf } from "@/content/blog";
 import { isLocale, url, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
 import { BLOG_UI, fmtDate, readTime } from "@/content/blog-ui";
+import { pageMeta } from "@/i18n/meta";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,12 +25,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
   const languages: Record<string, string> = { [p.lang]: url(p.lang, `/blog/${p.slug}`) };
   if (tr) languages[tr.lang] = url(tr.lang, `/blog/${tr.slug}`);
   languages["x-default"] = languages.en ?? languages[p.lang];
-  return {
+  return pageMeta({
+    locale,
+    path: `/blog/${slug}`,
     title: p.title,
+    socialTitle: p.title,
     description: p.description,
+    type: "article",
+    keywords: p.tags,
     alternates: { canonical: url(locale, `/blog/${slug}`), languages },
-    openGraph: { type: "article", title: p.title, description: p.description, url: `/${locale}/blog/${slug}`, publishedTime: p.date, tags: p.tags },
-  };
+    article: { publishedTime: p.date, tags: p.tags },
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/[locale]/blog/[slug]">) {

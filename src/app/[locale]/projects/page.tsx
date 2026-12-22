@@ -4,19 +4,15 @@ import { Split, Wp } from "@/components/site/bits";
 import { ProjectsGrid } from "@/components/site/ProjectsGrid";
 import { JsonLd, projectsLd } from "@/components/site/seo";
 import { CATEGORIES, type CategoryId, PROJECTS } from "@/content/projects";
-import { alternates, isLocale } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
+import { KEYWORDS, pageMeta } from "@/i18n/meta";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/projects">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDict(locale);
-  return {
-    title: t.meta.projectsTitle,
-    description: t.meta.projectsDescription,
-    alternates: alternates(locale, "/projects"),
-    openGraph: { title: `${t.meta.projectsTitle} · ${t.name}`, description: t.meta.projectsDescription, url: `/${locale}/projects` },
-  };
+  return pageMeta({ locale, path: "/projects", title: t.meta.projectsTitle, description: t.meta.projectsDescription, keywords: KEYWORDS.projects[locale] });
 }
 
 export default async function ProjectsPage({ params }: PageProps<"/[locale]/projects">) {

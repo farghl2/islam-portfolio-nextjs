@@ -5,8 +5,9 @@ import "../site.css";
 import { Contact } from "@/components/site/Contact";
 import { Header } from "@/components/site/Header";
 import { SiteFx } from "@/components/site/SiteFx";
-import { alternates, dirOf, isLocale, LOCALES, SITE_URL } from "@/i18n/config";
+import { dirOf, isLocale, LOCALES, SITE_URL } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
+import { KEYWORDS, pageMeta } from "@/i18n/meta";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 const plex = IBM_Plex_Sans_Arabic({
@@ -28,23 +29,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   if (!isLocale(locale)) return {};
   const t = getDict(locale);
   return {
+    ...pageMeta({ locale, description: t.meta.description, keywords: KEYWORDS.home[locale] }),
     metadataBase: new URL(SITE_URL),
     title: { default: t.meta.title, template: `%s · ${t.name}` },
-    description: t.meta.description,
     applicationName: t.name,
     authors: [{ name: "Islam Farghl", url: SITE_URL }],
     creator: "Islam Farghl",
-    alternates: alternates(locale),
-    openGraph: {
-      type: "website",
-      siteName: t.name,
-      title: t.meta.title,
-      description: t.meta.description,
-      url: `${SITE_URL}/${locale}`,
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_EG"],
-    },
-    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    category: "technology",
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     icons: {
       icon: [
         { url: "/favicon.svg", type: "image/svg+xml" },
