@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDict(locale);
-  return pageMeta({ locale, path: "/projects", title: t.meta.projectsTitle, description: t.meta.projectsDescription, keywords: KEYWORDS.projects[locale] });
+  return pageMeta({ locale, path: "/projects", title: t.meta.projectsTitle, description: t.meta.projectsDescription, keywords: KEYWORDS.projects[locale], card: { eyebrow: "Portfolio", title: "Projects", sub: "Platforms, dashboards and automation built for companies." } });
 }
 
 export default async function ProjectsPage({ params }: PageProps<"/[locale]/projects">) {

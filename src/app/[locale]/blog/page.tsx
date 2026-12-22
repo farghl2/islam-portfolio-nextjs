@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog">):
     title: u.metaTitle,
     description: u.metaDescription,
     keywords: KEYWORDS.blog[locale],
+    card: { eyebrow: "Blog", title: "Notes on Next.js, NestJS and n8n", sub: "Building ERP, CRM, marketplaces and AI automation." },
     alternates: { ...alternates(locale, "/blog"), types: { "application/rss+xml": "/feed.xml" } },
   });
 }

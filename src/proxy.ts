@@ -29,5 +29,5 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   // Skip Next internals, metadata routes and any file with an extension.
-  matcher: ["/((?!_next|api|sitemap.xml|robots.txt|llms.txt|feed.xml|.*\\..*).*)"],
+  matcher: ["/((?!_next|api|og|sitemap.xml|robots.txt|llms.txt|feed.xml|.*\\..*).*)"],
 };

@@ -55,7 +55,7 @@ export function ProjectShots({ lang, projects }: { lang: Locale; projects: Proje
           <Link href={`/${lang}/projects/${p.id}`}>
             <span className="rel-img">
               {p.img ? (
-                <Image src={p.img.src} width={p.img.width} height={p.img.height} alt={shotAlt(lang, p)} sizes="(max-width: 720px) 100vw, 420px" loading="lazy" />
+                <Image src={p.img.src} width={p.img.width} height={p.img.height} alt={shotAlt(lang, p)} title={p[lang].title} sizes="(max-width: 720px) 100vw, 420px" loading="lazy" />
               ) : (
                 <span className="rel-ph" aria-hidden="true"><Icon name={CAT_ICON[p.cat]} /></span>
               )}

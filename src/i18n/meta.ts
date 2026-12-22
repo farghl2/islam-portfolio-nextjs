@@ -55,7 +55,18 @@ type PageMetaInput = {
   /** Overrides for alternates (e.g. blog posts that exist in one locale only). */
   alternates?: Metadata["alternates"];
   article?: { publishedTime?: string; modifiedTime?: string; tags?: string[] };
+  /** Generated branded card (English text) used as og:image when no images are given. */
+  card?: { eyebrow: string; title: string; sub?: string };
 };
+
+const imageType = (u: string) =>
+  /\.jpe?g($|\?)/i.test(u) ? "image/jpeg" : /\.webp($|\?)/i.test(u) ? "image/webp" : "image/png";
+
+/** URL of the generated Open Graph card for a page. */
+export function ogCardUrl(c: { eyebrow: string; title: string; sub?: string }): string {
+  const q = new URLSearchParams({ e: c.eyebrow, t: c.title, ...(c.sub ? { s: c.sub } : {}) });
+  return `${SITE_URL}/og?${q.toString()}`;
+}
 
 /**
  * Page metadata with complete Open Graph and Twitter tags.
@@ -66,7 +77,12 @@ export function pageMeta(m: PageMetaInput): Metadata {
   const t = getDict(m.locale);
   const path = m.path ?? "";
   const social = m.socialTitle ?? (m.title ? `${m.title} · ${t.name}` : t.meta.title);
-  const images = m.images ?? [{ url: `${SITE_URL}/${m.locale}/opengraph-image`, width: 1200, height: 630, alt: t.name }];
+  const images = (
+    m.images ??
+    (m.card
+      ? [{ url: ogCardUrl(m.card), width: 1200, height: 630, alt: `${m.card.title} · ${t.name}` }]
+      : [{ url: `${SITE_URL}/${m.locale}/opengraph-image`, width: 1200, height: 630, alt: `${t.name} · ${t.role}` }])
+  ).map((i) => ({ type: imageType(i.url), alt: m.title ?? t.name, ...i, secureUrl: i.url }));
   return {
     ...(m.title ? { title: m.title } : {}),
     description: m.description,
@@ -86,7 +102,12 @@ export function pageMeta(m: PageMetaInput): Metadata {
         ? { publishedTime: m.article.publishedTime, modifiedTime: m.article.modifiedTime ?? m.article.publishedTime, authors: [SITE_URL], tags: m.article.tags }
         : {}),
     },
-    twitter: { card: "summary_large_image", title: social, description: m.description, images: images.map((i) => i.url) },
+    twitter: {
+      card: "summary_large_image",
+      title: social,
+      description: m.description,
+      images: images.map((i) => ({ url: i.url, alt: i.alt })),
+    },
   };
 }
 

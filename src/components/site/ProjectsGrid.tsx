@@ -119,7 +119,7 @@ export function ProjectsGrid({ lang, t, projects, cats }: Props) {
                 </div>
                 {p.img ? (
                   <div className="frame-view">
-                    <Image src={p.img.src} width={p.img.width} height={p.img.height} alt={c.title} sizes="(max-width: 820px) 100vw, 600px" />
+                    <Image src={p.img.src} width={p.img.width} height={p.img.height} alt={`${c.title}: ${c.type}`} title={c.title} sizes="(max-width: 820px) 100vw, 600px" />
                   </div>
                 ) : (
                   <div className="schem">
@@ -139,7 +139,7 @@ export function ProjectsGrid({ lang, t, projects, cats }: Props) {
                   {p.stack.slice(0, 5).map((n) => {
                     const src = logoSrc(n);
                     // eslint-disable-next-line @next/next/no-img-element
-                    return src ? <img key={n} src={src} alt={n} title={n} width={22} height={22} loading="lazy" decoding="async" /> : null;
+                    return src ? <img key={n} src={src} alt={`${n} logo`} title={n} width={22} height={22} loading="lazy" decoding="async" /> : null;
                   })}
                 </div>
                 <span className="l-only">{cats[p.cat]}</span>

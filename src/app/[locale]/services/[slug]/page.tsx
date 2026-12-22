@@ -6,7 +6,7 @@ import { Arrow, Icon } from "@/components/site/icons";
 import { JsonLd, serviceLd } from "@/components/site/seo";
 import { getProject } from "@/content/projects";
 import { getService, SERVICES } from "@/content/services";
-import { isLocale, LOCALES, SITE_URL, WHATSAPP } from "@/i18n/config";
+import { isLocale, LOCALES, WHATSAPP } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionary";
 import { clampDescription, HOME_LABEL, KEYWORDS, pageMeta } from "@/i18n/meta";
 
@@ -25,14 +25,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/services
   const s = getService(slug);
   if (!isLocale(locale) || !s) return {};
   const c = s[locale];
-  const shot = s.projects.map(getProject).find((p) => p?.img);
   return pageMeta({
     locale,
     path: `/services/${slug}`,
     title: c.metaTitle,
     description: clampDescription(c.description),
     keywords: KEYWORDS[slug]?.[locale],
-    ...(shot?.img ? { images: [{ url: `${SITE_URL}${shot.img.src}`, width: shot.img.width, height: shot.img.height, alt: c.title }] } : {}),
+    card: { eyebrow: "Service · Islam Farghl", title: s.en.title, sub: s.en.metaTitle },
   });
 }
 

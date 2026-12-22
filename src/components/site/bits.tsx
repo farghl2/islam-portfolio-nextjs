@@ -71,7 +71,7 @@ export function Frame({
       </div>
       {img ? (
         <div className="frame-view">
-          <Image src={img.src} width={img.width} height={img.height} alt={alt ?? ""} sizes={sizes ?? "(max-width: 920px) 100vw, 640px"} priority={priority} />
+          <Image src={img.src} width={img.width} height={img.height} alt={alt ?? bar} title={alt ?? bar} sizes={sizes ?? "(max-width: 920px) 100vw, 640px"} priority={priority} />
         </div>
       ) : (
         children

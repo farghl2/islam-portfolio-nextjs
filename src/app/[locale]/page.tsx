@@ -71,10 +71,10 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           </div>
           <figure className="portrait" style={{ margin: 0 }}>
             <div className="portrait-box">
-              <Image src="/hero-bg.webp" alt={`${t.name} · ${t.role}`} width={1024} height={952} priority sizes="(max-width: 900px) 100vw, 460px" />
+              <Image src="/hero-bg.webp" alt={`${t.name} · ${t.role}`} title={`${t.name} · ${t.role}`} width={1024} height={952} priority sizes="(max-width: 900px) 100vw, 460px" />
               <span className="portrait-tag">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/tools-images/nextjslogo.png" alt="" width={18} height={18} />
+                <img src="/tools-images/nextjslogo.png" alt="Next.js logo" title="Next.js" width={18} height={18} />
                 {t.role}
               </span>
             </div>
@@ -192,7 +192,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             {STACK.map((n) => (
               <div className="logo-tile" key={n}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={logoSrc(n) ?? ""} alt="" width={34} height={34} loading="lazy" decoding="async" />
+                <img src={logoSrc(n) ?? ""} alt={`${n} logo`} title={n} width={34} height={34} loading="lazy" decoding="async" />
                 {n}
               </div>
             ))}

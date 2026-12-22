@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
     description: p.description,
     type: "article",
     keywords: p.tags,
+    card: { eyebrow: `Blog · ${p.date}`, title: (p.lang === "en" ? p : tr?.lang === "en" ? tr : null)?.title ?? "Islam Farghl · Blog" },
     alternates: { canonical: url(locale, `/blog/${slug}`), languages },
     article: { publishedTime: p.date, tags: p.tags },
   });

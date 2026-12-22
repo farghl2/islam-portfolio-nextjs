@@ -184,7 +184,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             {nx[locale].title} <Arrow size="0.6em" />
           </strong>
           {nx.img && (
-            <Image className="np-img frame" src={nx.img.src} width={nx.img.width} height={nx.img.height} alt="" sizes="320px" />
+            <Image className="np-img frame" src={nx.img.src} width={nx.img.width} height={nx.img.height} alt={shotAlt(locale, nx)} title={nx[locale].title} sizes="320px" />
           )}
         </Link>
       </div>

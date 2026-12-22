@@ -33,7 +33,7 @@ export function Logo({ name, sm }: { name: string; sm?: boolean }) {
   return (
     <span className={sm ? "lg sm" : "lg"}>
       {src ? (
-        <img src={src} alt="" width={18} height={18} loading="lazy" decoding="async" />
+        <img src={src} alt={`${name} logo`} title={name} width={18} height={18} loading="lazy" decoding="async" />
       ) : (
         <Icon name={/api|webhook|jwt|rbac/i.test(name) ? "server" : "code"} />
       )}
@@ -42,8 +42,8 @@ export function Logo({ name, sm }: { name: string; sm?: boolean }) {
   );
 }
 
-export function LogoImg({ name, title }: { name: string; title?: boolean }) {
+export function LogoImg({ name }: { name: string; title?: boolean }) {
   const src = logoSrc(name);
   if (!src) return null;
-  return <img src={src} alt={title ? name : ""} title={title ? name : undefined} width={28} height={28} loading="lazy" decoding="async" />;
+  return <img src={src} alt={`${name} logo`} title={name} width={28} height={28} loading="lazy" decoding="async" />;
 }
