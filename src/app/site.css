@@ -662,15 +662,30 @@ a.svc{color:inherit}
 .post header .post-meta{display:block}
 
 /* ───── Related services / project shots ───── */
-.rel-svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.rel-svc a{display:flex;flex-direction:column;gap:10px;height:100%;padding:22px;background:#fff;border:1px solid var(--line);border-radius:18px;color:var(--text);transition:border-color .3s,transform .4s var(--ease)}
-.rel-svc a:hover{border-color:var(--primary);transform:translateY(-3px)}
+.rel-svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rel-svc>li:last-child:nth-child(odd){grid-column:1/-1}
+.rel-svc a{display:grid;grid-template-columns:52px minmax(0,1fr) 36px;align-items:center;gap:16px;height:100%;padding:18px 18px 18px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;color:var(--text);transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.rel-svc a:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(23,37,84,.35)}
+.rel-svc .svc-ico{width:52px;height:52px;border-radius:14px;margin:0}
+.rel-svc .svc-ico .ico{width:24px;height:24px}
+.rel-svc a:hover .svc-ico{background:var(--navy);color:var(--sky)}
+.rel-svc-body{display:flex;flex-direction:column;gap:4px;min-width:0}
 .rel-svc h3{margin:0;font-size:17px;font-weight:600;color:var(--navy)}
-.rel-svc p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5;flex:1}
-.rel-svc .svc-more{color:var(--primary);font-size:14px;display:inline-flex;gap:6px;align-items:center}
-.rel-proj{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.rel-svc p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.rel-go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--primary);transition:background-color .3s,color .3s,transform .4s var(--ease)}
+.rel-svc a:hover .rel-go{background:var(--primary);border-color:var(--primary);color:#fff}
+@media (max-width:720px){.rel-svc{grid-template-columns:1fr}.rel-svc a{grid-template-columns:44px minmax(0,1fr) 32px;gap:12px;padding:14px}.rel-svc .svc-ico{width:44px;height:44px}.rel-go{width:32px;height:32px}}
+.rel-proj{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.rel-proj>li{grid-column:span 2}
+/* No lonely card: 4 → 2×2, 2 → halves, and a last row of 2 shares the width. */
+.rel-proj:has(>li:nth-child(4):last-child)>li,
+.rel-proj:has(>li:nth-child(2):last-child)>li,
+.rel-proj>li:nth-child(3n+1):nth-last-child(2),
+.rel-proj>li:nth-child(3n+1):nth-last-child(2)+li{grid-column:span 3}
+@media (max-width:1000px){.rel-proj>li,.rel-proj:has(>li:nth-child(4):last-child)>li{grid-column:span 3}.rel-proj>li:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:640px){.rel-proj>li,.rel-proj>li:nth-child(n){grid-column:1/-1}}
 .rel-proj a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--text);transition:border-color .3s,transform .4s var(--ease)}
-.rel-proj a:hover{border-color:var(--primary);transform:translateY(-3px)}
+.rel-proj a:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:0 14px 34px -20px rgba(23,37,84,.4)}
 .rel-img{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--wash);border-bottom:1px solid var(--line)}
 .rel-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
 .rel-proj a:hover .rel-img img{transform:scale(1.04)}

@@ -4,6 +4,7 @@ import type { Project } from "@/content/projects";
 import { CATEGORIES } from "@/content/projects";
 import { SERVICES, type Service } from "@/content/services";
 import type { Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionary";
 import { Arrow, CAT_ICON, Icon } from "./icons";
 
 /** Localized alt text for a project screenshot. */
@@ -30,15 +31,20 @@ export function servicesFor(p: Project): Service[] {
 
 /** Cards linking to service pages: icon, title (H3), short description. */
 export function ServiceCards({ lang, services }: { lang: Locale; services: Service[] }) {
+  // Short card blurb from the home services grid (same order as SERVICES); the meta description is too long for a card.
+  const blurbs = getDict(lang).home.services;
+  const blurb = (s: Service) => blurbs[SERVICES.indexOf(s)]?.[2] ?? s[lang].description;
   return (
     <ul className="rel-svc">
       {services.map((s) => (
         <li data-r="" key={s.slug}>
           <Link href={`/${lang}/services/${s.slug}`}>
             <span className="svc-ico"><Icon name={s.icon} /></span>
-            <h3>{s[lang].title}</h3>
-            <p>{s[lang].description}</p>
-            <span className="svc-more">{lang === "ar" ? "التفاصيل" : "Details"} <Arrow /></span>
+            <span className="rel-svc-body">
+              <h3>{s[lang].title}</h3>
+              <p>{blurb(s)}</p>
+            </span>
+            <span className="rel-go" aria-hidden="true"><Arrow /></span>
           </Link>
         </li>
       ))}
