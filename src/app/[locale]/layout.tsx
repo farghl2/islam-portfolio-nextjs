@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       apple: "/apple-touch-icon.png",
     },
     formatDetection: { telephone: false },
+    other: { "google-adsense-account": "ca-pub-3229869387551168" },
   };
 }
 
@@ -60,6 +61,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} dir={dirOf(locale)} className={`${outfit.variable} ${plex.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        {/* Google AdSense */}
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3229869387551168" crossOrigin="anonymous" />
       </head>
       <body>
         <Header lang={locale} t={t} />
