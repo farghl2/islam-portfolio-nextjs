@@ -9,8 +9,8 @@ import { Icon } from "./icons";
 import { LogoMark } from "./LogoMark";
 
 const F = {
-  en: { pages: "Pages", about: "About", blog: "Blog", allProjects: "All projects", email: "Email", rights: "All rights reserved.", made: "Built with Next.js · Arabic & English" },
-  ar: { pages: "الصفحات", about: "عنّي", blog: "المدونة", allProjects: "كل المشاريع", email: "الإيميل", rights: "جميع الحقوق محفوظة.", made: "مبني بـ Next.js · عربي وإنجليزي" },
+  en: { pages: "Pages", about: "About", blog: "Blog", allProjects: "All projects", email: "Email", privacy: "Privacy Policy", rights: "All rights reserved.", made: "Built with Next.js · Arabic & English" },
+  ar: { pages: "الصفحات", about: "عنّي", blog: "المدونة", allProjects: "كل المشاريع", email: "الإيميل", privacy: "سياسة الخصوصية", rights: "جميع الحقوق محفوظة.", made: "مبني بـ Next.js · عربي وإنجليزي" },
 };
 
 export function Contact({ t, lang }: { t: Dict; lang: "en" | "ar" }) {
@@ -71,6 +71,7 @@ export function Contact({ t, lang }: { t: Dict; lang: "en" | "ar" }) {
               <li><Link href={`/${lang}`}>{HOME_LABEL[lang]}</Link></li>
               <li><Link href={`/${lang}/about`}>{F[lang].about}</Link></li>
               <li><Link href={`/${lang}/blog`}>{F[lang].blog}</Link></li>
+              <li><Link href={`/${lang}/privacy`}>{F[lang].privacy}</Link></li>
               <li><Link href={`/${lang}#faq`}>{t.nav.faq}</Link></li>
               <li><a href={CV} download>{c.cv}</a></li>
               <li><Link href={`/${other(lang)}`} hrefLang={other(lang)} lang={other(lang)}>{t.langBtn}</Link></li>

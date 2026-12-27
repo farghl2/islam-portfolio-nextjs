@@ -29,6 +29,7 @@ function entries(name: SitemapName): Entry[] {
       return [
         ...shared("", 1, () => [{ loc: `${SITE_URL}/hero-bg.webp`, title: "Islam Farghl" }]),
         ...shared("/about", 0.8, () => [{ loc: `${SITE_URL}/hero-bg.webp`, title: "Islam Farghl, Full-Stack Software Engineer" }]),
+        ...shared("/privacy", 0.3),
       ];
     case "services":
       return SERVICES.flatMap((s) =>

@@ -53,6 +53,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 // so the hero entrance runs even before React hydrates.
 const BOOT = `(function(d){d.classList.add('js');addEventListener('DOMContentLoaded',function(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('loaded')})})})})(document.documentElement)`;
 
+// Google Analytics 4: page views and the site's default events. Not loaded on localhost, so local testing is not counted.
+const GA = `if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZVBLLPVJKV')}`;
+
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -61,6 +64,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} dir={dirOf(locale)} className={`${outfit.variable} ${plex.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        {/* Google Analytics 4 (property "Islam Farghl Portfolio", stream www.farghl.com) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZVBLLPVJKV" />
+        <script dangerouslySetInnerHTML={{ __html: GA }} />
         {/* Google AdSense */}
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3229869387551168" crossOrigin="anonymous" />
       </head>
